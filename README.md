@@ -1,12 +1,14 @@
-# Calibrated probabilistic forecasts of PM2.5 episodes in Delhi
+# Calibrated early warning of severe PM2.5 episodes in Delhi
 
-Code for the letter "Calibrated probabilistic forecasts of PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
+Code for the letter "Calibrated early warning of severe PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
 University), prepared for Environmental Research Letters. It forecasts the daily city-mean PM2.5 of Delhi one to
 three days ahead as 19 quantiles, calibrates them with conformalised quantile regression and adaptive conformal
 tracking, and tests a box-model transform, VentBox-CQR, against the same learner without it, a quantile regression
 forest, a CNN-BiLSTM with attention, TiDE and the published operational systems. The forecasts of the three lead
 days are joined by a Gaussian copula into forecasts of multi-day episodes, and back-trajectory footprints of upwind
-fires and emissions are tested as transport predictors (supplementary section S1).
+fires and emissions are tested as transport predictors (supplementary section S1). Eighteen hybrid and fusion
+candidates built on LightGBM-log were screened on the validation years and the winner was tested once
+(supplementary section S2).
 
 Every number, table and figure of the letter and its supplement is written by the scripts below from the result
 files; nothing is typed by hand.
@@ -43,7 +45,7 @@ Run every script from the repository root with `python -I`; paths are passed as 
    `literature/notes/benchmarks_external.csv`, each traced to the table and page of its source.
 6. Loss under forecast meteorology: `src/diag_vpath.py` and `src/exp_vcal.py`.
 7. Ablation, one seed: `src/exp_ablation.py`, giving `results/ablation`.
-8. Tables and figures: `src/make_tables.py`, `src/fig_data.py`, `src/fig_results.py`, written to
+8. Tables and figures: `src/make_tables.py`, `src/fig_schematic.py`, `src/fig_data.py`, `src/fig_results.py`, written to
    `manuscript/tables` and `manuscript/figures`.
 9. Run times on an idle machine: `src/time_one_year.py 2`.
 10. Joint forecasts of the three lead days: `src/exp_episodes.py <learner> cqr_aci` for `log`, `vbox` and `qrf`,
@@ -56,6 +58,12 @@ Run every script from the repository root with `python -I`; paths are passed as 
     `results/footprint_val` and `results/footprint_test`. The rules of each stage were written down before its run.
 12. `src/exp_mondrian.py` checks a Mondrian variant of the calibration, by season or by forecast level, on the
     validation years; it did not meet its adoption rule and is not reported in the letter.
+13. Hybrid and fusion candidates, supplementary section S2: `src/smoke_refit.py base0,c7a,c7b,c8,c9,c10,c11,c12,c13,c14`
+    refits LightGBM-log with seed 0 and with each refit candidate, `src/smoke_post.py c1,c2,c3,c4,c5,c6` post-processes
+    the stored forecasts, `src/smoke_learners.py c15,c16,c17,c18,c19,c20` runs the new learners and the two mechanism
+    checks, `src/smoke_score.py` scores the refits, `src/smoke_c1_tune.py` runs the optimisation layer of the passing
+    candidate, `src/smoke_test_c1.py` tests the winner once and `src/smoke_table.py` writes table S7, giving
+    `results/smoke`. Shared code is in `src/smoke_lib.py`. The rules of each stage were written down before its run.
 
 ## Results included
 
@@ -65,10 +73,11 @@ Diebold-Mariano tests in `tests.csv`, the selected adaptive steps and warning le
 windows in `external_windows.csv`, and the analyses of the loss under forecast meteorology), `results/ablation`,
 the selected parameters in `results/tune`, the emulator skill in `results/blh_emulator.json`, the run times in
 `results/timing_one_year.json`, the joint episode forecasts in `results/episodes` and the footprint screening and
-test in `results/footprint_val` and `results/footprint_test`. The per-forecast outputs (`*.parquet`) are not included; the pipeline rewrites them.
+test in `results/footprint_val` and `results/footprint_test`, and the screen of hybrid and fusion candidates with
+the test of its winner in `results/smoke`. The per-forecast outputs (`*.parquet`) are not included; the pipeline rewrites them.
 
 ## Environment
 
 Python 3.10.4 with lightgbm 4.7.0, scikit-learn 1.7.2, quantile-forest 1.4.2, torch 2.14.1 (CPU), numpy 2.2.6,
-pandas 2.3.3 and cma 4.6.0. All runs used a laptop with an Intel Core i7-5700HQ processor, eight logical cores and
+pandas 2.3.3, cma 4.6.0 and optuna 5.0.0. All runs used a laptop with an Intel Core i7-5700HQ processor, eight logical cores and
 16 GB of memory, without a graphics processor.
