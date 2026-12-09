@@ -1,6 +1,6 @@
-# Calibrated early warning of severe PM2.5 episodes in Delhi
+# Calibrated early warning of PM2.5 episodes in Delhi
 
-Code for the letter "Calibrated early warning of severe PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
+Code for the letter "Calibrated early warning of PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
 University), prepared for Environmental Research Letters. It forecasts the daily city-mean PM2.5 of Delhi one to
 three days ahead as 19 quantiles, calibrates them with conformalised quantile regression and adaptive conformal
 tracking, and tests a box-model transform, VentBox-CQR, against the same learner without it, a quantile regression
