@@ -53,7 +53,7 @@ def table1(main_dir, out_dir, numbers):
     m = pd.read_csv(main_dir / "metrics.csv")
     tests = pd.read_csv(main_dir / "tests.csv") if (main_dir / "tests.csv").exists() else pd.DataFrame()
     present = [(n, v) for n, v in ROWS if ((m["learner"] == n) & (m["variant"] == v)).any()]
-    lines = [r"\begin{table*}[t]", r"\centering",
+    lines = [r"\begin{table*}[!tbp]", r"\centering",
              r"\caption{Scores of the forecasts of the daily city-mean \pmt\ in the test period. MAE of the median and "
              r"CRPS in \ugm; BSS$_c$, Brier skill score of the probability of exceeding $c$\,\ugm\ against "
              r"climatology. For the point forecasts the CRPS equals the MAE. Bold marks the best value of each column; "
@@ -211,7 +211,7 @@ def published(bench, key):
 def table2(main_dir, out_dir, numbers):
     ext = pd.read_csv(main_dir / "external_windows.csv")
     bench = pd.read_csv(ROOT / "literature" / "notes" / "benchmarks_external.csv")
-    lines = [r"\begin{table*}[t]", r"\centering",
+    lines = [r"\begin{table*}[!tbp]", r"\centering",
              r"\caption{Scores in the evaluation windows of published Delhi forecast systems. POD, FAR and CSI in "
              r"percent for exceedances of the median forecast, RMSE in \ugm. Published values: WRF-Chem decision "
              r"support system, \rf{Govardhan2024}{Govardhan et al 2024}, tables 4 and 5; DM-Chem1.0 at 330\,m, "
@@ -275,7 +275,7 @@ def table3(abl_dir, out_dir, numbers):
         print("no ablation tests yet:", f)
         return
     t = pd.read_csv(f)
-    lines = [r"\begin{table}[t]", r"\centering",
+    lines = [r"\begin{table}[!tbp]", r"\centering",
              r"\caption{Ablation of VentBox-CQR with one seed, 2024 to September 2026. Change of the mean CRPS in "
              r"percent of the reference when the element is changed; negative values favour the first-named model. "
              r"$^{*}$ $p<0.05$, $^{**}$ $p<0.01$, Diebold--Mariano test.}",
