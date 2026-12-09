@@ -1,0 +1,436 @@
+"""LaTeX tables of the letter, written from the result files so that no number is copied by hand.
+
+table1_skill.tex     scores of the test period by learner and lead time, ERA5 and IFS meteorology
+table2_external.tex  scores in the evaluation windows of published Delhi systems, published values beside ours;
+                     the published values are read from literature/notes/benchmarks_external.csv by row, and each
+                     row's metric, lead and source location are checked before use
+table3_ablation.tex  change of CRPS when one element of VentBox-CQR is removed, with Diebold-Mariano p-values
+tableS1_full.tex     supplementary: every score of every learner and lead, ERA5, IFS and IFS October-February
+tableS2_theta.tex    supplementary: transform parameters chosen by CMA-ES and their validation scores
+tableS3_levels.tex   supplementary: step eta of the adaptive update and warning levels p*, per learner and lead
+tableS4_vpath.tex    supplementary: CRPS of VentBox-CQR with ERA5, diagnostic and IFS ventilation, regression
+                     calibration of the forecast ventilation, error of the forecast log ventilation
+
+Usage: python -I src/make_tables.py [main_dir] [ablation_dir] [out_dir]
+"""
+import json
+import sys
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from common import RESULTS, ROOT  # noqa: E402
+
+NAMES = {"persistence": "Persistence", "l2": "LightGBM-L2", "log": "LightGBM-log", "qrf": "QRF",
+         "cnnbilstm": "CNN-BiLSTM-Att", "tide": "TiDE", "vbox": "VentBox-CQR"}
+ROWS = (("persistence", "point"), ("l2", "point"), ("log", "cqr_aci"), ("qrf", "cqr_aci"),
+        ("cnnbilstm", "cqr_aci"), ("tide", "cqr_aci"), ("vbox", "cqr_aci"))
+PANELS = (("test_pp_full", "ERA5 meteorology of the target day, 1 January 2024 to 30 September 2026"),
+          ("test_nwp", "IFS forecast meteorology, 15 March 2024 to 30 September 2026"))
+COLS = (("mae", "MAE", 1, "min"), ("crps", "CRPS", 1, "min"), ("bss_250", r"BSS$_{250}$", 2, "max"),
+        ("bss_120", r"BSS$_{120}$", 2, "max"))
+DASH = "--"
+
+
+def fmt(v, nd):
+    """Round half up on the decimal representation, so that a printed 30.65 becomes 30.7 as in the source."""
+    if v is None or not np.isfinite(v):
+        return DASH
+    q = Decimal(1).scaleb(-nd)
+    s = str(Decimal(repr(float(v))).quantize(q, rounding=ROUND_HALF_UP))
+    if s.startswith("-") and float(s) == 0:
+        s = s[1:]
+    return s.replace("-", "$-$") if s.startswith("-") else s
+
+
+def table1(main_dir, out_dir, numbers):
+    m = pd.read_csv(main_dir / "metrics.csv")
+    tests = pd.read_csv(main_dir / "tests.csv") if (main_dir / "tests.csv").exists() else pd.DataFrame()
+    present = [(n, v) for n, v in ROWS if ((m["learner"] == n) & (m["variant"] == v)).any()]
+    lines = [r"\begin{table*}[t]", r"\centering",
+             r"\caption{Scores of the forecasts of the daily city-mean \pmt\ in the test period. MAE of the median and "
+             r"CRPS in \ugm; BSS$_c$, Brier skill score of the probability of exceeding $c$\,\ugm\ against "
+             r"climatology. For the point forecasts the CRPS equals the MAE. Bold marks the best value of each column; "
+             r"an asterisk marks a CRPS of VentBox-CQR lower than that of every other learner with $p<0.05$ in the "
+             r"Diebold--Mariano test.}",
+             r"\label{tab:skill}", r"\footnotesize", r"\setlength{\tabcolsep}{2.7pt}",
+             r"\begin{tabular}{l" + "rrrr" * 3 + "}", r"\toprule",
+             r" & \multicolumn{4}{c}{1 day} & \multicolumn{4}{c}{2 days} & \multicolumn{4}{c}{3 days}\\",
+             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}",
+             "Learner & " + " & ".join([c[1] for c in COLS] * 3) + r"\\", r"\midrule"]
+    for pname, plabel in PANELS:
+        sub = m[m["period"] == pname]
+        if sub.empty:
+            continue
+        nv = sub[(sub["learner"] == "vbox") & (sub["variant"] == "cqr_aci")].set_index("h")["n"]
+        nvals = [int(nv.get(h)) for h in (1, 2, 3) if h in nv.index]
+        ntxt = str(nvals[0]) if len(set(nvals)) == 1 else ", ".join(str(v) for v in nvals)
+        lines.append(r"\multicolumn{13}{l}{\textit{" + plabel + r", $n$ = " + ntxt + r" days}}\\")
+        grid = {}
+        for n, v in present:
+            for h in (1, 2, 3):
+                r = sub[(sub["learner"] == n) & (sub["variant"] == v) & (sub["h"] == h)]
+                for c, _, nd, _ in COLS:
+                    val = float(r[c].iloc[0]) if len(r) and c in r else float("nan")
+                    if c == "crps" and v == "point" and len(r):
+                        val = float(r["mae"].iloc[0])
+                    grid[(n, h, c)] = val
+        best = {}
+        for h in (1, 2, 3):
+            for c, _, nd, how in COLS:
+                vals = [(round(grid[(n, h, c)], nd), n) for n, _ in present if np.isfinite(grid[(n, h, c)])]
+                if vals:
+                    target = min(vals)[0] if how == "min" else max(vals)[0]
+                    best[(h, c)] = {n for x, n in vals if x == target}
+        star = {}
+        if not tests.empty:
+            for h in (1, 2, 3):
+                t = tests[(tests["period"] == pname) & (tests["h"] == h)]
+                star[h] = len(t) > 0 and bool((t["dcrps"] < 0).all() and (t["dm_crps_p"] < 0.05).all())
+        for n, _ in present:
+            cells = []
+            for h in (1, 2, 3):
+                for c, _, nd, _ in COLS:
+                    s = fmt(grid[(n, h, c)], nd)
+                    if n in best.get((h, c), set()) and s != DASH:
+                        s = r"\textbf{" + s + "}"
+                    if n == "vbox" and c == "crps" and star.get(h):
+                        s += "$^{*}$"
+                    cells.append(s)
+            lines.append(NAMES[n] + " & " + " & ".join(cells) + r"\\")
+        lines.append(r"\midrule" if pname != PANELS[-1][0] else r"\bottomrule")
+        numbers.setdefault("table1", {})[pname] = {f"{n}_h{h}_{c}": round(grid[(n, h, c)], 4)
+                                                  for n, _ in present for h in (1, 2, 3) for c, *_ in COLS}
+    if lines[-1] != r"\bottomrule":
+        lines[-1] = r"\bottomrule"
+    lines += [r"\end{tabular}", r"\end{table*}"]
+    (out_dir / "table1_skill.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+SCOLS = (("mae", "MAE", 1), ("rmse", "RMSE", 1), ("crps", "CRPS", 1), ("picp80", r"C$_{80}$", 2),
+         ("picp90", r"C$_{90}$", 2), ("width80", r"W$_{80}$", 0), ("bss_250", r"BSS$_{250}$", 2),
+         ("auc_250", r"AUC$_{250}$", 2), ("csi_250", r"CSI$^{m}_{250}$", 2), ("w_pod_250", r"POD$_{250}$", 2),
+         ("w_far_250", r"FAR$_{250}$", 2), ("w_csi_250", r"CSI$_{250}$", 2), ("w_csi_120", r"CSI$_{120}$", 2))
+SPANELS = (("test_pp_full", "ERA5 meteorology, 1 January 2024 to 30 September 2026"),
+           ("test_nwp", "IFS forecast meteorology, 15 March 2024 to 30 September 2026"),
+           ("test_nwp_ONDJF", "IFS forecast meteorology, October to February only"))
+
+
+def table_s1(main_dir, out_dir, numbers):
+    """Supplementary table: every score of every learner, lead time and test sample."""
+    m = pd.read_csv(main_dir / "metrics.csv")
+    present = [(n, v) for n, v in ROWS if ((m["learner"] == n) & (m["variant"] == v)).any()]
+    ncol = 2 + len(SCOLS)
+    lines = [r"\begin{table}[p]", r"\centering",
+             r"\caption{All scores of the test period. MAE, RMSE and CRPS in \ugm; C$_{80}$ and C$_{90}$, coverage of the "
+             r"central 80\% and 90\% intervals; W$_{80}$, mean width of the 80\% interval in \ugm; BSS$_{250}$ and "
+             r"AUC$_{250}$, Brier skill score against climatology and area under the ROC curve of the probability of "
+             r"exceeding 250\,\ugm; CSI$^{m}_{250}$, critical success index of the median; POD, FAR and CSI of the "
+             r"warning rule $P(C > c) \ge p^*_c$ with $p^*_c$ chosen on the validation years.}",
+             r"\label{tab:s1}", r"\scriptsize", r"\setlength{\tabcolsep}{2.2pt}",
+             r"\begin{tabular}{ll" + "r" * len(SCOLS) + "}", r"\toprule",
+             "Lead & Learner & " + " & ".join(c[1] for c in SCOLS) + r"\\", r"\midrule"]
+    for pname, plabel in SPANELS:
+        sub = m[m["period"] == pname]
+        if sub.empty:
+            continue
+        nv = [int(v) for v in sub[(sub["learner"] == "vbox") & (sub["variant"] == "cqr_aci")].sort_values("h")["n"]]
+        ntxt = str(nv[0]) if len(set(nv)) == 1 else ", ".join(str(v) for v in nv) + " for leads 1, 2 and 3"
+        lines.append(r"\multicolumn{" + str(ncol) + r"}{l}{\textit{" + plabel + r", $n$ = " + ntxt + r" days}}\\")
+        for h in (1, 2, 3):
+            for i, (n, v) in enumerate(present):
+                r = sub[(sub["learner"] == n) & (sub["variant"] == v) & (sub["h"] == h)]
+                cells = []
+                for c, _, nd in SCOLS:
+                    val = float(r[c].iloc[0]) if len(r) and c in r else float("nan")
+                    if c == "crps" and v == "point" and len(r):
+                        val = float(r["mae"].iloc[0])
+                    cells.append(fmt(val, nd))
+                    numbers.setdefault("tableS1", {}).setdefault(pname, {})[f"{n}_h{h}_{c}"] = (
+                        None if not np.isfinite(val) else round(val, 4))
+                lines.append((str(h) if i == 0 else "") + " & " + NAMES[n] + " & " + " & ".join(cells) + r"\\")
+            lines.append(r"\addlinespace")
+        lines[-1] = r"\midrule"
+    lines[-1] = r"\bottomrule"
+    lines += [r"\end{tabular}", r"\end{table}"]
+    (out_dir / "tableS1_full.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# published values: (row index in benchmarks_external.csv, expected first author, metric prefix, lead, scale)
+PUB = {
+    ("govardhan_pm2021", "gt120", "pod"): [(2, "Govardhan", "POD", 1), (6, "Govardhan", "POD", 2), (10, "Govardhan", "POD", 3)],
+    ("govardhan_pm2021", "gt120", "far"): [(1, "Govardhan", "FAR", 1), (5, "Govardhan", "FAR", 2), (9, "Govardhan", "FAR", 3)],
+    ("govardhan_pm2021", "gt120", "csi"): [(3, "Govardhan", "CSI", 1), (7, "Govardhan", "CSI", 2), (11, "Govardhan", "CSI", 3)],
+    ("govardhan_w2122", "gt120", "pod"): [(14, "Govardhan", "POD", 1), (18, "Govardhan", "POD", 2), (22, "Govardhan", "POD", 3)],
+    ("govardhan_w2122", "gt120", "far"): [(13, "Govardhan", "FAR", 1), (17, "Govardhan", "FAR", 2), (21, "Govardhan", "FAR", 3)],
+    ("govardhan_w2122", "gt120", "csi"): [(15, "Govardhan", "CSI", 1), (19, "Govardhan", "CSI", 2), (23, "Govardhan", "CSI", 3)],
+    ("jayakumar_jan23", "gt250", "csi"): [(45, "Jayakumar", "CSI", None)],
+    ("jayakumar_jan23", "gt250", "far"): [(44, "Jayakumar", "FAR", None)],
+    ("jayakumar_jan23", "band120_250", "csi"): [(48, "Jayakumar", "CSI", None)],
+    ("jayakumar_jan23", "band120_250", "far"): [(47, "Jayakumar", "FAR", None)],
+    ("jayakumar_jan23", "all", "rmse"): [(38, "Jayakumar", "RMSE", None)],
+    ("yadav_2324", "gt250", "csi"): [(127, "Yadav", "CSI", 1), (128, "Yadav", "CSI", 2), (129, "Yadav", "CSI", 3)],
+    ("yadav_2324", "gt250", "far"): [(130, "Yadav", "FAR", 1), (131, "Yadav", "FAR", 2), (132, "Yadav", "FAR", 3)],
+    ("yadav_2324", "gt120", "csi"): [(121, "Yadav", "CSI", 1), (122, "Yadav", "CSI", 2), (123, "Yadav", "CSI", 3)],
+    ("yadav_2324", "gt120", "far"): [(124, "Yadav", "FAR", 1), (125, "Yadav", "FAR", 2), (126, "Yadav", "FAR", 3)],
+    ("yadav_2324", "all", "rmse"): [(97, "Yadav", "RMSE", 1), (98, "Yadav", "RMSE", 2), (99, "Yadav", "RMSE", 3)],
+}
+WINDOW_LABEL = {"govardhan_pm2021": (r"Oct--Nov 2021", r"\rf{Govardhan2024}{Govardhan et al 2024}"),
+                "govardhan_w2122": (r"Dec 2021--Feb 2022", r"\rf{Govardhan2024}{Govardhan et al 2024}"),
+                "jayakumar_jan23": (r"Jan 2023", r"\rf{Jayakumar2025}{Jayakumar et al 2025}"),
+                "yadav_2324": (r"Oct 2023--Jan 2024", r"\rf{Yadav2025}{Yadav et al 2025}")}
+EVENT_LABEL = {"gt120": r"$>120$", "gt250": r"$>250$", "band120_250": r"120--250", "all": "all days"}
+ORDER = (("govardhan_pm2021", "gt120", ("pod", "far", "csi")), ("govardhan_w2122", "gt120", ("pod", "far", "csi")),
+         ("jayakumar_jan23", "gt250", ("csi", "far")), ("jayakumar_jan23", "band120_250", ("csi", "far")),
+         ("jayakumar_jan23", "all", ("rmse",)),
+         ("yadav_2324", "gt250", ("csi", "far")), ("yadav_2324", "gt120", ("csi", "far")),
+         ("yadav_2324", "all", ("rmse",)))
+
+
+def published(bench, key):
+    out = {}
+    for idx, author, metric, lead in PUB.get(key, []):
+        r = bench.loc[idx]
+        assert author in str(r["first_author"]), (key, idx, r["first_author"])
+        assert str(r["metric"]).upper().startswith(metric), (key, idx, r["metric"])
+        if lead is not None:
+            assert str(r["lead_days"]) == str(lead), (key, idx, r["lead_days"])
+        v = float(r["value"])
+        if str(r["unit"]).strip().lower() == "fraction" and metric in ("CSI", "FAR", "POD"):
+            v *= 100.0
+        out[lead if lead is not None else 0] = (v, str(r["location_in_pdf"]))
+    return out
+
+
+def table2(main_dir, out_dir, numbers):
+    ext = pd.read_csv(main_dir / "external_windows.csv")
+    bench = pd.read_csv(ROOT / "literature" / "notes" / "benchmarks_external.csv")
+    lines = [r"\begin{table*}[t]", r"\centering",
+             r"\caption{Scores in the evaluation windows of published Delhi forecast systems. POD, FAR and CSI in "
+             r"percent for exceedances of the median forecast, RMSE in \ugm. Published values: WRF-Chem decision "
+             r"support system, \rf{Govardhan2024}{Govardhan et al 2024}, tables 4 and 5; DM-Chem1.0 at 330\,m, "
+             r"lead time not stated, \rf{Jayakumar2025}{Jayakumar et al 2025}, tables 1 and 2; WRF-Chem of the "
+             r"operational early warning system, scored on hourly values, \rf{Yadav2025}{Yadav et al 2025}, tables "
+             r"2 and 3. The forecasts of this study use ERA5 for the target day, and 2021 to 2023 were selection "
+             r"years; both favour this study.}",
+             r"\label{tab:external}", r"\small", r"\setlength{\tabcolsep}{3.5pt}",
+             r"\begin{tabular}{llr" + "rrr" * 3 + "}", r"\toprule",
+             r" & & & \multicolumn{3}{c}{Published} & \multicolumn{3}{c}{VentBox-CQR} & "
+             r"\multicolumn{3}{c}{LightGBM-log}\\",
+             r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}",
+             r"Window & \pmt & Score & 1 d & 2 d & 3 d & 1 d & 2 d & 3 d & 1 d & 2 d & 3 d\\", r"\midrule"]
+    last_win, last_ev = None, None
+    rec = {}
+    for win, ev, scores in ORDER:
+        for sc in scores:
+            pub = published(bench, (win, ev, sc))
+            pcells = []
+            for h in (1, 2, 3):
+                key = h if any(k == h for k in pub) else (0 if h == 1 and 0 in pub else None)
+                pcells.append(fmt(pub[key][0], 1) if key is not None and key in pub else "")
+            ours = []
+            for learner in ("vbox", "log"):
+                for h in (1, 2, 3):
+                    evq = "gt120" if ev == "all" else ev
+                    r = ext[(ext["learner"] == learner) & (ext["h"] == h) & (ext["window"] == win) & (ext["event"] == evq)]
+                    v = float(r[sc].iloc[0]) if len(r) else float("nan")
+                    ours.append(fmt(v, 1))
+                    rec[f"{win}_{ev}_{sc}_{learner}_h{h}"] = None if not np.isfinite(v) else round(v, 2)
+            wl, el = "", ""
+            if win != last_win:
+                wl, last_ev = WINDOW_LABEL[win][0], None
+                last_win = win
+            if ev != last_ev:
+                el, last_ev = EVENT_LABEL[ev], ev
+            lines.append(f"{wl} & {el} & {sc.upper()} & " + " & ".join(pcells + ours) + r"\\")
+            for k, (v, loc) in pub.items():
+                rec[f"{win}_{ev}_{sc}_published_h{k}"] = [v, loc]
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    (out_dir / "table2_external.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    nwin = ext.groupby("window")["n"].max().to_dict()
+    numbers["table2"] = {"values": rec, "n_days": {k: int(v) for k, v in nwin.items()}}
+
+
+ABL = (("theta0", "full", r"$\theta$ fixed at the start of the search"),
+       ("alpha0", "full", r"no ventilation scaling, $\alpha=0$"),
+       ("arith", "full", r"arithmetic-mean ventilation, $p=-1$"),
+       ("kappa0", "full", r"no humidity factor, $\kappa=0$"),
+       ("cb0", "full", r"no background, $C_b=0$"),
+       ("nofire", "full", r"no fire features"),
+       ("log_nofire", "log", r"no fire features in LightGBM-log"),
+       ("full", "log_elag", r"transform alone: VentBox-CQR against log target with the same features"),
+       ("log_elag", "log", r"features alone: emission-index lags added to LightGBM-log"),
+       ("full", "log", r"transform and features: VentBox-CQR against LightGBM-log"))
+
+
+def table3(abl_dir, out_dir, numbers):
+    f = abl_dir / "tests.csv"
+    if not f.exists():
+        print("no ablation tests yet:", f)
+        return
+    t = pd.read_csv(f)
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Ablation of VentBox-CQR with one seed, 2024 to September 2026. Change of the mean CRPS in "
+             r"percent of the reference when the element is changed; negative values favour the first-named model. "
+             r"$^{*}$ $p<0.05$, $^{**}$ $p<0.01$, Diebold--Mariano test.}",
+             r"\label{tab:ablation}", r"\small", r"\setlength{\tabcolsep}{3pt}",
+             r"\begin{tabular}{p{0.42\linewidth}rrrrrr}", r"\toprule",
+             r" & \multicolumn{3}{c}{ERA5} & \multicolumn{3}{c}{IFS}\\", r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+             r"Change & 1 d & 2 d & 3 d & 1 d & 2 d & 3 d\\", r"\midrule"]
+    rec = {}
+    for variant, ref, label in ABL:
+        cells = []
+        for mode in ("pp", "nwp"):
+            for h in (1, 2, 3):
+                r = t[(t["variant"] == variant) & (t["ref"] == ref) & (t["h"] == h) & (t["mode"] == mode)]
+                if r.empty:
+                    cells.append(DASH)
+                    continue
+                r = r.iloc[0]
+                pct = 100.0 * (r["crps_variant"] - r["crps_ref"]) / r["crps_ref"]
+                p = r["dm_crps_p"]
+                mark = "$^{**}$" if p < 0.01 else ("$^{*}$" if p < 0.05 else "")
+                cells.append(fmt(pct, 1) + mark)
+                rec[f"{variant}_vs_{ref}_{mode}_h{h}"] = {"pct": round(float(pct), 3), "p": float(p),
+                                                          "n": int(r["n"])}
+        lines.append(label + " & " + " & ".join(cells) + r"\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (out_dir / "table3_ablation.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    numbers["table3"] = rec
+
+
+def table_s2(tune_dir, out_dir, numbers):
+    """Supplementary: transform parameters chosen by CMA-ES per lead time and their validation scores."""
+    rows, rec = [], {}
+    for h in (1, 2, 3):
+        f = tune_dir / f"best_theta_h{h}_level_fire1.json"
+        if not f.exists():
+            print("no CMA-ES result yet:", f)
+            return
+        d = json.loads(f.read_text())
+        t = d["theta"]
+        gain = 100.0 * (d["qs_log_learner"] - d["qs"]) / d["qs_log_learner"]
+        cells = [fmt(t["alpha"], 2), fmt(t["p"], 2), fmt(t["kappa"], 3), fmt(t["cb"], 1), fmt(d["qs"], 2),
+                 fmt(d["qs_theta0"], 2), fmt(d["qs_log_learner"], 2), fmt(gain, 1)]
+        rows.append(f"{h} d & " + " & ".join(cells) + r"\\")
+        rec[f"h{h}"] = {"theta": t, "qs": d["qs"], "qs_theta0": d["qs_theta0"], "qs_log": d["qs_log_learner"],
+                        "gain_pct": round(gain, 3), "evaluations": d["evaluations"], "seconds": d["seconds"]}
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Parameters of the transform chosen by CMA-ES for each lead time. QS is the mean of twice the "
+             r"pinball loss at $\tau = 0.1$, 0.5 and 0.9 on the validation years 2021 to 2023, in \ugm, computed "
+             r"with the learner of the search for the chosen $\hat\theta$, for the start of the search "
+             r"$\theta_0 = (0.5, 0.25, 0.05, 5)$ and for LightGBM-log, which has neither the transform nor the "
+             r"emission-index features; the gain is the reduction of QS against LightGBM-log in percent.}",
+             r"\label{tab:s2}", r"\small", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
+             r"Lead & $\alpha$ & $p$ & $\kappa$ & $C_b$ & QS($\hat\theta$) & QS($\theta_0$) & QS(log) & Gain (\%)\\",
+             r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (out_dir / "tableS2_theta.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    numbers["tableS2"] = rec
+
+
+def table_s3(main_dir, out_dir, numbers):
+    """Supplementary: step eta of the adaptive update and warning levels p* per learner and lead time."""
+    fe, fw = main_dir / "etas.json", main_dir / "warning_levels.json"
+    if not (fe.exists() and fw.exists()):
+        print("no eta or warning levels yet:", main_dir)
+        return
+    etas, levels = json.loads(fe.read_text()), json.loads(fw.read_text())
+    names = [n for n, v in ROWS if v == "cqr_aci" and f"{n}_h1" in etas]
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Step $\eta$ of the adaptive conformal update and probability levels $p^*_{120}$ and "
+             r"$p^*_{250}$ of the warning rule, chosen for each learner and lead time on the validation years 2021 "
+             r"to 2023 with ERA5 meteorology. $^{\dagger}$ The largest value of the first grid was best, and the "
+             r"grid was extended by doubling.}",
+             r"\label{tab:s3}", r"\small", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{lrrrrrrrrr}", r"\toprule",
+             r" & \multicolumn{3}{c}{$\eta$} & \multicolumn{3}{c}{$p^*_{120}$} & \multicolumn{3}{c}{$p^*_{250}$}\\",
+             r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
+             r"Learner & 1 d & 2 d & 3 d & 1 d & 2 d & 3 d & 1 d & 2 d & 3 d\\", r"\midrule"]
+    rec = {}
+    for n in names:
+        cells = []
+        for h in (1, 2, 3):
+            e = etas.get(f"{n}_h{h}")
+            cells.append((DASH if e is None else f"{e:g}") + (r"$^{\dagger}$" if f"{n}_h{h}_grid" in etas else ""))
+            rec[f"{n}_h{h}_eta"] = e
+        for c in ("120", "250"):
+            for h in (1, 2, 3):
+                p = levels.get(f"{n}_h{h}", {}).get(c)
+                cells.append(DASH if p is None else fmt(p, 2))
+                rec[f"{n}_h{h}_pstar_{c}"] = p
+        lines.append(NAMES[n] + " & " + " & ".join(cells) + r"\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (out_dir / "tableS3_levels.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    numbers["tableS3"] = rec
+
+
+def table_s4(main_dir, out_dir, numbers):
+    """Supplementary: where the loss of VentBox-CQR under IFS forecasts goes (diag_vpath.py, exp_vcal.py)."""
+    fd, fv, fe = main_dir / "diag_vpath.csv", main_dir / "exp_vcal.csv", main_dir / "diag_vpath_verr.json"
+    if not (fd.exists() and fv.exists() and fe.exists()):
+        print("no diagnostic results yet:", main_dir)
+        return
+    d = pd.read_csv(fd).set_index(["version", "h"])["crps"]
+    v = pd.read_csv(fv).set_index(["version", "h"])
+    e = {r["h"]: r for r in json.loads(fe.read_text())}
+    n = int(pd.read_csv(fd)["n"].iloc[0])
+    rows = (("VentBox-CQR, ERA5", lambda h: d[("vbox_pp", h)]),
+            ("VentBox-CQR, diagnostic", lambda h: d[("vbox_hybrid", h)]),
+            ("VentBox-CQR, IFS", lambda h: d[("vbox_nwp", h)]),
+            ("VentBox-CQR, IFS, regression-calibrated $V$", lambda h: v.loc[("vbox_vcal", h), "crps"]),
+            ("LightGBM-log, ERA5", lambda h: d[("log_pp", h)]),
+            ("LightGBM-log, IFS", lambda h: d[("log_nwp", h)]))
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Mean CRPS in \ugm\ on the " + str(n) + r" test days with IFS forecasts. ERA5: ERA5 "
+             r"meteorology of the target day in the predictors and in the inverse transform. Diagnostic, not a "
+             r"forecast: IFS forecasts in the predictors, ERA5 ventilation $V$ and humidity factor $G$ in the inverse "
+             r"transform. IFS: IFS forecasts throughout. Regression-calibrated $V$, specified before it was run: IFS "
+             r"forecasts with $\ln V$ of each forecast replaced by $a + b \ln V$, fitted by least squares against ERA5 "
+             r"on the forecasts of the same lead whose target days fell within the 365 days before $D-5$, ERA5 being "
+             r"available after about five days, provided that at least 60 such forecasts existed. The "
+             r"share is the part of the rise in CRPS of VentBox-CQR from ERA5 to IFS that the diagnostic removes. "
+             r"Last rows: mean and standard deviation of the difference between the forecast and the ERA5 log "
+             r"ventilation of the target day.}",
+             r"\label{tab:s4}", r"\small", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{lrrr}", r"\toprule", r" & 1 d & 2 d & 3 d\\", r"\midrule"]
+    rec = {}
+    for label, get in rows:
+        vals = [float(get(h)) for h in (1, 2, 3)]
+        lines.append(label + " & " + " & ".join(fmt(x, 2) for x in vals) + r"\\")
+        rec[label] = vals
+    share = [100.0 * (d[("vbox_nwp", h)] - d[("vbox_hybrid", h)]) / (d[("vbox_nwp", h)] - d[("vbox_pp", h)])
+             for h in (1, 2, 3)]
+    lines += [r"\addlinespace", r"Share through $V$ and $G$ (\%) & " + " & ".join(fmt(x, 0) for x in share) + r"\\",
+              r"Bias of forecast $\ln V$ & " + " & ".join(fmt(e[h]["bias_lnV"], 2) for h in (1, 2, 3)) + r"\\",
+              r"Standard deviation of its error & " + " & ".join(fmt(e[h]["sd_lnV"], 2) for h in (1, 2, 3)) + r"\\",
+              r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    rec["share_pct"] = [float(x) for x in share]
+    (out_dir / "tableS4_vpath.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    numbers["tableS4"] = rec
+
+
+def main(main_dir=None, abl_dir=None, out_dir=None):
+    main_dir = Path(main_dir) if main_dir else RESULTS / "main"
+    abl_dir = Path(abl_dir) if abl_dir else RESULTS / "ablation"
+    out_dir = Path(out_dir) if out_dir else ROOT / "manuscript" / "tables"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    numbers = {}
+    table1(main_dir, out_dir, numbers)
+    table_s1(main_dir, out_dir, numbers)
+    table_s2(RESULTS / "tune", out_dir, numbers)
+    table_s3(main_dir, out_dir, numbers)
+    table_s4(main_dir, out_dir, numbers)
+    if (main_dir / "external_windows.csv").exists():
+        table2(main_dir, out_dir, numbers)
+    table3(abl_dir, out_dir, numbers)
+    (out_dir / "table_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
+    print("tables written to", out_dir)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

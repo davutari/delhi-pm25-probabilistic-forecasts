@@ -1,0 +1,11 @@
+# Python 3.10.4; versions used for the reported runs
+lightgbm==4.7.0
+scikit-learn==1.7.2
+quantile-forest==1.4.2
+torch==2.14.1  # CPU build
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==25.0.1
+scipy==1.15.3
+matplotlib==3.10.9
+cma==4.6.0

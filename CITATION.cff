@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article; until it is published, cite this repository."
+title: "Code of: Calibrated probabilistic forecasts of PM2.5 episodes in Delhi"
+type: software
+authors:
+  - family-names: Ari
+    given-names: Davut
+    orcid: "https://orcid.org/0000-0001-6439-7957"
+    affiliation: "Department of Computer Engineering, Faculty of Engineering and Architecture, Bitlis Eren University"
+version: "1.0.0"
+license: MIT
+keywords:
+  - PM2.5 forecasting
+  - Delhi
+  - conformal prediction
+  - quantile regression
+  - ventilation coefficient

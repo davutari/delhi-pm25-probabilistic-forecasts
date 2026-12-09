@@ -1,0 +1,58 @@
+# Calibrated probabilistic forecasts of PM2.5 episodes in Delhi
+
+Code for the letter "Calibrated probabilistic forecasts of PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
+University), prepared for Environmental Research Letters. It forecasts the daily city-mean PM2.5 of Delhi one to
+three days ahead as 19 quantiles, calibrates them with conformalised quantile regression and adaptive conformal
+tracking, and tests a box-model transform, VentBox-CQR, against the same learner without it, a quantile regression
+forest, a CNN-BiLSTM with attention, TiDE and the published operational systems.
+
+Every number, table and figure of the letter and its supplement is written by the scripts below from the result
+files; nothing is typed by hand.
+
+## Data
+
+All inputs are public. They are not redistributed here; the fetch scripts download them.
+
+| Input | Source | Script |
+|---|---|---|
+| Hourly station PM2.5, other pollutants and station meteorology, 37 Delhi stations | Central Pollution Control Board, compiled at https://www.kaggle.com/datasets/yug201/delhi-air-quality-cpcb-hourly-2010-2026 (download the station-year CSV files into `data/raw/delhi_cpcb`) | `src/build_panel.py` |
+| Hourly ERA5 surface fields, four 0.25 degree cells over Delhi | Open-Meteo historical weather API | `src/fetch_era5_openmeteo.py` |
+| Archived ECMWF IFS 0.25 degree forecasts at lead days 1 to 3, from March 2024 | Open-Meteo previous-runs API | `src/fetch_nwp_previous_runs.py` |
+| MODIS collection 6.1 active fires, India | NASA FIRMS country files | `src/fetch_firms.py` |
+
+## Pipeline
+
+Run every script from the repository root with `python -I`; paths are passed as arguments.
+
+1. Build the inputs in `data/interim` with `build_panel.py`, `fetch_era5_openmeteo.py`, `blh_emulator.py` (fills
+   the boundary-layer height missing from the ERA5 archive in January to July 2024 and derives it for the IFS
+   forecasts), `build_daily.py`, `fetch_nwp_previous_runs.py`, `build_nwp_daily.py` and `fetch_firms.py`; the
+   docstring of each script names its inputs and outputs.
+2. Select the transform parameters for each lead time with CMA-ES on the validation years 2021 to 2023:
+   `src/exp_tune.py <h> level 1 8 10` for h = 1, 2, 3, giving `results/tune/best_theta_h{h}_level_fire1.json`.
+3. Rolling-origin main run, 2020 to September 2026: `src/exp_main.py level 1` for the tree learners and
+   `src/exp_dl.py 1` for the networks, giving `results/main/raw_*.parquet`.
+4. Calibration and scores: `src/analyze_main.py`, giving `metrics.csv`, `tests.csv`, `etas.json`,
+   `warning_levels.json` and the calibrated tables `cal_*.parquet` in `results/main`.
+5. Published evaluation windows: `src/compare_external.py`, with the published values in
+   `literature/notes/benchmarks_external.csv`, each traced to the table and page of its source.
+6. Loss under forecast meteorology: `src/diag_vpath.py` and `src/exp_vcal.py`.
+7. Ablation, one seed: `src/exp_ablation.py`, giving `results/ablation`.
+8. Tables and figures: `src/make_tables.py`, `src/fig_data.py`, `src/fig_results.py`, written to
+   `manuscript/tables` and `manuscript/figures`.
+9. Run times on an idle machine: `src/time_one_year.py 2`.
+
+## Results included
+
+The summaries behind the tables and figures are included, so the numbers of the letter can be checked without
+rerunning the pipeline: `results/main` (scores of every learner, lead time, meteorology and period in `metrics.csv`,
+Diebold-Mariano tests in `tests.csv`, the selected adaptive steps and warning levels, the published evaluation
+windows in `external_windows.csv`, and the analyses of the loss under forecast meteorology), `results/ablation`,
+the selected parameters in `results/tune`, the emulator skill in `results/blh_emulator.json` and the run times in
+`results/timing_one_year.json`. The per-forecast outputs (`*.parquet`) are not included; the pipeline rewrites them.
+
+## Environment
+
+Python 3.10.4 with lightgbm 4.7.0, scikit-learn 1.7.2, quantile-forest 1.4.2, torch 2.14.1 (CPU), numpy 2.2.6,
+pandas 2.3.3 and cma 4.6.0. All runs used a laptop with an Intel Core i7-5700HQ processor, eight logical cores and
+16 GB of memory, without a graphics processor.

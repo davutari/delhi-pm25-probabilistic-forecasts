@@ -1,0 +1,65 @@
+{
+  "processor": "Intel64 Family 6 Model 71 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "python": "3.10.4",
+  "lightgbm": "4.7.0",
+  "n_jobs": 2,
+  "load_s": 0.99,
+  "h": {
+    "1": {
+      "log": {
+        "n_train": 2918,
+        "n_features": 83,
+        "n_models": 38,
+        "features_s": 0.03,
+        "fit_s": 100.87,
+        "forecast_one_day_s": 0.1341
+      },
+      "vbox": {
+        "n_train": 2918,
+        "n_features": 92,
+        "n_models": 38,
+        "features_s": 0.05,
+        "fit_s": 118.3,
+        "forecast_one_day_s": 0.0816
+      }
+    },
+    "2": {
+      "log": {
+        "n_train": 2918,
+        "n_features": 87,
+        "n_models": 38,
+        "features_s": 0.04,
+        "fit_s": 96.2,
+        "forecast_one_day_s": 0.0765
+      },
+      "vbox": {
+        "n_train": 2918,
+        "n_features": 96,
+        "n_models": 38,
+        "features_s": 0.05,
+        "fit_s": 95.2,
+        "forecast_one_day_s": 0.1016
+      }
+    },
+    "3": {
+      "log": {
+        "n_train": 2918,
+        "n_features": 87,
+        "n_models": 38,
+        "features_s": 0.06,
+        "fit_s": 82.77,
+        "forecast_one_day_s": 0.072
+      },
+      "vbox": {
+        "n_train": 2918,
+        "n_features": 96,
+        "n_models": 38,
+        "features_s": 0.05,
+        "fit_s": 98.81,
+        "forecast_one_day_s": 0.0744
+      }
+    }
+  },
+  "aci_update_us": 6.84
+}

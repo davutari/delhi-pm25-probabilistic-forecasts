@@ -1,0 +1,14 @@
+# downloaded and derived data: fetched by the scripts, never committed
+data/
+# per-forecast outputs and logs written by the runs
+results/**/*.parquet
+results/**/*.log
+# manuscript and literature full texts
+manuscript/
+literature/*
+!literature/notes/
+literature/notes/*
+!literature/notes/benchmarks_external.csv
+__pycache__/
+*.pyc
+.made_by_make_release
