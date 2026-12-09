@@ -1,0 +1,77 @@
+{
+  "setting": "test",
+  "years": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "scored": [
+    2024,
+    2025,
+    2026
+  ],
+  "modes": [
+    "pp",
+    "nwp"
+  ],
+  "variants_run": [
+    "log",
+    "log_fps"
+  ],
+  "variants": {
+    "log": null,
+    "log_fp": [
+      "",
+      [
+        "fp_fire",
+        "fp_anth",
+        "fp_rain24",
+        "fp_rain72",
+        "fp_d24",
+        "fp_d48",
+        "fp_d72",
+        "fp_brg_sin",
+        "fp_brg_cos",
+        "fp_brg_R"
+      ]
+    ],
+    "log_fpv": [
+      "viirs_",
+      [
+        "fp_fire",
+        "fp_anth",
+        "fp_rain24",
+        "fp_rain72",
+        "fp_d24",
+        "fp_d48",
+        "fp_d72",
+        "fp_brg_sin",
+        "fp_brg_cos",
+        "fp_brg_R"
+      ]
+    ],
+    "log_fps": [
+      "",
+      [
+        "fp_fire",
+        "fp_anth",
+        "fp_rain24",
+        "fp_rain72",
+        "fp_d24",
+        "fp_d48",
+        "fp_d72",
+        "fp_brg_sin",
+        "fp_brg_cos",
+        "fp_brg_R",
+        "fp_sig_xy",
+        "fp_sig_xf",
+        "fp_sig_yf",
+        "fp_sig_xa",
+        "fp_sig_ya",
+        "fp_sig_fa"
+      ]
+    ]
+  },
+  "seconds": 1123
+}

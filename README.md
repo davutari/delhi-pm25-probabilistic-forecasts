@@ -4,7 +4,9 @@ Code for the letter "Calibrated probabilistic forecasts of PM2.5 episodes in Del
 University), prepared for Environmental Research Letters. It forecasts the daily city-mean PM2.5 of Delhi one to
 three days ahead as 19 quantiles, calibrates them with conformalised quantile regression and adaptive conformal
 tracking, and tests a box-model transform, VentBox-CQR, against the same learner without it, a quantile regression
-forest, a CNN-BiLSTM with attention, TiDE and the published operational systems.
+forest, a CNN-BiLSTM with attention, TiDE and the published operational systems. The forecasts of the three lead
+days are joined by a Gaussian copula into forecasts of multi-day episodes, and back-trajectory footprints of upwind
+fires and emissions are tested as transport predictors (supplementary section S1).
 
 Every number, table and figure of the letter and its supplement is written by the scripts below from the result
 files; nothing is typed by hand.
@@ -19,13 +21,16 @@ All inputs are public. They are not redistributed here; the fetch scripts downlo
 | Hourly ERA5 surface fields, four 0.25 degree cells over Delhi | Open-Meteo historical weather API | `src/fetch_era5_openmeteo.py` |
 | Archived ECMWF IFS 0.25 degree forecasts at lead days 1 to 3, from March 2024 | Open-Meteo previous-runs API | `src/fetch_nwp_previous_runs.py` |
 | MODIS collection 6.1 active fires, India | NASA FIRMS country files | `src/fetch_firms.py` |
+| MODIS and VIIRS S-NPP active fires, India and Pakistan | NASA FIRMS country files, https://firms.modaps.eosdis.nasa.gov/data/country/ | `src/fetch_firms_country.py` |
+| Hourly 100 m wind, precipitation and boundary-layer height of ERA5 and 100 m wind and precipitation of archived IFS forecasts on a 2 degree grid over 22-34 N and 68-88 E, October to February | Open-Meteo historical weather and previous-runs APIs | `src/fetch_wind_grid.py` |
+| EDGAR v8.1 total PM2.5 emissions of 2022, 0.1 degree | EDGARv8.1 air pollutant website, https://edgar.jrc.ec.europa.eu/dataset_ap81 (file `v8.1_FT2022_AP_PM2.5_2022_TOTALS.zip` into `data/raw/edgar`) | read by `src/footprint.py` |
 
 ## Pipeline
 
 Run every script from the repository root with `python -I`; paths are passed as arguments.
 
 1. Build the inputs in `data/interim` with `build_panel.py`, `fetch_era5_openmeteo.py`, `blh_emulator.py` (fills
-   the boundary-layer height missing from the ERA5 archive in January to July 2024 and derives it for the IFS
+   the boundary-layer height missing from the ERA5 archive in January to June 2024 and derives it for the IFS
    forecasts), `build_daily.py`, `fetch_nwp_previous_runs.py`, `build_nwp_daily.py` and `fetch_firms.py`; the
    docstring of each script names its inputs and outputs.
 2. Select the transform parameters for each lead time with CMA-ES on the validation years 2021 to 2023:
@@ -41,6 +46,16 @@ Run every script from the repository root with `python -I`; paths are passed as 
 8. Tables and figures: `src/make_tables.py`, `src/fig_data.py`, `src/fig_results.py`, written to
    `manuscript/tables` and `manuscript/figures`.
 9. Run times on an idle machine: `src/time_one_year.py 2`.
+10. Joint forecasts of the three lead days: `src/exp_episodes.py <learner> cqr_aci` for `log`, `vbox` and `qrf`,
+    giving `results/episodes`.
+11. Back-trajectory footprints, supplementary section S1: fetch the inputs with `src/fetch_wind_grid.py` and
+    `src/fetch_firms_country.py`, build the features with `src/footprint.py build modis` and
+    `src/footprint.py build viirs-snpp`, screen them on the validation years with
+    `src/exp_footprint.py val log,log_fp` and `src/exp_footprint.py val log_fpv,log_fps`, select the variant with
+    `src/select_footprint.py` and test it with `src/exp_footprint.py test log,log_fps`, giving
+    `results/footprint_val` and `results/footprint_test`. The rules of each stage were written down before its run.
+12. `src/exp_mondrian.py` checks a Mondrian variant of the calibration, by season or by forecast level, on the
+    validation years; it did not meet its adoption rule and is not reported in the letter.
 
 ## Results included
 
@@ -48,8 +63,9 @@ The summaries behind the tables and figures are included, so the numbers of the 
 rerunning the pipeline: `results/main` (scores of every learner, lead time, meteorology and period in `metrics.csv`,
 Diebold-Mariano tests in `tests.csv`, the selected adaptive steps and warning levels, the published evaluation
 windows in `external_windows.csv`, and the analyses of the loss under forecast meteorology), `results/ablation`,
-the selected parameters in `results/tune`, the emulator skill in `results/blh_emulator.json` and the run times in
-`results/timing_one_year.json`. The per-forecast outputs (`*.parquet`) are not included; the pipeline rewrites them.
+the selected parameters in `results/tune`, the emulator skill in `results/blh_emulator.json`, the run times in
+`results/timing_one_year.json`, the joint episode forecasts in `results/episodes` and the footprint screening and
+test in `results/footprint_val` and `results/footprint_test`. The per-forecast outputs (`*.parquet`) are not included; the pipeline rewrites them.
 
 ## Environment
 

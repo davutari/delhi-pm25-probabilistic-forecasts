@@ -10,6 +10,8 @@ tableS2_theta.tex    supplementary: transform parameters chosen by CMA-ES and th
 tableS3_levels.tex   supplementary: step eta of the adaptive update and warning levels p*, per learner and lead
 tableS4_vpath.tex    supplementary: CRPS of VentBox-CQR with ERA5, diagnostic and IFS ventilation, regression
                      calibration of the forecast ventilation, error of the forecast log ventilation
+tableS5_episodes.tex supplementary: joint three-day forecasts, Gaussian copula against independence (exp_episodes.py)
+tableS6_footprint.tex supplementary: back-trajectory footprints, validation screening and test (exp_footprint.py)
 
 Usage: python -I src/make_tables.py [main_dir] [ablation_dir] [out_dir]
 """
@@ -414,6 +416,102 @@ def table_s4(main_dir, out_dir, numbers):
     numbers["tableS4"] = rec
 
 
+def fmt_p(pv):
+    """p-value as printed in the tables: three decimals, '<0.001' below."""
+    return r"$<$0.001" if pv < 0.001 else fmt(pv, 3)
+
+
+def table_s5(ep_dir, out_dir, numbers):
+    """Supplementary: joint forecasts of the three lead days, Gaussian copula against independence."""
+    learners = (("log", "LightGBM-log"), ("vbox", "VentBox-CQR"), ("qrf", "QRF"))
+    if not all((ep_dir / f"tests_{k}_cqr_aci.csv").exists() for k, _ in learners):
+        print("no episode results yet:", ep_dir)
+        return
+    tl = pd.read_csv(ep_dir / "tests_log_cqr_aci.csv")
+    alt = -100 * tl[(tl["season"] == "all") & tl["copula"].isin(["gauss_s", "emp"])]["rel_vs"]
+    alt_txt = fmt(alt.min(), 0) + " to " + fmt(alt.max(), 0)
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Joint forecasts of the three target days of each issue day, 2024 to 2026, calibrated "
+             r"forecasts with CQR and ACI. The Gaussian copula takes the correlation of the normal scores of the "
+             r"forecasts of the earlier years; independence is its special case with zero correlation. ES and VS, "
+             r"energy and variogram score of order one half, change of the copula against independence in per cent "
+             r"with the $p$-value of the Diebold--Mariano test on daily differences; $P_3$, mean forecast probability "
+             r"that all three days exceed 250\,\ugm, against its observed frequency; BS$_3$, change of the Brier "
+             r"score of this event. Two copulas evaluated alongside, the Gaussian copula with separate "
+             r"correlations for October to February and March to September and the empirical copula of the "
+             r"observed three-day sequences of earlier years within 15 days of the day of year, lowered the "
+             r"variogram score of LightGBM-log by " + alt_txt + r"\% as well.}",
+             r"\label{tab:s5}", r"\small", r"\setlength{\tabcolsep}{3.5pt}",
+             r"\begin{tabular}{llrrrrrrrrrr}", r"\toprule",
+             r" & & & \multicolumn{2}{c}{ES} & \multicolumn{2}{c}{VS} & \multicolumn{3}{c}{$P_3$ (\%)} "
+             r"& \multicolumn{2}{c}{BS$_3$}\\",
+             r"\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}",
+             r"Learner & Met. & $n$ & \% & $p$ & \% & $p$ & indep. & copula & obs. & \% & $p$\\", r"\midrule"]
+    rec = {}
+    for key, name in learners:
+        t = pd.read_csv(ep_dir / f"tests_{key}_cqr_aci.csv")
+        m = pd.read_csv(ep_dir / f"metrics_{key}_cqr_aci.csv")
+        for mode, mlab in (("pp", "ERA5"), ("nwp", "IFS")):
+            r = t[(t["mode"] == mode) & (t["season"] == "all") & (t["copula"] == "gauss")].iloc[0]
+            mm = m[(m["mode"] == mode) & (m["season"] == "all")].set_index("copula")
+            vals = {"n": int(r["n"]), "es": 100 * r["rel_es"], "p_es": r["p_es"], "vs": 100 * r["rel_vs"],
+                    "p_vs": r["p_vs"], "p_ind": 100 * mm.loc["ind", "p_all3_250"],
+                    "p_cop": 100 * mm.loc["gauss", "p_all3_250"], "obs": 100 * mm.loc["ind", "o_all3_250"],
+                    "bs": -100 * r["bss_vs_ind_all3_250"], "p_bs": r["p_bs_all3_250"]}
+            rec[f"{key}_{mode}"] = {k: float(v) for k, v in vals.items()}
+            lines.append(" & ".join([name if mode == "pp" else "", mlab, str(vals["n"]), fmt(vals["es"], 1),
+                                     fmt_p(vals["p_es"]), fmt(vals["vs"], 1), fmt_p(vals["p_vs"]),
+                                     fmt(vals["p_ind"], 2), fmt(vals["p_cop"], 2), fmt(vals["obs"], 2),
+                                     fmt(vals["bs"], 1), fmt_p(vals["p_bs"])]) + r"\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (out_dir / "tableS5_episodes.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    numbers["tableS5"] = rec
+
+
+def table_s6(val_dir, test_dir, out_dir, numbers):
+    """Supplementary: footprint screening on the validation years and the test of the selected variant."""
+    fv, ft = val_dir / "tests.csv", test_dir / "tests.csv"
+    if not (fv.exists() and ft.exists()):
+        print("no footprint results yet:", val_dir, test_dir)
+        return
+    v, t = pd.read_csv(fv), pd.read_csv(ft)
+    sel = json.loads((val_dir / "selected.json").read_text())["variant"]
+    names = {"log_fp": "MODIS fires", "log_fpv": "VIIRS fires", "log_fps": "MODIS fires and path areas"}
+    rows = [("Validation 2021--2023, ERA5", v, var, "pp", names[var] + (", selected" if var == sel else ""))
+            for var in ("log_fp", "log_fpv", "log_fps")]
+    rows += [("Test 2024--2026, " + names[sel], t, sel, mode, lab) for mode, lab in (("pp", "ERA5"), ("nwp", "IFS"))]
+    lines = [r"\begin{table}[!htb]", r"\centering",
+             r"\caption{Back-trajectory footprints added to LightGBM-log, CQR and ACI, target days of October to "
+             r"February: change of the CRPS against LightGBM-log on the same days in per cent and the $p$-value of the "
+             r"Diebold--Mariano test. The variant for the test was fixed on the validation years by the rule of "
+             r"section~S1 before the test was run.}",
+             r"\label{tab:s6}", r"\small", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+             r" & & \multicolumn{2}{c}{1 d} & \multicolumn{2}{c}{2 d} & \multicolumn{2}{c}{3 d}\\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+             r" & $n$ & \% & $p$ & \% & $p$ & \% & $p$\\", r"\midrule"]
+    rec, block = {}, None
+    bs = []
+    for head, df, var, mode, lab in rows:
+        if head != block:
+            lines.append(r"\multicolumn{8}{l}{\textit{" + head + r"}}\\")
+            block = head
+        sub = df[(df["variant"] == var) & (df["mode"] == mode) & (df["calibration"] == "cqr_aci")
+                 & (df["season"] == "winter")].set_index("h")
+        cells = []
+        for h in (1, 2, 3):
+            cells += [fmt(100 * sub.loc[h, "rel_change"], 1), fmt_p(sub.loc[h, "dm_p"])]
+            bs += [float(sub.loc[h, "dm_bs_250_p"])]
+        n = int(sub["n"].iloc[0])
+        lines.append(lab + " & " + str(n) + " & " + " & ".join(cells) + r"\\")
+        rec[f"{head}|{lab}"] = {int(h): {"rel": float(sub.loc[h, "rel_change"]), "p": float(sub.loc[h, "dm_p"]),
+                                         "p_bs250": float(sub.loc[h, "dm_bs_250_p"])} for h in (1, 2, 3)}
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (out_dir / "tableS6_footprint.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    rec["min_p_bs250"] = min(bs)
+    numbers["tableS6"] = rec
+
+
 def main(main_dir=None, abl_dir=None, out_dir=None):
     main_dir = Path(main_dir) if main_dir else RESULTS / "main"
     abl_dir = Path(abl_dir) if abl_dir else RESULTS / "ablation"
@@ -425,6 +523,8 @@ def main(main_dir=None, abl_dir=None, out_dir=None):
     table_s2(RESULTS / "tune", out_dir, numbers)
     table_s3(main_dir, out_dir, numbers)
     table_s4(main_dir, out_dir, numbers)
+    table_s5(RESULTS / "episodes", out_dir, numbers)
+    table_s6(RESULTS / "footprint_val", RESULTS / "footprint_test", out_dir, numbers)
     if (main_dir / "external_windows.csv").exists():
         table2(main_dir, out_dir, numbers)
     table3(abl_dir, out_dir, numbers)
