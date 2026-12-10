@@ -3,9 +3,11 @@
 fig2_skill        (a) CRPS skill against persistence by horizon, perfect-prognosis and NWP meteorology;
                   (b) Brier skill score for P(PM2.5 > 250) and (c) for P(PM2.5 > 120), test period
 fig3_reliability  reliability diagrams of P(PM2.5 > 250) and P(PM2.5 > 120) at h = 3 with forecast meteorology,
-                  VentBox-CQR against the LightGBM-log learner, with forecast counts per bin
+                  the chain (LightGBM-log) against its box-model variant VentBox-CQR, with forecast counts per bin
 fig4_case         October 2024 to February 2025, h = 2 and h = 3 with forecast meteorology: observed PM2.5,
-                  VentBox-CQR median and 80 % interval, LightGBM-log median; and P(PM2.5 > 250)
+                  LightGBM-log median and 80 % interval, VentBox-CQR median; and P(PM2.5 > 250)
+
+The calibrated early-warning chain (learner LightGBM-log) is the focal series; VentBox-CQR is its box-model variant.
 
 Usage: python -I src/fig_results.py [main_dir] [out_dir]
 """
@@ -24,7 +26,9 @@ from analyze_main import crps_from_quantiles, exceed_prob  # noqa: E402
 from common import RESULTS, ROOT, load_city  # noqa: E402
 from figstyle import BASE, C, GREY, MID, NAMES, PAGE_W, SMALL, apply_style, panel_letter  # noqa: E402
 
-ORDER = ("vbox", "log", "qrf", "cnnbilstm", "tide")
+ORDER = ("log", "vbox", "qrf", "cnnbilstm", "tide")
+FOCAL = "log"  # the chain
+CF = dict(C, log=C["vbox"], vbox=C["log"])  # the focal hue goes to the chain
 MARK = {"vbox": "o", "log": "s", "qrf": "^", "cnnbilstm": "v", "tide": "D", "l2": "x"}
 
 
@@ -46,8 +50,8 @@ def fig_skill(main_dir, out_dir, stats):
             # CRPS skill against persistence: persistence is a point forecast, its CRPS equals its MAE
             pm = pers[pers["period"] == pname].set_index("h")["mae"]
             sk = 1 - sub.set_index("h")["crps"] / pm.reindex(sub["h"]).to_numpy()
-            kw = dict(color=C[n], ls=ls, marker=MARK[n], ms=4 if n != "vbox" else 5,
-                      lw=1.6 if n == "vbox" else 0.9, mfc=C[n] if ls == "-" else "white", zorder=3 if n == "vbox" else 2)
+            kw = dict(color=CF[n], ls=ls, marker=MARK[n], ms=4 if n != FOCAL else 5,
+                      lw=1.6 if n == FOCAL else 0.9, mfc=CF[n] if ls == "-" else "white", zorder=3 if n == FOCAL else 2)
             axes[0].plot(sub["h"], sk.to_numpy(), **kw)
             for k, c in enumerate((250, 120)):
                 axes[1 + k].plot(sub["h"], sub[f"bss_{c}"].to_numpy(), **kw)
@@ -65,7 +69,7 @@ def fig_skill(main_dir, out_dir, stats):
         ax.margins(x=0.12, y=0.08)
         ax.axhline(0, color=GREY, lw=0.6)
         panel_letter(ax, "abc"[k], dx=-0.26)
-    handles = [plt.Line2D([], [], color=C[n], marker=MARK[n], lw=1.6 if n == "vbox" else 0.9, ms=4,
+    handles = [plt.Line2D([], [], color=CF[n], marker=MARK[n], lw=1.6 if n == FOCAL else 0.9, ms=4,
                           label=NAMES[n]) for n in learners]
     handles += [plt.Line2D([], [], color=GREY, ls="-", lw=0.9, label="ERA5 meteorology"),
                 plt.Line2D([], [], color=GREY, ls="--", lw=0.9, marker="o", mfc="white", ms=4,
@@ -108,11 +112,11 @@ def fig_reliability(main_dir, out_dir, stats, h=3, mode="nwp"):
             p = exceed_prob(q, taus, c)
             r = reliability(p, o, edges)
             ok = r[:, 2] >= MIN_BIN
-            ax.plot(r[ok, 0], r[ok, 1], marker=MARK[n], color=C[n], lw=1.6 if n == "vbox" else 1.0, ms=4,
-                    label=NAMES[n], zorder=3 if n == "vbox" else 2)
+            ax.plot(r[ok, 0], r[ok, 1], marker=MARK[n], color=CF[n], lw=1.6 if n == FOCAL else 1.0, ms=4,
+                    label=NAMES[n], zorder=3 if n == FOCAL else 2)
             # sharpness: number of forecasts in each probability bin, the two learners side by side
             hx.bar(centres + (j - 0.5) * 0.42 * widths, np.where(r[:, 2] > 0, r[:, 2], np.nan), width=0.42 * widths,
-                   color=C[n], alpha=0.85 if n == "vbox" else 0.7, lw=0)
+                   color=CF[n], alpha=0.85 if n == FOCAL else 0.7, lw=0)
             stats.setdefault("reliability", {})[f"{n}_{c}"] = np.round(r, 4).tolist()
         ax.set_xlim(-0.02, 1.02)
         ax.set_ylim(-0.02, 1.02)
@@ -143,19 +147,19 @@ def fig_case(main_dir, out_dir, stats, mode="nwp", a="2024-10-01", b="2025-02-28
         ax = axes[k]
         v = load_cal(main_dir, "vbox", h, mode)
         lg = load_cal(main_dir, "log", h, mode)
-        if v is None:
+        if v is None or lg is None:
             continue
         v = v[(v["target"] >= a) & (v["target"] <= b)].sort_values("target")
         lg = lg[(lg["target"] >= a) & (lg["target"] <= b)].sort_values("target")
-        ax.fill_between(v["target"], v[f"q{i10}"], v[f"q{i90}"], color=C["vbox"], alpha=0.22, lw=0,
-                        label="VentBox-CQR 80 % interval")
-        ax.plot(v["target"], v[f"q{i50}"], color=C["vbox"], lw=1.3, label="VentBox-CQR median")
-        ax.plot(lg["target"], lg[f"q{i50}"], color=C["log"], lw=0.9, ls="--", label="LightGBM-log median")
+        ax.fill_between(lg["target"], lg[f"q{i10}"], lg[f"q{i90}"], color=CF["log"], alpha=0.22, lw=0,
+                        label="LightGBM-log 80 % interval")
+        ax.plot(lg["target"], lg[f"q{i50}"], color=CF["log"], lw=1.3, label="LightGBM-log median")
+        ax.plot(v["target"], v[f"q{i50}"], color=CF["vbox"], lw=0.9, ls="--", label="VentBox-CQR median")
         ax.plot(obs.index, obs.to_numpy(), color="black", lw=0.9, label="Observed")
         ax.axhline(250, color=GREY, lw=0.6, ls=":")
         ax.text(1.003, 250, "250", transform=ax.get_yaxis_transform(), fontsize=SMALL, color=GREY, va="center",
                 ha="left")
-        ytop = max(ytop, float(v[f"q{i90}"].max()))
+        ytop = max(ytop, float(lg[f"q{i90}"].max()))
         ax.set_ylabel(r"PM$_{2.5}$ (µg m$^{-3}$)")
         ax.set_title(f"{h}-day lead, IFS forecast meteorology", fontsize=BASE)
         ax.margins(x=0.01)
@@ -175,13 +179,13 @@ def fig_case(main_dir, out_dir, stats, mode="nwp", a="2024-10-01", b="2025-02-28
     for ax in axes[:2]:
         ax.set_ylim(0, 1.05 * ytop)
     ax = axes[2]
-    for n, ls in (("vbox", "-"), ("log", "--")):
+    for n, ls in (("log", "-"), ("vbox", "--")):
         cal = load_cal(main_dir, n, 3, mode)
         if cal is None:
             continue
         cal = cal[(cal["target"] >= a) & (cal["target"] <= b)].sort_values("target")
         q = cal[[f"q{i}" for i in range(len(taus))]].to_numpy()
-        ax.plot(cal["target"], exceed_prob(q, taus, 250), color=C[n], ls=ls, lw=1.3 if n == "vbox" else 0.9,
+        ax.plot(cal["target"], exceed_prob(q, taus, 250), color=CF[n], ls=ls, lw=1.3 if n == FOCAL else 0.9,
                 label=NAMES[n])
     sev = obs[obs > 250]
     ax.plot(sev.index, np.full(len(sev), 0.95), "|", color="black", ms=6)

@@ -1,14 +1,16 @@
 # Calibrated early warning of PM2.5 episodes in Delhi
 
 Code for the letter "Calibrated early warning of PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
-University), prepared for Environmental Research Letters. It forecasts the daily city-mean PM2.5 of Delhi one to
-three days ahead as 19 quantiles, calibrates them with conformalised quantile regression and adaptive conformal
-tracking, and tests a box-model transform, VentBox-CQR, against the same learner without it, a quantile regression
-forest, a CNN-BiLSTM with attention, TiDE and the published operational systems. The forecasts of the three lead
-days are joined by a Gaussian copula into forecasts of multi-day episodes, and back-trajectory footprints of upwind
-fires and emissions are tested as transport predictors (supplementary section S1). Eighteen hybrid and fusion
-candidates built on LightGBM-log were screened on the validation years and the winner was tested once
-(supplementary section S2).
+University), prepared for Environmental Research Letters. It proposes a calibrated early-warning chain for the daily
+city-mean PM2.5 of Delhi one to three days ahead: LightGBM quantile regression of log PM2.5 (LightGBM-log) for 19
+quantiles, conformalised quantile regression with adaptive conformal tracking, warning levels selected on the
+validation years and a Gaussian copula that joins the three lead days into forecasts of multi-day episodes. The
+chain is compared with persistence, climatology, a quantile regression forest, a CNN-BiLSTM with attention, TiDE and
+the published operational systems, and three limits of its warnings are tested: the learner, with eighteen hybrid
+and fusion candidates screened on the validation years, the winner tested once (supplementary section S2); the
+physics, with a box-model prior, VentBox-CQR, that learns a ventilation-normalised emission index, and with
+back-trajectory footprints of upwind fires and emissions (supplementary section S1); and the meteorology, with the
+same forecasts made with ERA5 and with archived IFS forecasts of the target day.
 
 Every number, table and figure of the letter and its supplement is written by the scripts below from the result
 files; nothing is typed by hand.
@@ -39,8 +41,9 @@ Run every script from the repository root with `python -I`; paths are passed as 
    `src/exp_tune.py <h> level 1 8 10` for h = 1, 2, 3, giving `results/tune/best_theta_h{h}_level_fire1.json`.
 3. Rolling-origin main run, 2020 to September 2026: `src/exp_main.py level 1` for the tree learners and
    `src/exp_dl.py 1` for the networks, giving `results/main/raw_*.parquet`.
-4. Calibration and scores: `src/analyze_main.py`, giving `metrics.csv`, `tests.csv`, `etas.json`,
-   `warning_levels.json` and the calibrated tables `cal_*.parquet` in `results/main`.
+4. Calibration and scores: `src/analyze_main.py`, giving `metrics.csv`, `tests.csv` (VentBox-CQR against each
+   learner), `etas.json`, `warning_levels.json` and the calibrated tables `cal_*.parquet` in `results/main`; then
+   `src/tests_chain.py`, giving `tests_chain.csv`, the same tests with LightGBM-log, the learner of the chain, first.
 5. Published evaluation windows: `src/compare_external.py`, with the published values in
    `literature/notes/benchmarks_external.csv`, each traced to the table and page of its source.
 6. Loss under forecast meteorology: `src/diag_vpath.py` and `src/exp_vcal.py`.
