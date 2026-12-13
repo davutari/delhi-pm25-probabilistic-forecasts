@@ -76,12 +76,12 @@ def main():
     ax = fig.add_subplot(gs[0, :])
     s = pm[pm.index >= "2018-01-01"]
     ax.axvspan(pd.Timestamp("2024-01-01"), s.index.max(), color="#EEEEEE", lw=0, zorder=0)
-    ax.plot(s.index, s.to_numpy(), color="#333333", lw=0.6, zorder=2)
+    ax.plot(s.index, s.to_numpy(), color="#24292F", lw=0.6, zorder=2)
     for c, lab in ((120, "very poor, 120"), (250, "severe, 250")):
-        ax.axhline(c, color=C["vbox"] if c == 250 else C["log"], lw=0.9, ls="--", zorder=1)
+        ax.axhline(c, color=GREY, lw=0.9, ls="--" if c == 250 else ":", zorder=1)
         ax.text(s.index.max() + pd.Timedelta(days=20), c, lab, va="center", ha="left", fontsize=MID,
-                color=C["vbox"] if c == 250 else C["log"])
-    ax.text(pd.Timestamp("2024-02-01"), 640, "test period", fontsize=MID, color=GREY, va="top")
+                color="black")
+    ax.text(pd.Timestamp("2024-02-01"), 640, "test period", fontsize=MID, color="black", va="top")
     ax.set_ylabel(r"PM$_{2.5}$ (µg m$^{-3}$)")
     ax.set_ylim(0, 680)
     ax.set_xlim(s.index.min() - pd.Timedelta(days=15), s.index.max() + pd.Timedelta(days=15))
@@ -96,9 +96,9 @@ def main():
         m = (x >= a) & (x <= b)
         bx.append(np.exp(np.median(x[m])))
         by.append(np.exp(np.median(y[m])))
-    ax.plot(bx, by, "D", ms=4.5, color=C["vbox"], mec="white", mew=0.5, zorder=3, label="binned median")
+    ax.plot(bx, by, "D", ms=4.5, color="#24292F", mec="white", mew=0.5, zorder=3, label="binned median")
     xx = np.linspace(x.min(), x.max(), 50)
-    ax.plot(np.exp(xx), np.exp(icpt + slope * xx), color=C["vbox"], lw=1.0, zorder=2)
+    ax.plot(np.exp(xx), np.exp(icpt + slope * xx), color="#24292F", lw=1.0, zorder=2)
     ax.set_xscale("log")
     ax.set_yscale("log")
     fmt = FuncFormatter(lambda v, _: f"{v:g}")
@@ -112,22 +112,22 @@ def main():
     ax.set_title("Stagnant days are polluted days")
     ax.text(0.97, 0.95, f"slope {slope:.2f}".replace("-", "−") + f"\nn = {sel.sum()} days", transform=ax.transAxes,
             ha="right", va="top",
-            fontsize=MID, color=C["vbox"])
+            fontsize=MID, color="black")
     ax.legend(loc="lower left", fontsize=MID, handletextpad=0.3, borderaxespad=0.2, markerscale=1.5)
     ax.margins(0.04)
     panel_letter(ax, "b", dx=-0.17)
     # (c) R2 against p
     ax = fig.add_subplot(gs[1, 1])
-    ax.plot(ps, curves["win"], color=C["vbox"], lw=1.4)
-    ax.plot(ps, curves["sum"], color=C["log"], lw=1.2, ls="--")
+    ax.plot(ps, curves["win"], color="#24292F", lw=1.4)
+    ax.plot(ps, curves["sum"], color=GREY, lw=1.2, ls="--")
     iw = int(np.argmax(curves["win"]))
-    ax.text(ps[iw], curves["win"][iw] + 0.012, "October to February", fontsize=MID, color=C["vbox"], ha="center",
+    ax.text(ps[iw], curves["win"][iw] + 0.012, "October to February", fontsize=MID, color="black", ha="center",
             va="bottom")
     k = int(np.argmin(np.abs(ps - 0.35)))
-    ax.text(ps[k] + 0.08, curves["sum"][k] - 0.012, "March to September", fontsize=MID, color=C["log"], ha="left",
+    ax.text(ps[k] + 0.08, curves["sum"][k] - 0.012, "March to September", fontsize=MID, color="black", ha="left",
             va="top")
     ax.axvline(-1, color=GREY, lw=0.6, ls=":")
-    ax.text(-0.97, 0.125, "arithmetic\nmean", fontsize=SMALL, color=GREY, va="bottom")
+    ax.text(-0.97, 0.125, "arithmetic\nmean", fontsize=SMALL, color="black", va="bottom")
     for h, t in tuned.items():
         ax.plot([t["p"]], [0], marker="^", ms=5, color="black", clip_on=False, zorder=4)
         ax.text(t["p"], 0.012, f"{h}", fontsize=SMALL, ha="center", va="bottom")

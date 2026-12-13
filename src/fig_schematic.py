@@ -3,7 +3,7 @@
 Observe  MODIS active fires in India of 4 to 13 November 2024 (confidence >= 30, vegetation fires, the detections
          behind the fire predictors) over the EDGAR v8.1 anthropogenic PM2.5 emissions of 2022 (orientation only),
          the ERA5 100 m wind averaged over the IST day of 13 November 2024 on the 2 degree grid, the Punjab-Haryana
-         box and the 400 km north-west sector of the fire predictors; cards for the three data sources
+         box and the 400 km sector, south-west to north of Delhi, of the fire predictors; cards for the three data sources
 Learn    predictors, LightGBM quantile regression and conformal calibration
 Warn     the LightGBM-log forecast issued at the end of 13 November 2024 with IFS meteorology for 14 to 16 November
          (CQR + ACI, results/main), the observed daily means, P(PM2.5 > 250) against the warning levels p*
@@ -33,7 +33,7 @@ from common import RESULTS, ROOT, load_city  # noqa: E402
 from exp_main import TAUS  # noqa: E402
 from figstyle import apply_style  # noqa: E402
 
-W, H = 6.02, 4.62                    # inches; 153 mm is the text width of the iopjournal class
+W, H = 6.02, 6.15                    # inches; 153 mm is the text width of the iopjournal class
 RAW = ROOT / "data" / "raw"
 ISSUE = pd.Timestamp("2024-11-13")
 FIRE_DAYS = ("2024-11-04", "2024-11-13")
@@ -41,10 +41,13 @@ HIST_DAYS = 7
 EXT = (70.0, 84.0, 24.0, 34.0)       # lon0, lon1, lat0, lat1 of the map
 DELHI = (28.61, 77.21)               # reference point of the fire predictors (src/fetch_firms.py)
 BOX = dict(lat_min=29.5, lat_max=32.6, lon_min=73.8, lon_max=77.6)
-COL = dict(fire="#D55E00", fire_dark="#8F3A00", met="#0072B2", ground="#009E73", cal="#6E6E6E",
-           model="#5B4A8B", head="#2E3440", panel="#F2F3F5", sev="#B2182B", vp="#E69F00", ink="#222222",
-           soft="#444444", edge="#D5D9DF")
-T9, T8, T7 = 9, 8, 7
+# house style of the schematics (paper-schematics, gh-schematic.sty): all text black, grey strokes and frames,
+# one accent colour (blue) for the forecast chain the paper adds; light illustration colours for the data sources
+COL = dict(fire="#BC4C00", fire_dark="#8A3A00", met="#57606A", ground="#2DA44E", cal="#8C959F",
+           model="#0969DA", tint="#DDF4FF", head="#EAEEF2", head_edge="#D0D7DE", line="#57606A",
+           muted="#8C959F", panel="#F6F8FA", sev="#57606A", vp="#57606A", ink="#000000", soft="#000000",
+           edge="#D0D7DE", lamp="#E3B341")
+T9, T8, T7 = 10, 9, 8
 CHECK = []                           # (text artist, container box in inches or None) for the layout check
 
 
@@ -114,7 +117,7 @@ def chevron(ax, x, y, w, h, tip, fc, notch=True):
     pts = [(x, y), (x + w - tip, y), (x + w, y + h / 2), (x + w - tip, y + h), (x, y + h)]
     if notch:
         pts.append((x + tip, y + h / 2))
-    ax.add_patch(Polygon(pts, closed=True, fc=fc, ec="none", zorder=2))
+    ax.add_patch(Polygon(pts, closed=True, fc=fc, ec=COL["head_edge"], lw=0.8, zorder=2))
 
 
 def down_arrow(ax, x, y0, y1, c):
@@ -230,14 +233,14 @@ def draw_map(fig, rect, stats):
     qv = ax.quiver(g["lon"], g["lat"], g["u"], g["v"], color=COL["met"], scale=22, scale_units="inches",
                    width=0.007, headwidth=4, headlength=4.5, headaxislength=4, zorder=5)
     ax.quiverkey(qv, 0.14, 0.06, 5, r"5 m s$^{-1}$", labelpos="N", coordinates="axes", color=COL["met"],
-                 labelcolor=COL["met"], fontproperties={"size": T7}, labelsep=0.03)
+                 labelcolor="black", fontproperties={"size": T7}, labelsep=0.03)
     ax.scatter([DELHI[1]], [DELHI[0]], marker="*", s=80, c="black", ec="white", lw=0.6, zorder=6)
     halo = dict(fc="white", ec="none", pad=0.5, alpha=0.85)
     t1 = ax.text(DELHI[1] + 0.40, DELHI[0] - 0.30, "Delhi", fontsize=T7, ha="left", va="top", zorder=7, bbox=halo)
-    t2 = ax.text(BOX["lon_min"] - 0.1, BOX["lat_max"] + 0.22, "Punjab–Haryana box", fontsize=T7,
-                 color=COL["fire_dark"], ha="left", va="bottom", zorder=7, bbox=halo)
+    t2 = ax.text(BOX["lon_min"] - 0.4, BOX["lat_max"] + 0.22, "Punjab–Haryana box", fontsize=T7,
+                 color="black", ha="left", va="bottom", zorder=7, bbox=halo)
     la_k, lo_k = destination(DELHI[0], DELHI[1], 255.0, 400.0)
-    t3 = ax.text(71.75, la_k - 0.55, "400 km", fontsize=T7, color=COL["fire_dark"], ha="center", va="center",
+    t3 = ax.text(71.75, la_k - 0.55, "400 km", fontsize=T7, color="black", ha="center", va="center",
                  zorder=7, bbox=halo)
     CHECK.extend([(t1, None), (t2, None), (t3, None)])
     ax.set_xlim(lon0, lon1)
@@ -265,15 +268,13 @@ def draw_fan(fig, rect, rows, stats):
     pm = load_city()["pm25"]
     hist = pm.loc[ISSUE - pd.Timedelta(days=HIST_DAYS - 1):ISSUE]
     x_hist = hist.index.day.to_numpy()
-    ax.axhline(120, color=COL["vp"], lw=0.8, ls=(0, (4, 2)), zorder=1)
+    ax.axhline(120, color=COL["vp"], lw=0.8, ls=(0, (1, 1.5)), zorder=1)
     ax.axhline(250, color=COL["sev"], lw=0.8, ls=(0, (4, 2)), zorder=1)
-    CHECK.append((ax.text(x_hist[0] - 0.45, 116, "very poor", fontsize=T7, color=COL["vp"], va="top", ha="left"),
-                  None))
-    CHECK.append((ax.text(x_hist[0] - 0.45, 254, "severe", fontsize=T7, color=COL["sev"], va="bottom", ha="left"),
-                  None))
+    CHECK.append((ax.text(x_hist[0] - 0.45, 116, "very poor", fontsize=T7, va="top", ha="left"), None))
+    CHECK.append((ax.text(x_hist[0] - 0.45, 254, "severe", fontsize=T7, va="bottom", ha="left"), None))
     xi = ISSUE.day + 0.5
-    ax.axvline(xi, color="#888888", lw=0.7, zorder=1)
-    CHECK.append((ax.text(xi + 0.12, 650, "issue", fontsize=T7, color="#555555", ha="left", va="top"), None))
+    ax.axvline(xi, color=COL["muted"], lw=0.7, zorder=1)
+    CHECK.append((ax.text(xi + 0.12, 650, "issue", fontsize=T7, ha="left", va="top"), None))
     ax.plot(x_hist, hist.to_numpy(), color="black", lw=1.1, marker="o", ms=2.4, zorder=5)
     obs = []
     for r in rows:
@@ -312,8 +313,7 @@ def draw_bars(fig, rect, rows):
     ax.bar(x, p, width=0.55, color=COL["model"], alpha=0.85, zorder=2)
     for xi, pi, si in zip(x, p, ps):
         ax.plot([xi - 0.38, xi + 0.38], [si, si], color="black", lw=1.2, zorder=3)
-        CHECK.append((ax.text(xi, max(pi, si) + 0.05, f"{pi:.2f}", fontsize=T7, ha="center", va="bottom",
-                              color=COL["model"]), None))
+        CHECK.append((ax.text(xi, max(pi, si) + 0.05, f"{pi:.2f}", fontsize=T7, ha="center", va="bottom"), None))
     CHECK.append((ax.text(3.45, ps[-1], r"$p^*$", fontsize=T7, ha="left", va="center"), None))
     ax.set_xlim(0.45, 3.75)
     ax.set_ylim(0, 1.0)
@@ -364,36 +364,36 @@ def main():
         return [x / W, y / H, w / W, h / H]
 
     xO, wO, xL, wL, xR, wR = 0.02, 2.08, 2.22, 1.78, 4.12, 1.88
-    yP0, yH, hH = 0.70, 4.33, 0.27
+    yP0, yH, hH = 0.74, H - 0.30, 0.28
     pan_top = yH - 0.05
     for x, w in ((xO, wO), (xL, wL), (xR, wR)):
         rbox(cv, x, yP0, w, pan_top - yP0, COL["panel"], r=0.08, z=0)
     for x0, x1 in ((xO + wO, xL), (xL + wL, xR)):     # flow marks between the panels
         xm, ym = 0.5 * (x0 + x1), 0.5 * (yP0 + pan_top)
-        cv.add_patch(Polygon([(xm - 0.04, ym - 0.11), (xm + 0.045, ym), (xm - 0.04, ym + 0.11)], fc=COL["head"],
+        cv.add_patch(Polygon([(xm - 0.04, ym - 0.11), (xm + 0.045, ym), (xm - 0.04, ym + 0.11)], fc=COL["line"],
                              ec="none", zorder=3))
     for k, (x, w, lab) in enumerate(((xO, wO, "Observe"), (xL, wL, "Learn"), (xR, wR, "Warn"))):
         chevron(cv, x, yH, w + (0.10 if k < 2 else 0), hH, 0.10, COL["head"], notch=k > 0)
         xc = x + 0.20 + (0.06 if k else 0)
-        cv.add_patch(Circle((xc, yH + hH / 2), 0.085, fc="white", ec="none", zorder=3))
-        text(cv, xc, yH + hH / 2, str(k + 1), size=T8, ha="center", va="center", color=COL["head"],
-             fontweight="bold")
-        text(cv, xc + 0.14, yH + hH / 2, lab, size=T9, va="center", color="white", fontweight="bold")
+        cv.add_patch(Circle((xc, yH + hH / 2), 0.095, fc="white", ec=COL["line"], lw=0.8, zorder=3))
+        text(cv, xc, yH + hH / 2, str(k + 1), size=T8, ha="center", va="center", fontweight="bold")
+        text(cv, xc + 0.15, yH + hH / 2, lab, size=T9, va="center", fontweight="bold")
 
     # ---------------------------------------------------------------- 1 Observe
     obs_box = (xO, yP0, xO + wO, pan_top)
     seq_text(fig, cv, xO + 0.08, pan_top - 0.06,
-             [("fires 4–13 Nov", COL["fire"]), (", ", COL["soft"]), ("wind 13 Nov", COL["met"]),
-              (", ", COL["soft"]), ("emissions", "#777777")], box=obs_box)
+             [("● ", COL["fire"]), ("fires 4–13 Nov, ", COL["ink"]), ("➝ ", COL["met"]),
+              ("wind 13 Nov,", COL["ink"])], box=obs_box)
+    seq_text(fig, cv, xO + 0.08, pan_top - 0.20, [("■ ", "#9A9A9A"), ("emissions", COL["ink"])], box=obs_box)
     map_w = 1.60
     map_h = map_w / ((EXT[1] - EXT[0]) * np.cos(np.deg2rad(29.0)) / (EXT[3] - EXT[2]))
-    map_top = pan_top - 0.24
+    map_top = pan_top - 0.44
     draw_map(fig, rect(xO + 0.38, map_top - map_h, map_w, map_h), stats)
-    cards = (("Satellite fires", COL["fire"], "MODIS fires, NASA FIRMS:\ncounts in box and sector,\nradiative power in the box"),
-             ("Weather model", COL["met"], "ECMWF ERA5 for training,\nIFS forecasts in operation:\nwind, mixing height, humidity"),
-             ("Ground stations", COL["ground"], "37 stations (CPCB), hourly\nPM$_{2.5}$, seven co-pollutants,\nweather; daily city means"))
-    card_h, gap = 0.565, 0.04
-    y_top = map_top - map_h - 0.20
+    cards = (("Satellite fires", COL["fire"], "MODIS fires, NASA\nFIRMS: counts in box\nand sector, radiative\npower in the box"),
+             ("Weather model", COL["met"], "ECMWF ERA5 for training,\nIFS forecasts in\noperation: wind, mixing\nheight, humidity"),
+             ("Ground stations", COL["ground"], "37 stations (CPCB),\nhourly PM$_{2.5}$, seven\nco-pollutants, weather;\ndaily city means"))
+    card_h, gap = 0.80, 0.05
+    y_top = map_top - map_h - 0.24
     for i, (title, c, body) in enumerate(cards):
         yt = y_top - i * (card_h + gap)
         cb = rbox(cv, xO + 0.06, yt - card_h, wO - 0.12, card_h, "white", ec=COL["edge"], lw=0.6, r=0.05, z=1)
@@ -404,80 +404,79 @@ def main():
             icon_globe(cv, cx, cy - 0.02, 0.14, c)
         else:
             icon_station(cv, cx, cy, 0.40, c)
-        text(cv, xO + 0.53, yt - 0.04, title, size=T8, color=c, fontweight="bold", box=cb)
-        text(cv, xO + 0.53, yt - 0.18, body, size=T7, box=cb)
+        text(cv, xO + 0.53, yt - 0.04, title, size=T8, fontweight="bold", box=cb)
+        text(cv, xO + 0.53, yt - 0.21, body, size=T7, box=cb)
     stats["layout"] = {"observe_cards_bottom": round(y_top - 3 * card_h - 2 * gap, 3), "panel_bottom": yP0}
 
     # ---------------------------------------------------------------- 2 Learn
     xi, wi = xL + 0.07, wL - 0.14
-    a_top, a_h = pan_top - 0.07, 1.42
+    a_top, a_h = pan_top - 0.07, 2.30
     ab = rbox(cv, xi, a_top - a_h, wi, a_h, "white", ec=COL["edge"], lw=0.6, r=0.05, z=1)
-    text(cv, xi + 0.08, a_top - 0.05, "Predictors, end of day D", size=T8, fontweight="bold", box=ab)
-    items = ((COL["ground"], "PM$_{2.5}$ of the past 7 days,\nspread and maximum"),
-             (COL["ground"], "other pollutants, weather"),
-             (COL["met"], "log ventilation $V = U_{10}h$,\nhumidity factor, rain"),
+    text(cv, xi + 0.08, a_top - 0.05, "Predictors,\nend of day D", size=T8, fontweight="bold", box=ab)
+    items = ((COL["ground"], "PM$_{2.5}$ of the past\n7 days, spread and\nmaximum"),
+             (COL["ground"], "other pollutants,\nweather"),
+             (COL["met"], "log ventilation\n$V = U_{10}h$, humidity\nfactor, rain"),
              (COL["fire"], "fire counts and power"),
-             (COL["cal"], "season, weekday, Diwali"))
-    yy = a_top - 0.25
+             (COL["cal"], "season, weekday,\nDiwali"))
+    yy = a_top - 0.42
     for c, s in items:
         cv.add_patch(Rectangle((xi + 0.09, yy - 0.085), 0.065, 0.065, fc=c, ec="none", zorder=8))
         text(cv, xi + 0.20, yy, s, size=T7, box=ab)
-        yy -= 0.125 * (s.count("\n") + 1) + 0.035
+        yy -= 0.142 * (s.count("\n") + 1) + 0.03
     text(cv, xi + wi - 0.08, a_top - a_h + 0.05, "83 to 87 predictors", size=T7, ha="right", va="bottom",
-         color="#555555", style="italic", box=ab)
+         style="italic", box=ab)
     b_top = a_top - a_h - 0.14
-    down_arrow(cv, xL + wL / 2, a_top - a_h, b_top, COL["head"])
-    b_h = 1.10
-    bb = rbox(cv, xi, b_top - b_h, wi, b_h, "white", ec=COL["model"], lw=0.9, r=0.05, z=1)
+    down_arrow(cv, xL + wL / 2, a_top - a_h, b_top, COL["line"])
+    b_h = 1.30
+    bb = rbox(cv, xi, b_top - b_h, wi, b_h, COL["tint"], ec=COL["model"], lw=1.2, r=0.05, z=1)
     icon_computer(cv, xi + wi - 0.29, b_top - 0.24, 0.46, COL["model"])
-    text(cv, xi + 0.08, b_top - 0.05, "LightGBM-log", size=T8, fontweight="bold", color=COL["model"], box=bb)
-    text(cv, xi + 0.08, b_top - 0.20, "quantile\nregression", size=T7, color=COL["model"], box=bb)
-    text(cv, xi + 0.08, b_top - 0.48, "19 quantiles of log PM$_{2.5}$,\npinball loss, 600 trees,\n"
-         "two seeds, refit every year;\n1.4–2.0 min per year and\nlead on a laptop CPU", size=T7, box=bb)
+    text(cv, xi + 0.08, b_top - 0.05, "LightGBM-log", size=T8, fontweight="bold", box=bb)
+    text(cv, xi + 0.08, b_top - 0.22, "quantile\nregression", size=T7, box=bb)
+    text(cv, xi + 0.08, b_top - 0.55, "19 quantiles of log PM$_{2.5}$,\npinball loss, 600 trees,\n"
+         "two seeds, refit every\nyear; 1.4–2.0 min per\nyear and lead on a\nlaptop CPU", size=T7, box=bb)
     c_top = b_top - b_h - 0.14
-    down_arrow(cv, xL + wL / 2, b_top - b_h, c_top, COL["head"])
+    down_arrow(cv, xL + wL / 2, b_top - b_h, c_top, COL["model"])
     c_h = c_top - (yP0 + 0.07)
-    cb = rbox(cv, xi, c_top - c_h, wi, c_h, "white", ec=COL["model"], lw=0.9, r=0.05, z=1)
-    text(cv, xi + 0.08, c_top - 0.05, "Conformal calibration", size=T8, fontweight="bold", color=COL["model"],
-         box=cb)
-    text(cv, xi + 0.08, c_top - 0.20, "offsets from last year's\nerrors, updated daily:", size=T7, box=cb)
-    text(cv, xi + 0.06, c_top - 0.50, r"$d_k \leftarrow d_k + \eta\,(\mathbf{1}\{y > q_k\} - 1 + \tau_k)$",
-         size=T7, color=COL["model"], box=cb)
+    cb = rbox(cv, xi, c_top - c_h, wi, c_h, COL["tint"], ec=COL["model"], lw=1.2, r=0.05, z=1)
+    text(cv, xi + 0.08, c_top - 0.05, "Conformal\ncalibration", size=T8, fontweight="bold", box=cb)
+    text(cv, xi + 0.08, c_top - 0.40, "offsets from last year's\nerrors, updated daily:", size=T7, box=cb)
+    text(cv, xi + 0.08, c_top - 0.70, "$d_k \\leftarrow d_k$\n$\\quad+\\,\\eta\\,(\\mathbf{1}\\{y > q_k\\} - 1 + \\tau_k)$",
+         size=T7, box=cb)
 
     # ---------------------------------------------------------------- 3 Warn
     warn_box = (xR, yP0, xR + wR, pan_top)
-    text(cv, xR + 0.08, pan_top - 0.06, "Issued 13 Nov 2024, IFS weather", size=T7, color=COL["soft"], box=warn_box)
-    fan_l, fan_w = xR + 0.40, wR - 0.47
-    fan_top, fan_h = pan_top - 0.34, 1.28
+    text(cv, xR + 0.08, pan_top - 0.06, "Issued 13 Nov 2024,\nIFS weather", size=T7, box=warn_box)
+    fan_l, fan_w = xR + 0.42, wR - 0.49
+    fan_top, fan_h = pan_top - 0.52, 1.42
     rows = forecast_rows()
     draw_fan(fig, rect(fan_l, fan_top - fan_h, fan_w, fan_h), rows, stats)
-    bar_top, bar_h = fan_top - fan_h - 0.36, 0.78
+    bar_top, bar_h = fan_top - fan_h - 0.42, 0.90
     draw_bars(fig, rect(fan_l, bar_top - bar_h, fan_w, bar_h), rows)
-    k_top = bar_top - bar_h - 0.25
+    k_top = bar_top - bar_h - 0.30
     k_h = k_top - (yP0 + 0.07)
     kb = rbox(cv, xR + 0.07, k_top - k_h, wR - 0.14, k_h, "white", ec=COL["edge"], lw=0.6, r=0.05, z=1)
     ty = k_top - k_h / 2
-    cv.add_patch(Polygon([(xR + 0.17, ty - 0.09), (xR + 0.37, ty - 0.09), (xR + 0.27, ty + 0.10)], fc=COL["sev"],
-                         ec="none", zorder=8))
-    text(cv, xR + 0.27, ty + 0.05, "!", size=T7, ha="center", color="white", fontweight="bold")
-    text(cv, xR + 0.45, k_top - 0.06, "Warning when P ≥ $p^*$:\nissued for all three days,\nall three were severe",
-         size=T7, box=kb)
+    cv.add_patch(Polygon([(xR + 0.15, ty - 0.10), (xR + 0.39, ty - 0.10), (xR + 0.27, ty + 0.12)], fc=COL["lamp"],
+                         ec=COL["line"], lw=0.7, joinstyle="round", zorder=8))
+    text(cv, xR + 0.27, ty + 0.06, "!", size=T7, ha="center", fontweight="bold")
+    text(cv, xR + 0.45, ty, "Warning when P ≥ $p^*$:\nissued for all three\ndays, all three were\nsevere",
+         size=T7, va="center", box=kb)
 
     # ---------------------------------------------------------------- design strip
     t0, t1 = pd.Timestamp("2018-01-01"), pd.Timestamp("2026-10-01")
-    xa, xb, yb, hb = 0.90, 5.62, 0.28, 0.11
+    xa, xb, yb, hb = 0.90, 5.62, 0.22, 0.11
 
     def tx(t):
         return xa + (xb - xa) * (pd.Timestamp(t) - t0) / (t1 - t0)
-    segs = (("2018-01-01", "2021-01-01", "#C9CDD4", "rolling-origin training from 2018"),
-            ("2021-01-01", "2024-01-01", "#8C95A3", "validation: selection only"),
-            ("2024-01-01", "2026-10-01", COL["head"], "test: 999 days ERA5, 919 days IFS"))
+    segs = (("2018-01-01", "2021-01-01", COL["edge"], "rolling-origin training\nfrom 2018"),
+            ("2021-01-01", "2024-01-01", COL["muted"], "validation:\nselection only"),
+            ("2024-01-01", "2026-10-01", COL["line"], "test: 999 days ERA5,\n919 days IFS"))
     for a, b, c, lab in segs:
         cv.add_patch(Rectangle((tx(a), yb), tx(b) - tx(a), hb, fc=c, ec="white", lw=0.8, zorder=3))
         text(cv, 0.5 * (tx(a) + tx(b)), yb + hb + 0.04, lab, size=T7, ha="center", va="bottom")
     for t, lab in (("2018-01-01", "2018"), ("2021-01-01", "2021"), ("2024-01-01", "2024"),
                    ("2026-10-01", "Sep 2026")):
-        text(cv, tx(t), yb - 0.03, lab, size=T7, ha="center", va="top", color=COL["soft"])
+        text(cv, tx(t), yb - 0.03, lab, size=T7, ha="center", va="top")
     text(cv, 0.06, yb + hb / 2, "Design", size=T8, va="center", fontweight="bold")
 
     out = ROOT / "manuscript" / "figures" / "fig0_schematic.png"

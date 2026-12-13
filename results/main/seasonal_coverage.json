@@ -1,0 +1,187 @@
+{
+ "learner": "log",
+ "variant": "cqr_aci",
+ "quantile": 0.95,
+ "rows": [
+  {
+   "h": 1,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Oct-Feb",
+   "n": 453,
+   "cover_q95": 0.9316,
+   "mean_p250": 0.1228,
+   "obs_freq_250": 0.1369
+  },
+  {
+   "h": 1,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Mar-Sep",
+   "n": 638,
+   "cover_q95": 0.9639,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 1,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 362,
+   "cover_q95": 0.9337,
+   "mean_p250": 0.0988,
+   "obs_freq_250": 0.1215
+  },
+  {
+   "h": 1,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 637,
+   "cover_q95": 0.9655,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 1,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 302,
+   "cover_q95": 0.9404,
+   "mean_p250": 0.1018,
+   "obs_freq_250": 0.1325
+  },
+  {
+   "h": 1,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 617,
+   "cover_q95": 0.9676,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 2,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Oct-Feb",
+   "n": 453,
+   "cover_q95": 0.9227,
+   "mean_p250": 0.1241,
+   "obs_freq_250": 0.1369
+  },
+  {
+   "h": 2,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Mar-Sep",
+   "n": 638,
+   "cover_q95": 0.9624,
+   "mean_p250": 0.0001,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 2,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 362,
+   "cover_q95": 0.9337,
+   "mean_p250": 0.0987,
+   "obs_freq_250": 0.1215
+  },
+  {
+   "h": 2,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 637,
+   "cover_q95": 0.9717,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 2,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 302,
+   "cover_q95": 0.9238,
+   "mean_p250": 0.1036,
+   "obs_freq_250": 0.1325
+  },
+  {
+   "h": 2,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 617,
+   "cover_q95": 0.9757,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 3,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Oct-Feb",
+   "n": 453,
+   "cover_q95": 0.9183,
+   "mean_p250": 0.1206,
+   "obs_freq_250": 0.1369
+  },
+  {
+   "h": 3,
+   "mode": "pp",
+   "period": "2021-2023",
+   "season": "Mar-Sep",
+   "n": 638,
+   "cover_q95": 0.9671,
+   "mean_p250": 0.0001,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 3,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 362,
+   "cover_q95": 0.9309,
+   "mean_p250": 0.1019,
+   "obs_freq_250": 0.1215
+  },
+  {
+   "h": 3,
+   "mode": "pp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 637,
+   "cover_q95": 0.9655,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  },
+  {
+   "h": 3,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Oct-Feb",
+   "n": 302,
+   "cover_q95": 0.9205,
+   "mean_p250": 0.0997,
+   "obs_freq_250": 0.1325
+  },
+  {
+   "h": 3,
+   "mode": "nwp",
+   "period": "2024-2026",
+   "season": "Mar-Sep",
+   "n": 617,
+   "cover_q95": 0.9741,
+   "mean_p250": 0.0,
+   "obs_freq_250": 0.0
+  }
+ ]
+}

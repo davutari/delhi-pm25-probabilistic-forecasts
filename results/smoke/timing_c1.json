@@ -1,0 +1,239 @@
+{
+ "setting": "fixed",
+ "members": [
+  "log",
+  "qrf",
+  "vbox",
+  "cnnbilstm",
+  "tide"
+ ],
+ "repeats": 3,
+ "machine": {
+  "processor": "Intel64 Family 6 Model 71 Stepping 1, GenuineIntel",
+  "python": "3.10.4"
+ },
+ "runs": [
+  {
+   "repeat": 0,
+   "h": 1,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.678,
+   "regimes_s": 0.788,
+   "update_s": 0.597,
+   "total_s": 2.063
+  },
+  {
+   "repeat": 0,
+   "h": 1,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.757,
+   "regimes_s": 1.143,
+   "update_s": 0.71,
+   "total_s": 2.61
+  },
+  {
+   "repeat": 0,
+   "h": 2,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.518,
+   "regimes_s": 0.831,
+   "update_s": 0.704,
+   "total_s": 2.053
+  },
+  {
+   "repeat": 0,
+   "h": 2,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.717,
+   "regimes_s": 1.168,
+   "update_s": 0.598,
+   "total_s": 2.483
+  },
+  {
+   "repeat": 0,
+   "h": 3,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.407,
+   "regimes_s": 0.936,
+   "update_s": 0.733,
+   "total_s": 2.077
+  },
+  {
+   "repeat": 0,
+   "h": 3,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.836,
+   "regimes_s": 1.203,
+   "update_s": 0.675,
+   "total_s": 2.714
+  },
+  {
+   "repeat": 1,
+   "h": 1,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.469,
+   "regimes_s": 0.006,
+   "update_s": 0.744,
+   "total_s": 1.219
+  },
+  {
+   "repeat": 1,
+   "h": 1,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.855,
+   "regimes_s": 1.124,
+   "update_s": 0.701,
+   "total_s": 2.68
+  },
+  {
+   "repeat": 1,
+   "h": 2,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.429,
+   "regimes_s": 0.009,
+   "update_s": 0.653,
+   "total_s": 1.092
+  },
+  {
+   "repeat": 1,
+   "h": 2,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.764,
+   "regimes_s": 1.408,
+   "update_s": 0.886,
+   "total_s": 3.058
+  },
+  {
+   "repeat": 1,
+   "h": 3,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.532,
+   "regimes_s": 0.009,
+   "update_s": 0.795,
+   "total_s": 1.336
+  },
+  {
+   "repeat": 1,
+   "h": 3,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.683,
+   "regimes_s": 1.203,
+   "update_s": 0.761,
+   "total_s": 2.647
+  },
+  {
+   "repeat": 2,
+   "h": 1,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.528,
+   "regimes_s": 0.006,
+   "update_s": 0.667,
+   "total_s": 1.202
+  },
+  {
+   "repeat": 2,
+   "h": 1,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.923,
+   "regimes_s": 1.29,
+   "update_s": 0.665,
+   "total_s": 2.878
+  },
+  {
+   "repeat": 2,
+   "h": 2,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.475,
+   "regimes_s": 0.008,
+   "update_s": 0.785,
+   "total_s": 1.268
+  },
+  {
+   "repeat": 2,
+   "h": 2,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.879,
+   "regimes_s": 1.413,
+   "update_s": 0.832,
+   "total_s": 3.125
+  },
+  {
+   "repeat": 2,
+   "h": 3,
+   "mode": "pp",
+   "rows": 2456,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 0.517,
+   "regimes_s": 0.009,
+   "update_s": 0.801,
+   "total_s": 1.327
+  },
+  {
+   "repeat": 2,
+   "h": 3,
+   "mode": "nwp",
+   "rows": 2450,
+   "first_year": 2020,
+   "last_year": 2026,
+   "load_s": 1.004,
+   "regimes_s": 1.24,
+   "update_s": 0.675,
+   "total_s": 2.92
+  }
+ ],
+ "summary": {
+  "update_s_min": 0.597,
+  "update_s_max": 0.886,
+  "total_s_min": 1.092,
+  "total_s_max": 3.125
+ }
+}

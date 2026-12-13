@@ -227,6 +227,9 @@ def evaluate(df, taus, clim_ref, persistence, pstar=None):
     out["ss_mae_pers"] = 1 - np.mean(np.abs(err[okp])) / np.mean(np.abs(pers[okp] - y[okp]))
     crps = crps_from_quantiles(y, q, taus)
     out["crps"] = crps.mean()
+    # CRPS skill against persistence on the same days (persistence needs an observation on the issue day);
+    # persistence is a point forecast, so its CRPS equals its absolute error
+    out["crpss_pers"] = 1 - np.mean(crps[okp]) / np.mean(np.abs(pers[okp] - y[okp]))
     i05, i95 = 0, len(taus) - 1
     i10, i90 = list(np.round(taus, 3)).index(0.1), list(np.round(taus, 3)).index(0.9)
     out["picp90"] = np.mean((y >= q[:, i05]) & (y <= q[:, i95]))

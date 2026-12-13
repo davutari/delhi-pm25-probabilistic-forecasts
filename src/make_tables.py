@@ -196,6 +196,9 @@ ORDER = (("govardhan_pm2021", "gt120", ("pod", "far", "csi")), ("govardhan_w2122
 
 
 def published(bench, key):
+    """Published values of one row of table 2 at the precision printed in the source: a fraction (0.17) becomes a
+    percentage with two fewer decimals (17), and no value gets more than one decimal. Keys are lead days, 0 when the
+    source states no lead time."""
     out = {}
     for idx, author, metric, lead in PUB.get(key, []):
         r = bench.loc[idx]
@@ -203,24 +206,29 @@ def published(bench, key):
         assert str(r["metric"]).upper().startswith(metric), (key, idx, r["metric"])
         if lead is not None:
             assert str(r["lead_days"]) == str(lead), (key, idx, r["lead_days"])
-        v = float(r["value"])
+        raw = str(r["value"]).strip()
+        nd = len(raw.split(".")[1]) if "." in raw else 0
+        v = float(raw)
         if str(r["unit"]).strip().lower() == "fraction" and metric in ("CSI", "FAR", "POD"):
             v *= 100.0
-        out[lead if lead is not None else 0] = (v, str(r["location_in_pdf"]))
+            nd = max(nd - 2, 0)
+        out[lead if lead is not None else 0] = (v, str(r["location_in_pdf"]), min(nd, 1))
     return out
 
 
 def table2(main_dir, out_dir, numbers):
     ext = pd.read_csv(main_dir / "external_windows.csv")
-    bench = pd.read_csv(ROOT / "literature" / "notes" / "benchmarks_external.csv")
+    bench = pd.read_csv(ROOT / "literature" / "notes" / "benchmarks_external.csv", dtype={"value": str})
     lines = [r"\begin{table*}[!tbp]", r"\centering",
              r"\caption{Scores in the evaluation windows of published Delhi forecast systems. POD, FAR and CSI in "
-             r"percent for exceedances of the median forecast, RMSE in \ugm. Published values: WRF-Chem decision "
-             r"support system, \rf{Govardhan2024}{Govardhan et al 2024}, tables 4 and 5; DM-Chem1.0 at 330\,m, "
-             r"lead time not stated, \rf{Jayakumar2025}{Jayakumar et al 2025}, tables 1 and 2; WRF-Chem of the "
-             r"operational early warning system, scored on hourly values, \rf{Yadav2025}{Yadav et al 2025}, tables "
-             r"2 and 3. The forecasts of this study use ERA5 for the target day, and 2021 to 2023 were selection "
-             r"years; both favour this study.}",
+             r"percent for exceedances of the median forecast, RMSE in \ugm. Published values, to one decimal or to "
+             r"the coarser precision of the source: WRF-Chem decision support system, AQI above 300, \rf{Govardhan2024}{Govardhan et al 2024}, "
+             r"tables 4 and 5; DM-Chem1.0 at 330\,m, lead time not stated, so its values span the three lead times, "
+             r"\rf{Jayakumar2025}{Jayakumar et al 2025}, tables 1 and 2; WRF-Chem of the operational early warning "
+             r"system, scored on hourly values, \rf{Yadav2025}{Yadav et al 2025}, tables 2 and 3. The categorical "
+             r"scores of the first two papers are not ratios of days, so they do not score a daily city mean. The "
+             r"forecasts of this study use ERA5 for the target day, and 2021 to 2023 were selection years; both "
+             r"favour this study.}",
              r"\label{tab:external}", r"\small", r"\setlength{\tabcolsep}{3.5pt}",
              r"\begin{tabular}{llr" + "rrr" * 3 + "}", r"\toprule",
              r" & & & \multicolumn{3}{c}{Published} & \multicolumn{3}{c}{LightGBM-log} & "
@@ -232,10 +240,10 @@ def table2(main_dir, out_dir, numbers):
     for win, ev, scores in ORDER:
         for sc in scores:
             pub = published(bench, (win, ev, sc))
-            pcells = []
-            for h in (1, 2, 3):
-                key = h if any(k == h for k in pub) else (0 if h == 1 and 0 in pub else None)
-                pcells.append(fmt(pub[key][0], 1) if key is not None and key in pub else "")
+            if 0 in pub:   # no lead time in the source: one value across the three lead columns
+                pcells = [r"\multicolumn{3}{c}{" + fmt(pub[0][0], pub[0][2]) + "}"]
+            else:
+                pcells = [fmt(pub[h][0], pub[h][2]) if h in pub else "" for h in (1, 2, 3)]
             ours = []
             for learner in ("log", "vbox"):
                 for h in (1, 2, 3):
@@ -251,7 +259,7 @@ def table2(main_dir, out_dir, numbers):
             if ev != last_ev:
                 el, last_ev = EVENT_LABEL[ev], ev
             lines.append(f"{wl} & {el} & {sc.upper()} & " + " & ".join(pcells + ours) + r"\\")
-            for k, (v, loc) in pub.items():
+            for k, (v, loc, _) in pub.items():
                 rec[f"{win}_{ev}_{sc}_published_h{k}"] = [v, loc]
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
     (out_dir / "table2_external.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -47,9 +47,9 @@ def fig_skill(main_dir, out_dir, stats):
             sub = m[(m["learner"] == n) & (m["variant"] == "cqr_aci") & (m["period"] == pname)].sort_values("h")
             if sub.empty:
                 continue
-            # CRPS skill against persistence: persistence is a point forecast, its CRPS equals its MAE
-            pm = pers[pers["period"] == pname].set_index("h")["mae"]
-            sk = 1 - sub.set_index("h")["crps"] / pm.reindex(sub["h"]).to_numpy()
+            # CRPS skill against persistence on the paired days (analyze_main.evaluate); persistence is a point
+            # forecast, so its CRPS equals its absolute error
+            sk = sub.set_index("h")["crpss_pers"]
             kw = dict(color=CF[n], ls=ls, marker=MARK[n], ms=4 if n != FOCAL else 5,
                       lw=1.6 if n == FOCAL else 0.9, mfc=CF[n] if ls == "-" else "white", zorder=3 if n == FOCAL else 2)
             axes[0].plot(sub["h"], sk.to_numpy(), **kw)
@@ -157,7 +157,7 @@ def fig_case(main_dir, out_dir, stats, mode="nwp", a="2024-10-01", b="2025-02-28
         ax.plot(v["target"], v[f"q{i50}"], color=CF["vbox"], lw=0.9, ls="--", label="VentBox-CQR median")
         ax.plot(obs.index, obs.to_numpy(), color="black", lw=0.9, label="Observed")
         ax.axhline(250, color=GREY, lw=0.6, ls=":")
-        ax.text(1.003, 250, "250", transform=ax.get_yaxis_transform(), fontsize=SMALL, color=GREY, va="center",
+        ax.text(1.003, 250, "250", transform=ax.get_yaxis_transform(), fontsize=SMALL, color="black", va="center",
                 ha="left")
         ytop = max(ytop, float(lg[f"q{i90}"].max()))
         ax.set_ylabel(r"PM$_{2.5}$ (µg m$^{-3}$)")
