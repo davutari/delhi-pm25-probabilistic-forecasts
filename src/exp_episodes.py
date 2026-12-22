@@ -38,6 +38,7 @@ WINTER = (10, 11, 12, 1, 2)
 COPULAS = ("ind", "gauss", "gauss_s", "emp")
 EVENTS = ("all3", "ge2", "any")
 OUT = RESULTS / "episodes"
+MAIN = RESULTS / "main"
 
 
 def tails(q):
@@ -76,7 +77,7 @@ def load_joint(learner, calib, mode):
     """Issue days with all three calibrated forecasts: y (n x 3), quantiles (n x 3 x K), issue dates, years."""
     parts = []
     for h in (1, 2, 3):
-        d = pd.read_parquet(RESULTS / "main" / f"cal_{learner}_h{h}_{mode}_{calib}.parquet")
+        d = pd.read_parquet(MAIN / f"cal_{learner}_h{h}_{mode}_{calib}.parquet")
         d = d.set_index("issue")[["year", "y"] + [f"q{k}" for k in range(len(TAUS))]]
         parts.append(d.add_suffix(f"_{h}"))
     j = pd.concat(parts, axis=1, join="inner").sort_index()
@@ -144,7 +145,7 @@ def main(learner="log", calib="cqr_aci"):
     t0 = time.time()
     obs = load_city()["pm25"]
     obs = obs[obs.index >= pd.Timestamp("2018-01-01")]
-    rows, tests, rel, corrs = [], [], [], {}
+    rows, tests, rel, corrs, daily = [], [], [], {}, []
     for mode in ("pp", "nwp"):
         issue, year, y, q = load_joint(learner, calib, mode)
         z_all = normal_scores(q, y)
@@ -191,6 +192,13 @@ def main(learner="log", calib="cqr_aci"):
             res[c] = {k: np.concatenate(v) for k, v in res[c].items()}
         yt, it = y[te], issue[te]
         o = outcomes(yt)
+        # daily joint probabilities of the test issue days, for episode counts and resampled intervals
+        daily.append(pd.DataFrame({"mode": mode, "issue": it,
+                                   **{f"o_all3_{thr}": o[(thr, "all3")].astype(int) for thr in THRESHOLDS},
+                                   **{f"p_{c}_all3_{thr}": res[c][(thr, "all3")] for c in COPULAS
+                                      for thr in THRESHOLDS},
+                                   **{f"vs_{c}": res[c]["vs"] for c in COPULAS},
+                                   **{f"es_{c}": res[c]["es"] for c in COPULAS}}))
         for season, mask in (("all", np.ones(len(yt), bool)), ("winter", np.isin(it.month, WINTER))):
             for c in COPULAS:
                 r = {"mode": mode, "season": season, "copula": c, "n": int(mask.sum()),
@@ -229,6 +237,7 @@ def main(learner="log", calib="cqr_aci"):
     res_df.to_csv(OUT / f"metrics_{learner}_{calib}.csv", index=False)
     tests_df.to_csv(OUT / f"tests_{learner}_{calib}.csv", index=False)
     rel_df.to_csv(OUT / f"reliability_{learner}_{calib}.csv", index=False)
+    pd.concat(daily, ignore_index=True).to_parquet(OUT / f"daily_{learner}_{calib}.parquet", index=False)
     (OUT / f"corr_{learner}_{calib}.json").write_text(json.dumps(corrs, indent=1))
     with pd.option_context("display.width", 250, "display.max_columns", 40, "display.precision", 4):
         print(res_df[["mode", "season", "copula", "n", "es", "vs", "bs_all3_250", "p_all3_250", "o_all3_250",
@@ -241,4 +250,10 @@ def main(learner="log", calib="cqr_aci"):
 
 
 if __name__ == "__main__":
+    # optional third argument: a results directory laid out like results/main (e.g. results/revision/hw); the
+    # outputs then go to <dir>/episodes instead of results/episodes
+    if len(sys.argv) > 3:
+        MAIN = Path(sys.argv[3])
+        OUT = MAIN / "episodes"
+        OUT.mkdir(parents=True, exist_ok=True)
     main(*sys.argv[1:3])

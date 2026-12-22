@@ -18,8 +18,8 @@ from common import RESULTS  # noqa: E402
 WINTER = (10, 11, 12, 1, 2)
 
 
-def main():
-    main_dir = RESULTS / "main"
+def main(main_dir=None):
+    main_dir = Path(main_dir) if main_dir else RESULTS / "main"
     taus = np.array(json.loads((main_dir / "meta.json").read_text())["taus"])
     k95 = int(np.argmin(np.abs(taus - 0.95)))
     out = {"learner": "log", "variant": "cqr_aci", "quantile": float(taus[k95]), "rows": []}
@@ -44,4 +44,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

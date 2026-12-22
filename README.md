@@ -1,6 +1,6 @@
-# Calibrated early warning of PM2.5 episodes in Delhi
+# Limits to probabilistic early warning of PM2.5 in Delhi
 
-Code for the letter "Calibrated early warning of PM2.5 episodes in Delhi" (Davut Ari, Bitlis Eren
+Code for the letter "Limits to probabilistic early warning of PM2.5 in Delhi" (Davut Ari, Bitlis Eren
 University), prepared for Environmental Research Letters. It proposes a calibrated early-warning chain for the daily
 city-mean PM2.5 of Delhi one to three days ahead: LightGBM quantile regression of log PM2.5 (LightGBM-log) for 19
 quantiles, conformalised quantile regression with adaptive conformal tracking, warning levels selected on the
@@ -72,6 +72,26 @@ Run every script from the repository root with `python -I`; paths are passed as 
     November 2024, `results/main/record_episode.json`), `src/diag_winter_coverage.py` (coverage and severe-day
     probability of the chain by season, `results/main/seasonal_coverage.json`) and `src/time_c1.py` (run time of the
     combination of supplementary section S2, `results/smoke/timing_c1.json`).
+
+## Frozen test, winter 2026-27
+
+`protocol/frozen_test_winter_2026_27.md` fixes a test of the chain on forecasts issued from 23 December 2026 to 25
+February 2027, scored once after 7 March 2027. The protocol is public since 21 December 2026, 20:45 UTC, at
+https://github.com/davutari/delhi-pm25-frozen-test-protocol. The commit that adds the file here freezes the code:
+
+- **Data:** `src/fetch_era5_openmeteo.py`, `src/revision/fetch_ifs_series.py`, `src/sprint/fetch_ifs_clean.py`,
+  `src/sprint/fetch_openaq.py`, `src/sprint/fetch_openaq_more.py`, `src/sprint/build_city_ext.py`, `src/build_daily.py`.
+- **Forecasts:** `src/exp_main.py`, `src/revision/build_ifs_clean_leads.py`, `src/revision/exp_clean.py`.
+- **Scoring:** `src/analyze_main.py`, `src/revision/references.py`, `src/revision/warn_scores.py`,
+  `src/revision/resample.py`, `src/revision/dm_robust.py`, `src/exp_episodes.py`.
+- **Settings:** `etas.json`, `warning_levels.json` and `episodes/corr_log_cqr_aci.json` in `results/revision/hw`.
+- **Models:** the fitted models of 2026 are too large for the repository; `protocol/models_2026_sha256.txt` holds their
+  checksums. Fitted again with the settings of these scripts, the learner reproduced the stored forecasts bit for bit.
+
+The scripts hold the date ranges of the letter, which end on 16 December 2026 at the latest. For the test these ranges
+are extended to cover the window, and the models of 2026 also serve its target days in 2027. Apart from the scoring
+script that section 7 of the protocol announces, any other change of the code is a deviation in the sense of its
+section 6.
 
 ## Results included
 

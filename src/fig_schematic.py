@@ -30,6 +30,8 @@ from matplotlib.transforms import Affine2D  # noqa: E402
 
 from analyze_main import exceed_prob  # noqa: E402
 from common import RESULTS, ROOT, load_city  # noqa: E402
+
+MAIN_DIR = RESULTS / "main"
 from exp_main import TAUS  # noqa: E402
 from figstyle import apply_style  # noqa: E402
 
@@ -87,10 +89,10 @@ def wind_mean():
 
 
 def forecast_rows():
-    pstar = json.loads((RESULTS / "main" / "warning_levels.json").read_text())
+    pstar = json.loads((MAIN_DIR / "warning_levels.json").read_text())
     rows = []
     for h in (1, 2, 3):
-        d = pd.read_parquet(RESULTS / "main" / f"cal_log_h{h}_nwp_cqr_aci.parquet")
+        d = pd.read_parquet(MAIN_DIR / f"cal_log_h{h}_nwp_cqr_aci.parquet")
         r = d[d["issue"] == ISSUE]
         q = r[[f"q{k}" for k in range(len(TAUS))]].to_numpy()[0]
         rows.append(dict(h=h, target=str(r["target"].iloc[0].date()), y=float(r["y"].iloc[0]), q=q,
@@ -351,6 +353,19 @@ def check_layout(fig):
     return problems
 
 
+
+def warning_text(rows):
+    """Describe, from the drawn forecasts, which target days were warned (P(C > 250) >= p*) and which were severe."""
+    warned = [f"D+{r['h']}" for r in rows if r["p250"] >= r["pstar"]]
+    missed = [f"D+{r['h']}" for r in rows if r["p250"] < r["pstar"]]
+    severe = sum(r["y"] > 250 for r in rows)
+    sev = {3: "all three days\nwere severe", 0: "none was severe"}.get(severe, f"{severe} of 3 days\nwere severe")
+    if not missed:
+        return "issued for all three\ndays; " + sev
+    if not warned:
+        return "issued for none of the\nthree days; " + sev
+    return ("issued for " + " and\n".join(warned) + " but not " + " and ".join(missed) + ";\n" + sev)
+
 def main():
     apply_style()
     stats = {"issue": str(ISSUE.date()), "fire_days": FIRE_DAYS}
@@ -415,7 +430,7 @@ def main():
     text(cv, xi + 0.08, a_top - 0.05, "Predictors,\nend of day D", size=T8, fontweight="bold", box=ab)
     items = ((COL["ground"], "PM$_{2.5}$ of the past\n7 days, spread and\nmaximum"),
              (COL["ground"], "other pollutants,\nweather"),
-             (COL["met"], "log ventilation\n$V = U_{10}h$, humidity\nfactor, rain"),
+             (COL["met"], "log ventilation\n$V = U_{10}\,$BLH, humidity\nfactor, rain"),
              (COL["fire"], "fire counts and power"),
              (COL["cal"], "season, weekday,\nDiwali"))
     yy = a_top - 0.42
@@ -459,8 +474,7 @@ def main():
     cv.add_patch(Polygon([(xR + 0.15, ty - 0.10), (xR + 0.39, ty - 0.10), (xR + 0.27, ty + 0.12)], fc=COL["lamp"],
                          ec=COL["line"], lw=0.7, joinstyle="round", zorder=8))
     text(cv, xR + 0.27, ty + 0.06, "!", size=T7, ha="center", fontweight="bold")
-    text(cv, xR + 0.45, ty, "Warning when P ≥ $p^*$:\nissued for all three\ndays, all three were\nsevere",
-         size=T7, va="center", box=kb)
+    text(cv, xR + 0.45, ty, "Warning when P ≥ $p^*$:\n" + warning_text(rows), size=T7, va="center", box=kb)
 
     # ---------------------------------------------------------------- design strip
     t0, t1 = pd.Timestamp("2018-01-01"), pd.Timestamp("2026-10-01")
@@ -483,7 +497,7 @@ def main():
     fig.savefig(out, dpi=400)
     problems = check_layout(fig)
     stats["layout"]["problems"] = problems
-    (RESULTS / "fig_schematic_stats.json").write_text(json.dumps(stats, indent=2, default=str))
+    (MAIN_DIR / "fig_schematic_stats.json" if MAIN_DIR != RESULTS / "main" else RESULTS / "fig_schematic_stats.json").write_text(json.dumps(stats, indent=2, default=str))
     print(json.dumps({k: v for k, v in stats.items() if k != "fan"}, indent=1, default=str))
     print("p250", [round(r["p250"], 3) for r in rows], "pstar", [r["pstar"] for r in rows],
           "y", [round(r["y"], 1) for r in rows])
@@ -494,4 +508,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # optional argument: a results directory laid out like results/main (e.g. results/revision/hw)
+    if len(sys.argv) > 1:
+        MAIN_DIR = Path(sys.argv[1])
     main()
