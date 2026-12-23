@@ -1,0 +1,548 @@
+{
+ "coverage": [
+  {
+   "h": 1,
+   "season": "Oct\u2013Nov",
+   "level": 80,
+   "n": 122,
+   "coverage": 0.7623,
+   "lo": 0.7,
+   "hi": 0.8226,
+   "mean_width": 72.95
+  },
+  {
+   "h": 1,
+   "season": "Oct\u2013Nov",
+   "level": 90,
+   "n": 122,
+   "coverage": 0.8361,
+   "lo": 0.8,
+   "hi": 0.871,
+   "mean_width": 103.55
+  },
+  {
+   "h": 1,
+   "season": "Dec\u2013Feb",
+   "level": 80,
+   "n": 180,
+   "coverage": 0.8278,
+   "lo": 0.8011,
+   "hi": 0.8563,
+   "mean_width": 71.16
+  },
+  {
+   "h": 1,
+   "season": "Dec\u2013Feb",
+   "level": 90,
+   "n": 180,
+   "coverage": 0.9389,
+   "lo": 0.9195,
+   "hi": 0.9563,
+   "mean_width": 103.98
+  },
+  {
+   "h": 1,
+   "season": "Mar\u2013May",
+   "level": 80,
+   "n": 256,
+   "coverage": 0.7969,
+   "lo": 0.7148,
+   "hi": 0.8719,
+   "mean_width": 34.26
+  },
+  {
+   "h": 1,
+   "season": "Mar\u2013May",
+   "level": 90,
+   "n": 256,
+   "coverage": 0.9297,
+   "lo": 0.9011,
+   "hi": 0.9604,
+   "mean_width": 48.51
+  },
+  {
+   "h": 1,
+   "season": "Jun\u2013Sep",
+   "level": 80,
+   "n": 361,
+   "coverage": 0.7812,
+   "lo": 0.7479,
+   "hi": 0.8095,
+   "mean_width": 21.48
+  },
+  {
+   "h": 1,
+   "season": "Jun\u2013Sep",
+   "level": 90,
+   "n": 361,
+   "coverage": 0.8947,
+   "lo": 0.874,
+   "hi": 0.9112,
+   "mean_width": 30.32
+  },
+  {
+   "h": 2,
+   "season": "Oct\u2013Nov",
+   "level": 80,
+   "n": 122,
+   "coverage": 0.7049,
+   "lo": 0.6721,
+   "hi": 0.7438,
+   "mean_width": 98.83
+  },
+  {
+   "h": 2,
+   "season": "Oct\u2013Nov",
+   "level": 90,
+   "n": 122,
+   "coverage": 0.8443,
+   "lo": 0.8167,
+   "hi": 0.871,
+   "mean_width": 142.68
+  },
+  {
+   "h": 2,
+   "season": "Dec\u2013Feb",
+   "level": 80,
+   "n": 180,
+   "coverage": 0.8,
+   "lo": 0.7222,
+   "hi": 0.8778,
+   "mean_width": 90.55
+  },
+  {
+   "h": 2,
+   "season": "Dec\u2013Feb",
+   "level": 90,
+   "n": 180,
+   "coverage": 0.9111,
+   "lo": 0.8797,
+   "hi": 0.9399,
+   "mean_width": 137.47
+  },
+  {
+   "h": 2,
+   "season": "Mar\u2013May",
+   "level": 80,
+   "n": 256,
+   "coverage": 0.8242,
+   "lo": 0.7671,
+   "hi": 0.8667,
+   "mean_width": 44.48
+  },
+  {
+   "h": 2,
+   "season": "Mar\u2013May",
+   "level": 90,
+   "n": 256,
+   "coverage": 0.8984,
+   "lo": 0.8717,
+   "hi": 0.927,
+   "mean_width": 68.9
+  },
+  {
+   "h": 2,
+   "season": "Jun\u2013Sep",
+   "level": 80,
+   "n": 361,
+   "coverage": 0.7867,
+   "lo": 0.7225,
+   "hi": 0.8479,
+   "mean_width": 24.46
+  },
+  {
+   "h": 2,
+   "season": "Jun\u2013Sep",
+   "level": 90,
+   "n": 361,
+   "coverage": 0.9197,
+   "lo": 0.8851,
+   "hi": 0.9496,
+   "mean_width": 39.79
+  },
+  {
+   "h": 3,
+   "season": "Oct\u2013Nov",
+   "level": 80,
+   "n": 122,
+   "coverage": 0.6967,
+   "lo": 0.6721,
+   "hi": 0.7213,
+   "mean_width": 101.92
+  },
+  {
+   "h": 3,
+   "season": "Oct\u2013Nov",
+   "level": 90,
+   "n": 122,
+   "coverage": 0.8279,
+   "lo": 0.7869,
+   "hi": 0.8689,
+   "mean_width": 138.89
+  },
+  {
+   "h": 3,
+   "season": "Dec\u2013Feb",
+   "level": 80,
+   "n": 180,
+   "coverage": 0.7667,
+   "lo": 0.7167,
+   "hi": 0.8167,
+   "mean_width": 100.31
+  },
+  {
+   "h": 3,
+   "season": "Dec\u2013Feb",
+   "level": 90,
+   "n": 180,
+   "coverage": 0.8889,
+   "lo": 0.8611,
+   "hi": 0.9209,
+   "mean_width": 139.77
+  },
+  {
+   "h": 3,
+   "season": "Mar\u2013May",
+   "level": 80,
+   "n": 256,
+   "coverage": 0.8398,
+   "lo": 0.7917,
+   "hi": 0.8832,
+   "mean_width": 52.16
+  },
+  {
+   "h": 3,
+   "season": "Mar\u2013May",
+   "level": 90,
+   "n": 256,
+   "coverage": 0.9141,
+   "lo": 0.875,
+   "hi": 0.9529,
+   "mean_width": 73.2
+  },
+  {
+   "h": 3,
+   "season": "Jun\u2013Sep",
+   "level": 80,
+   "n": 361,
+   "coverage": 0.7922,
+   "lo": 0.735,
+   "hi": 0.8472,
+   "mean_width": 27.13
+  },
+  {
+   "h": 3,
+   "season": "Jun\u2013Sep",
+   "level": 90,
+   "n": 361,
+   "coverage": 0.9058,
+   "lo": 0.8665,
+   "hi": 0.9408,
+   "mean_width": 41.38
+  }
+ ],
+ "reliability": [
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 0,
+   "n": 43,
+   "mean_p": 0.0077,
+   "freq": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 1,
+   "n": 19,
+   "mean_p": 0.0937,
+   "freq": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 2,
+   "n": 15,
+   "mean_p": 0.2216,
+   "freq": 0.1333,
+   "lo": 0.0,
+   "hi": 0.5
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 3,
+   "n": 19,
+   "mean_p": 0.3783,
+   "freq": 0.4211,
+   "lo": 0.2857,
+   "hi": 0.5835
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 4,
+   "n": 22,
+   "mean_p": 0.5876,
+   "freq": 0.5909,
+   "lo": 0.4118,
+   "hi": 0.7727
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 5,
+   "n": 20,
+   "mean_p": 0.7993,
+   "freq": 0.95,
+   "lo": 0.7894,
+   "hi": 1.0
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 6,
+   "n": 59,
+   "mean_p": 0.9044,
+   "freq": 0.8983,
+   "lo": 0.8246,
+   "hi": 0.9649
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "bin": 7,
+   "n": 105,
+   "mean_p": 0.9681,
+   "freq": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "threshold": 120,
+   "h": 1,
+   "events": 200,
+   "n": 302,
+   "mean_p_all": 0.6508,
+   "freq_all": 0.6623
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 0,
+   "n": 27,
+   "mean_p": 0.0084,
+   "freq": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 1,
+   "n": 14,
+   "mean_p": 0.0886,
+   "freq": 0.0714,
+   "lo": 0.0,
+   "hi": 0.2105
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 2,
+   "n": 20,
+   "mean_p": 0.2368,
+   "freq": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 3,
+   "n": 25,
+   "mean_p": 0.4023,
+   "freq": 0.52,
+   "lo": 0.2173,
+   "hi": 0.8148
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 4,
+   "n": 35,
+   "mean_p": 0.6175,
+   "freq": 0.4571,
+   "lo": 0.25,
+   "hi": 0.7576
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 5,
+   "n": 45,
+   "mean_p": 0.7865,
+   "freq": 0.8444,
+   "lo": 0.7353,
+   "hi": 0.946
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 6,
+   "n": 118,
+   "mean_p": 0.9116,
+   "freq": 0.9661,
+   "lo": 0.9231,
+   "hi": 0.9948
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "bin": 7,
+   "n": 18,
+   "mean_p": 0.9595,
+   "freq": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "threshold": 120,
+   "h": 3,
+   "events": 200,
+   "n": 302,
+   "mean_p_all": 0.656,
+   "freq_all": 0.6623
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 0,
+   "n": 207,
+   "mean_p": 0.0036,
+   "freq": 0.0145,
+   "lo": 0.0,
+   "hi": 0.0423
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 1,
+   "n": 43,
+   "mean_p": 0.0895,
+   "freq": 0.1395,
+   "lo": 0.04,
+   "hi": 0.2308
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 2,
+   "n": 12,
+   "mean_p": 0.2158,
+   "freq": 0.3333,
+   "lo": 0.0,
+   "hi": 0.6667
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 3,
+   "n": 16,
+   "mean_p": 0.4042,
+   "freq": 0.4375,
+   "lo": 0.25,
+   "hi": 0.7273
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 4,
+   "n": 10,
+   "mean_p": 0.6032,
+   "freq": 0.9,
+   "lo": 0.7857,
+   "hi": 1.0
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "bin": 5,
+   "n": 14,
+   "mean_p": 0.7675,
+   "freq": 0.7857,
+   "lo": 0.3333,
+   "hi": 1.0
+  },
+  {
+   "threshold": 250,
+   "h": 1,
+   "events": 40,
+   "n": 302,
+   "mean_p_all": 0.1008,
+   "freq_all": 0.1325
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "bin": 0,
+   "n": 172,
+   "mean_p": 0.0066,
+   "freq": 0.0174,
+   "lo": 0.0,
+   "hi": 0.0396
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "bin": 1,
+   "n": 60,
+   "mean_p": 0.0858,
+   "freq": 0.0833,
+   "lo": 0.0,
+   "hi": 0.1739
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "bin": 2,
+   "n": 39,
+   "mean_p": 0.2357,
+   "freq": 0.359,
+   "lo": 0.1429,
+   "hi": 0.4375
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "bin": 3,
+   "n": 26,
+   "mean_p": 0.3747,
+   "freq": 0.5385,
+   "lo": 0.3776,
+   "hi": 0.6923
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "bin": 4,
+   "n": 5,
+   "mean_p": 0.5732,
+   "freq": 0.8,
+   "lo": 0.0,
+   "hi": 1.0
+  },
+  {
+   "threshold": 250,
+   "h": 3,
+   "events": 40,
+   "n": 302,
+   "mean_p_all": 0.093,
+   "freq_all": 0.1325
+  }
+ ]
+}

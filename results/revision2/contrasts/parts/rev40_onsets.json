@@ -1,0 +1,2289 @@
+{
+ "script": "src/revision2/mf_onsets.py",
+ "priority": "below normal (psutil)",
+ "inputs": [
+  "results/revision/hw/cal_log_h<h>_nwp_cqr_aci.parquet",
+  "results/revision/hw/warning_levels.json",
+  "results/revision/hw/cal_log_h<h>_pp_cqr_aci.parquet (validation years, climatology level)",
+  "data/interim/daily_city.parquet (observations)"
+ ],
+ "thresholds": {
+  "250": {
+   "calendar_runs": 18,
+   "calendar_onsets": 18,
+   "runs_not_starting_in_window": [],
+   "run_list": [
+    {
+     "first": "2024-11-13",
+     "days": 8,
+     "gap_days_before": 289,
+     "opens_episode": true
+    },
+    {
+     "first": "2024-11-22",
+     "days": 2,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-11-25",
+     "days": 1,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-12-16",
+     "days": 5,
+     "gap_days_before": 20,
+     "opens_episode": true
+    },
+    {
+     "first": "2024-12-22",
+     "days": 2,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-01-09",
+     "days": 1,
+     "gap_days_before": 16,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-01-15",
+     "days": 1,
+     "gap_days_before": 5,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-10-21",
+     "days": 1,
+     "gap_days_before": 278,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-11-08",
+     "days": 1,
+     "gap_days_before": 17,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-11-10",
+     "days": 4,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-11-19",
+     "days": 1,
+     "gap_days_before": 5,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-11-23",
+     "days": 1,
+     "gap_days_before": 3,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-12-13",
+     "days": 3,
+     "gap_days_before": 19,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-12-18",
+     "days": 1,
+     "gap_days_before": 2,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-12-20",
+     "days": 1,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-12-22",
+     "days": 1,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-12-27",
+     "days": 3,
+     "gap_days_before": 4,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-01-17",
+     "days": 3,
+     "gap_days_before": 18,
+     "opens_episode": true
+    }
+   ],
+   "gap_rule_days": 7,
+   "onsets_opening_episode": 7,
+   "onsets_after_gap_1day": 6,
+   "onsets_after_gap_2to6days": 5,
+   "by_lead": {
+    "1": {
+     "n_days": 917,
+     "events": 40,
+     "runs_on_scored_days": 18,
+     "onsets_scored": 18,
+     "continuation_days": 22,
+     "onsets_not_scored": [],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-20"
+      ]
+     ],
+     "pstar_chain": 0.4,
+     "level_climatology": 0.3,
+     "chain": {
+      "onset_hits": 6,
+      "onset_hit_rate": 0.3333333333333333,
+      "onset_hit_rate_exact_ci": [
+       0.1334274025063239,
+       0.5900747618279256
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.16278774750833697,
+       0.5625053270405489
+      ],
+      "continuation_hits": 17,
+      "continuation_hit_rate": 0.7727272727272727,
+      "all_event_hits": 23,
+      "opening_onsets": 7,
+      "opening_onset_hits": 3,
+      "opening_onset_hit_rate_exact_ci": [
+       0.09898827844243689,
+       0.81594843235993
+      ],
+      "reonset_hits": 3,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 3,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 0,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 3,
+      "pre_onset_fa_rate": 0.1,
+      "pre_onset_fa_rate_exact_ci": [
+       0.021117137029722597,
+       0.2652884504742081
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.034599888747334176,
+       0.2562108257918408
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 6,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 1,
+      "all_false_alarms": 9,
+      "warnings": 32
+     },
+     "persistence": {
+      "onset_hits": 0,
+      "onset_hit_rate": 0.0,
+      "onset_hit_rate_exact_ci": [
+       0.0,
+       0.1853019681378522
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.0,
+       0.17587922364665765
+      ],
+      "continuation_hits": 22,
+      "continuation_hit_rate": 1.0,
+      "all_event_hits": 22,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 0,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 6,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 1,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 7,
+      "pre_onset_fa_rate": 0.23333333333333334,
+      "pre_onset_fa_rate_exact_ci": [
+       0.0993378649580202,
+       0.42283652297821955
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.11792388144489496,
+       0.40928326158122164
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 18,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 0,
+      "all_false_alarms": 18,
+      "warnings": 40
+     },
+     "climatology": {
+      "onset_hits": 3,
+      "onset_hit_rate": 0.16666666666666666,
+      "onset_hit_rate_exact_ci": [
+       0.03578508312157215,
+       0.4141774913947762
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.05836576805861446,
+       0.39222038103915735
+      ],
+      "continuation_hits": 7,
+      "continuation_hit_rate": 0.3181818181818182,
+      "all_event_hits": 10,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 1,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 4,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 4,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 8,
+      "pre_onset_fa_rate": 0.26666666666666666,
+      "pre_onset_fa_rate_exact_ci": [
+       0.12279480987236484,
+       0.45889365139477417
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.1418266331959632,
+       0.44447961695188876
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 4,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 2,
+      "all_false_alarms": 45,
+      "warnings": 55
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 6,
+      "b_only": 0,
+      "p": 0.03125
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 6,
+      "b_only": 3,
+      "p": 0.5078125
+     }
+    },
+    "2": {
+     "n_days": 916,
+     "events": 40,
+     "runs_on_scored_days": 18,
+     "onsets_scored": 18,
+     "continuation_days": 22,
+     "onsets_not_scored": [],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-21"
+      ]
+     ],
+     "pstar_chain": 0.3,
+     "level_climatology": 0.3,
+     "chain": {
+      "onset_hits": 7,
+      "onset_hit_rate": 0.3888888888888889,
+      "onset_hit_rate_exact_ci": [
+       0.17298585478975181,
+       0.6425487941069484
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.2030524657216362,
+       0.613809583977621
+      ],
+      "continuation_hits": 13,
+      "continuation_hit_rate": 0.5909090909090909,
+      "all_event_hits": 20,
+      "opening_onsets": 7,
+      "opening_onset_hits": 3,
+      "opening_onset_hit_rate_exact_ci": [
+       0.09898827844243689,
+       0.81594843235993
+      ],
+      "reonset_hits": 4,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 5,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 0,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 5,
+      "pre_onset_fa_rate": 0.16666666666666666,
+      "pre_onset_fa_rate_exact_ci": [
+       0.056421696468301676,
+       0.34721169883414366
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.07336542371848548,
+       0.3356435050641603
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 5,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 3,
+      "all_false_alarms": 16,
+      "warnings": 36
+     },
+     "persistence": {
+      "onset_hits": 6,
+      "onset_hit_rate": 0.3333333333333333,
+      "onset_hit_rate_exact_ci": [
+       0.1334274025063239,
+       0.5900747618279256
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.16278774750833697,
+       0.5625053270405489
+      ],
+      "continuation_hits": 14,
+      "continuation_hit_rate": 0.6363636363636364,
+      "all_event_hits": 20,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 6,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 4,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 2,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 6,
+      "pre_onset_fa_rate": 0.2,
+      "pre_onset_fa_rate_exact_ci": [
+       0.07713551200080211,
+       0.3856665109966066
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.0950510717728987,
+       0.3730569641314825
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 8,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 12,
+      "all_false_alarms": 20,
+      "warnings": 40
+     },
+     "climatology": {
+      "onset_hits": 3,
+      "onset_hit_rate": 0.16666666666666666,
+      "onset_hit_rate_exact_ci": [
+       0.03578508312157215,
+       0.4141774913947762
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.05836576805861446,
+       0.39222038103915735
+      ],
+      "continuation_hits": 7,
+      "continuation_hit_rate": 0.3181818181818182,
+      "all_event_hits": 10,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 1,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 4,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 4,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 8,
+      "pre_onset_fa_rate": 0.26666666666666666,
+      "pre_onset_fa_rate_exact_ci": [
+       0.12279480987236484,
+       0.45889365139477417
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.1418266331959632,
+       0.44447961695188876
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 4,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 2,
+      "all_false_alarms": 45,
+      "warnings": 55
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 4,
+      "b_only": 3,
+      "p": 1.0
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 7,
+      "b_only": 3,
+      "p": 0.34375
+     }
+    },
+    "3": {
+     "n_days": 916,
+     "events": 40,
+     "runs_on_scored_days": 18,
+     "onsets_scored": 18,
+     "continuation_days": 22,
+     "onsets_not_scored": [],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-19"
+      ],
+      [
+       "2026-08-21",
+       "2026-08-22"
+      ]
+     ],
+     "pstar_chain": 0.4,
+     "level_climatology": 0.3,
+     "chain": {
+      "onset_hits": 5,
+      "onset_hit_rate": 0.2777777777777778,
+      "onset_hit_rate_exact_ci": [
+       0.09694921252553067,
+       0.534801965583062
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.12499753379553993,
+       0.5087265656029746
+      ],
+      "continuation_hits": 7,
+      "continuation_hit_rate": 0.3181818181818182,
+      "all_event_hits": 12,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 3,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 2,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 0,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 2,
+      "pre_onset_fa_rate": 0.06666666666666667,
+      "pre_onset_fa_rate_exact_ci": [
+       0.008178134460656255,
+       0.22073540152296214
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.018477023791270378,
+       0.2132345836261692
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 3,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 1,
+      "all_false_alarms": 4,
+      "warnings": 16
+     },
+     "persistence": {
+      "onset_hits": 4,
+      "onset_hit_rate": 0.2222222222222222,
+      "onset_hit_rate_exact_ci": [
+       0.06409204771799776,
+       0.4763727657363653
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.09000928108601694,
+       0.45214584316212625
+      ],
+      "continuation_hits": 11,
+      "continuation_hit_rate": 0.5,
+      "all_event_hits": 15,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 4,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 5,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 2,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 7,
+      "pre_onset_fa_rate": 0.23333333333333334,
+      "pre_onset_fa_rate_exact_ci": [
+       0.0993378649580202,
+       0.42283652297821955
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.11792388144489496,
+       0.40928326158122164
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 9,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 5,
+      "all_false_alarms": 25,
+      "warnings": 40
+     },
+     "climatology": {
+      "onset_hits": 3,
+      "onset_hit_rate": 0.16666666666666666,
+      "onset_hit_rate_exact_ci": [
+       0.03578508312157215,
+       0.4141774913947762
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.05836576805861446,
+       0.39222038103915735
+      ],
+      "continuation_hits": 7,
+      "continuation_hit_rate": 0.3181818181818182,
+      "all_event_hits": 10,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 1,
+      "reonsets": 11,
+      "pre_onset_day1_eligible": 18,
+      "pre_onset_day1_false_alarms": 4,
+      "pre_onset_day2_eligible": 12,
+      "pre_onset_day2_false_alarms": 4,
+      "pre_onset_eligible": 30,
+      "pre_onset_false_alarms": 8,
+      "pre_onset_fa_rate": 0.26666666666666666,
+      "pre_onset_fa_rate_exact_ci": [
+       0.12279480987236484,
+       0.45889365139477417
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.1418266331959632,
+       0.44447961695188876
+      ],
+      "post_run_day1_eligible": 18,
+      "post_run_day1_false_alarms": 4,
+      "post_run_day2_eligible": 12,
+      "post_run_day2_false_alarms": 2,
+      "all_false_alarms": 45,
+      "warnings": 55
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 3,
+      "b_only": 2,
+      "p": 1.0
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 5,
+      "b_only": 3,
+      "p": 0.7265625
+     }
+    }
+   },
+   "first_warning_lead": {
+    "chain": {
+     "distribution": {
+      "3": 5,
+      "2": 2,
+      "1": 2,
+      "none": 9
+     },
+     "onsets": [
+      {
+       "onset": "2024-11-13",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-11-22",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-11-25",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-16",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-22",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-09",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-01-15",
+       "warned_at_leads": [
+        1
+       ],
+       "first_warning_lead": 1
+      },
+      {
+       "onset": "2025-10-21",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-08",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-10",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-19",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-23",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-13",
+       "warned_at_leads": [
+        1,
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2025-12-18",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-20",
+       "warned_at_leads": [
+        1
+       ],
+       "first_warning_lead": 1
+      },
+      {
+       "onset": "2025-12-22",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-12-27",
+       "warned_at_leads": [
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2026-01-17",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      }
+     ]
+    },
+    "persistence": {
+     "distribution": {
+      "3": 4,
+      "2": 3,
+      "1": 0,
+      "none": 11
+     },
+     "onsets": [
+      {
+       "onset": "2024-11-13",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-11-22",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-11-25",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-16",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-22",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-09",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-01-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-10-21",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-08",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-10",
+       "warned_at_leads": [
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2025-11-19",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-23",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-13",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-18",
+       "warned_at_leads": [
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-12-20",
+       "warned_at_leads": [
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2025-12-22",
+       "warned_at_leads": [
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2025-12-27",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2026-01-17",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      }
+     ]
+    },
+    "climatology": {
+     "distribution": {
+      "3": 3,
+      "2": 0,
+      "1": 0,
+      "none": 15
+     },
+     "onsets": [
+      {
+       "onset": "2024-11-13",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-11-22",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-11-25",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-16",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-22",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-01-09",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-01-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-10-21",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-08",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-11-10",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-11-19",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-23",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-13",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-18",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-20",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-22",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-12-27",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2026-01-17",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      }
+     ]
+    }
+   }
+  },
+  "120": {
+   "calendar_runs": 28,
+   "calendar_onsets": 28,
+   "runs_not_starting_in_window": [],
+   "run_list": [
+    {
+     "first": "2024-05-03",
+     "days": 3,
+     "gap_days_before": 72,
+     "opens_episode": true
+    },
+    {
+     "first": "2024-05-07",
+     "days": 1,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-05-15",
+     "days": 1,
+     "gap_days_before": 7,
+     "opens_episode": true
+    },
+    {
+     "first": "2024-10-17",
+     "days": 8,
+     "gap_days_before": 154,
+     "opens_episode": true
+    },
+    {
+     "first": "2024-10-26",
+     "days": 39,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-12-07",
+     "days": 2,
+     "gap_days_before": 3,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-12-12",
+     "days": 1,
+     "gap_days_before": 3,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-12-15",
+     "days": 13,
+     "gap_days_before": 2,
+     "opens_episode": false
+    },
+    {
+     "first": "2024-12-31",
+     "days": 13,
+     "gap_days_before": 3,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-01-14",
+     "days": 8,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-01-28",
+     "days": 6,
+     "gap_days_before": 6,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-02-04",
+     "days": 1,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-02-10",
+     "days": 2,
+     "gap_days_before": 5,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-02-16",
+     "days": 1,
+     "gap_days_before": 4,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-03-11",
+     "days": 1,
+     "gap_days_before": 22,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-05-15",
+     "days": 1,
+     "gap_days_before": 64,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-10-18",
+     "days": 13,
+     "gap_days_before": 155,
+     "opens_episode": true
+    },
+    {
+     "first": "2025-11-01",
+     "days": 4,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-11-06",
+     "days": 48,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2025-12-25",
+     "days": 8,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-01-03",
+     "days": 21,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-01-26",
+     "days": 3,
+     "gap_days_before": 2,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-01-30",
+     "days": 2,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-02-02",
+     "days": 3,
+     "gap_days_before": 1,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-02-09",
+     "days": 3,
+     "gap_days_before": 4,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-02-16",
+     "days": 1,
+     "gap_days_before": 4,
+     "opens_episode": false
+    },
+    {
+     "first": "2026-03-10",
+     "days": 1,
+     "gap_days_before": 21,
+     "opens_episode": true
+    },
+    {
+     "first": "2026-04-19",
+     "days": 1,
+     "gap_days_before": 39,
+     "opens_episode": true
+    }
+   ],
+   "gap_rule_days": 7,
+   "onsets_opening_episode": 8,
+   "onsets_after_gap_1day": 10,
+   "onsets_after_gap_2to6days": 10,
+   "by_lead": {
+    "1": {
+     "n_days": 917,
+     "events": 208,
+     "runs_on_scored_days": 27,
+     "onsets_scored": 27,
+     "continuation_days": 181,
+     "onsets_not_scored": [
+      "2026-04-19"
+     ],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-20"
+      ]
+     ],
+     "pstar_chain": 0.35,
+     "level_climatology": 0.45,
+     "chain": {
+      "onset_hits": 19,
+      "onset_hit_rate": 0.7037037037037037,
+      "onset_hit_rate_exact_ci": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "continuation_hits": 179,
+      "continuation_hit_rate": 0.988950276243094,
+      "all_event_hits": 198,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 17,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 12,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 3,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 15,
+      "pre_onset_fa_rate": 0.3409090909090909,
+      "pre_onset_fa_rate_exact_ci": [
+       0.20491734696948186,
+       0.49919498929429984
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.2187581951934444,
+       0.48860858782061745
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 17,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 3,
+      "all_false_alarms": 26,
+      "warnings": 224
+     },
+     "persistence": {
+      "onset_hits": 0,
+      "onset_hit_rate": 0.0,
+      "onset_hit_rate_exact_ci": [
+       0.0,
+       0.1277028676154339
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.0,
+       0.12455502974186708
+      ],
+      "continuation_hits": 181,
+      "continuation_hit_rate": 1.0,
+      "all_event_hits": 181,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 0,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 10,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 2,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 12,
+      "pre_onset_fa_rate": 0.2727272727272727,
+      "pre_onset_fa_rate_exact_ci": [
+       0.14957684376530855,
+       0.42789641245550053
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.16346381623843378,
+       0.418488730924512
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 27,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 0,
+      "all_false_alarms": 27,
+      "warnings": 208
+     },
+     "climatology": {
+      "onset_hits": 19,
+      "onset_hit_rate": 0.7037037037037037,
+      "onset_hit_rate_exact_ci": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "continuation_hits": 179,
+      "continuation_hit_rate": 0.988950276243094,
+      "all_event_hits": 198,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 19,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 19,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 10,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 29,
+      "pre_onset_fa_rate": 0.6590909090909091,
+      "pre_onset_fa_rate_exact_ci": [
+       0.5008050107057002,
+       0.7950826530305182
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.5113914121793824,
+       0.7812418048065556
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 21,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 12,
+      "all_false_alarms": 51,
+      "warnings": 249
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 19,
+      "b_only": 0,
+      "p": 3.814697265625e-06
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 3,
+      "b_only": 3,
+      "p": 1.0
+     }
+    },
+    "2": {
+     "n_days": 916,
+     "events": 208,
+     "runs_on_scored_days": 27,
+     "onsets_scored": 27,
+     "continuation_days": 181,
+     "onsets_not_scored": [
+      "2026-04-19"
+     ],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-21"
+      ]
+     ],
+     "pstar_chain": 0.3,
+     "level_climatology": 0.45,
+     "chain": {
+      "onset_hits": 21,
+      "onset_hit_rate": 0.7777777777777778,
+      "onset_hit_rate_exact_ci": [
+       0.5774169399556212,
+       0.9137830600524457
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5924307113336743,
+       0.8939276054763997
+      ],
+      "continuation_hits": 179,
+      "continuation_hit_rate": 0.988950276243094,
+      "all_event_hits": 200,
+      "opening_onsets": 7,
+      "opening_onset_hits": 2,
+      "opening_onset_hit_rate_exact_ci": [
+       0.036692566176085656,
+       0.7095791362626575
+      ],
+      "reonset_hits": 19,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 18,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 5,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 23,
+      "pre_onset_fa_rate": 0.5227272727272727,
+      "pre_onset_fa_rate_exact_ci": [
+       0.36689751659282954,
+       0.6753857836030039
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.3793546556062164,
+       0.662450089677489
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 18,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 10,
+      "all_false_alarms": 39,
+      "warnings": 239
+     },
+     "persistence": {
+      "onset_hits": 10,
+      "onset_hit_rate": 0.37037037037037035,
+      "onset_hit_rate_exact_ci": [
+       0.19400715871513388,
+       0.5763204274957037
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.21532512960965602,
+       0.5577076558789762
+      ],
+      "continuation_hits": 163,
+      "continuation_hit_rate": 0.9005524861878453,
+      "all_event_hits": 173,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 10,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 12,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 4,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 16,
+      "pre_onset_fa_rate": 0.36363636363636365,
+      "pre_onset_fa_rate_exact_ci": [
+       0.224080140078713,
+       0.5222785035613745
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.23783529708820186,
+       0.5113362312095656
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 18,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 17,
+      "all_false_alarms": 35,
+      "warnings": 208
+     },
+     "climatology": {
+      "onset_hits": 19,
+      "onset_hit_rate": 0.7037037037037037,
+      "onset_hit_rate_exact_ci": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "continuation_hits": 179,
+      "continuation_hit_rate": 0.988950276243094,
+      "all_event_hits": 198,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 19,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 19,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 10,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 29,
+      "pre_onset_fa_rate": 0.6590909090909091,
+      "pre_onset_fa_rate_exact_ci": [
+       0.5008050107057002,
+       0.7950826530305182
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.5113914121793824,
+       0.7812418048065556
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 21,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 12,
+      "all_false_alarms": 51,
+      "warnings": 249
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 12,
+      "b_only": 1,
+      "p": 0.00341796875
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 3,
+      "b_only": 1,
+      "p": 0.625
+     }
+    },
+    "3": {
+     "n_days": 916,
+     "events": 208,
+     "runs_on_scored_days": 27,
+     "onsets_scored": 27,
+     "continuation_days": 181,
+     "onsets_not_scored": [
+      "2026-04-19"
+     ],
+     "unscored_target_days": [
+      [
+       "2026-04-18",
+       "2026-04-23"
+      ],
+      [
+       "2026-08-14",
+       "2026-08-19"
+      ],
+      [
+       "2026-08-21",
+       "2026-08-22"
+      ]
+     ],
+     "pstar_chain": 0.35,
+     "level_climatology": 0.45,
+     "chain": {
+      "onset_hits": 20,
+      "onset_hit_rate": 0.7407407407407407,
+      "onset_hit_rate_exact_ci": [
+       0.5371512577238284,
+       0.8888554371545816
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5532142868544693,
+       0.8682962543809282
+      ],
+      "continuation_hits": 178,
+      "continuation_hit_rate": 0.9834254143646409,
+      "all_event_hits": 198,
+      "opening_onsets": 7,
+      "opening_onset_hits": 1,
+      "opening_onset_hit_rate_exact_ci": [
+       0.003610296861900811,
+       0.5787231970431982
+      ],
+      "reonset_hits": 19,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 16,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 5,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 21,
+      "pre_onset_fa_rate": 0.4772727272727273,
+      "pre_onset_fa_rate_exact_ci": [
+       0.324614216396996,
+       0.6331024834071705
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.337549910322511,
+       0.6206453443937836
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 18,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 8,
+      "all_false_alarms": 37,
+      "warnings": 235
+     },
+     "persistence": {
+      "onset_hits": 12,
+      "onset_hit_rate": 0.4444444444444444,
+      "onset_hit_rate_exact_ci": [
+       0.25479880663173776,
+       0.6467357696779974
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.27585858177023004,
+       0.6268697548677552
+      ],
+      "continuation_hits": 156,
+      "continuation_hit_rate": 0.861878453038674,
+      "all_event_hits": 168,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 12,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 13,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 7,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 20,
+      "pre_onset_fa_rate": 0.45454545454545453,
+      "pre_onset_fa_rate_exact_ci": [
+       0.30390711351600935,
+       0.6115278775265933
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.31705234142220895,
+       0.5993381680103802
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 17,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 8,
+      "all_false_alarms": 40,
+      "warnings": 208
+     },
+     "climatology": {
+      "onset_hits": 19,
+      "onset_hit_rate": 0.7037037037037037,
+      "onset_hit_rate_exact_ci": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "onset_hit_rate_wilson_ci": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "continuation_hits": 179,
+      "continuation_hit_rate": 0.988950276243094,
+      "all_event_hits": 198,
+      "opening_onsets": 7,
+      "opening_onset_hits": 0,
+      "opening_onset_hit_rate_exact_ci": [
+       0.0,
+       0.40961639722504867
+      ],
+      "reonset_hits": 19,
+      "reonsets": 20,
+      "pre_onset_day1_eligible": 27,
+      "pre_onset_day1_false_alarms": 19,
+      "pre_onset_day2_eligible": 17,
+      "pre_onset_day2_false_alarms": 10,
+      "pre_onset_eligible": 44,
+      "pre_onset_false_alarms": 29,
+      "pre_onset_fa_rate": 0.6590909090909091,
+      "pre_onset_fa_rate_exact_ci": [
+       0.5008050107057002,
+       0.7950826530305182
+      ],
+      "pre_onset_fa_rate_wilson_ci": [
+       0.5113914121793824,
+       0.7812418048065556
+      ],
+      "post_run_day1_eligible": 27,
+      "post_run_day1_false_alarms": 21,
+      "post_run_day2_eligible": 17,
+      "post_run_day2_false_alarms": 12,
+      "all_false_alarms": 51,
+      "warnings": 249
+     },
+     "mcnemar_chain_vs_persistence": {
+      "a_only": 9,
+      "b_only": 1,
+      "p": 0.021484375
+     },
+     "mcnemar_chain_vs_climatology": {
+      "a_only": 1,
+      "b_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "first_warning_lead": {
+    "chain": {
+     "distribution": {
+      "3": 20,
+      "2": 2,
+      "1": 1,
+      "none": 4
+     },
+     "onsets": [
+      {
+       "onset": "2024-05-03",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-05-07",
+       "warned_at_leads": [
+        1,
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2024-05-15",
+       "warned_at_leads": [
+        1
+       ],
+       "first_warning_lead": 1
+      },
+      {
+       "onset": "2024-10-17",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-10-26",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-07",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-12",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-15",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-31",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-14",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-28",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-04",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-10",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-16",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-03-11",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-05-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-10-18",
+       "warned_at_leads": [
+        2
+       ],
+       "first_warning_lead": 2
+      },
+      {
+       "onset": "2025-11-01",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-11-06",
+       "warned_at_leads": [
+        1,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-12-25",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-03",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-26",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-30",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-02",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-09",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-16",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-03-10",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      }
+     ]
+    },
+    "persistence": {
+     "distribution": {
+      "3": 12,
+      "2": 0,
+      "1": 0,
+      "none": 15
+     },
+     "onsets": [
+      {
+       "onset": "2024-05-03",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-05-07",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-05-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-10-17",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-10-26",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-07",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-12",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-12-15",
+       "warned_at_leads": [
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-31",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-01-14",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-28",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-02-04",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-10",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-02-16",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-03-11",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-05-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-10-18",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-01",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-11-06",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-12-25",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-03",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-26",
+       "warned_at_leads": [
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-30",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-02",
+       "warned_at_leads": [
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-09",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2026-02-16",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2026-03-10",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      }
+     ]
+    },
+    "climatology": {
+     "distribution": {
+      "3": 19,
+      "2": 0,
+      "1": 0,
+      "none": 8
+     },
+     "onsets": [
+      {
+       "onset": "2024-05-03",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-05-07",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-05-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-10-17",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2024-10-26",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-07",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-12",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-15",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2024-12-31",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-14",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-01-28",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-04",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-10",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-02-16",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-03-11",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-05-15",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-10-18",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      },
+      {
+       "onset": "2025-11-01",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-11-06",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2025-12-25",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-03",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-26",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-01-30",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-02",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-09",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-02-16",
+       "warned_at_leads": [
+        1,
+        2,
+        3
+       ],
+       "first_warning_lead": 3
+      },
+      {
+       "onset": "2026-03-10",
+       "warned_at_leads": [],
+       "first_warning_lead": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "seconds": 2.5
+}

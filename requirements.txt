@@ -10,3 +10,10 @@ scipy==1.15.3
 matplotlib==3.10.9
 cma==4.6.0
 optuna==5.0.0
+psutil==7.2.2
+threadpoolctl==3.8.0
+# only for the scripts that fetch or read CAMS and OpenAQ data
+xarray==2025.6.1
+netCDF4==1.7.4
+cdsapi==0.7.7
+requests==2.34.2

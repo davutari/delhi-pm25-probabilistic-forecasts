@@ -1,0 +1,230 @@
+{
+ "script": "src/revision2/sf_t6_record.py",
+ "written": "2026-12-19 10:44:42",
+ "label": "descriptive",
+ "case_window": [
+  "2024-11-13",
+  "2024-11-19"
+ ],
+ "case": {
+  "h1": {
+   "pstar": 0.4,
+   "days": {
+    "2024-11-13": {
+     "issue": "2024-11-12",
+     "obs_issue": 195.334747,
+     "obs_target": 416.321655,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.304027,
+     "chain_warns": false
+    },
+    "2024-11-14": {
+     "issue": "2024-11-13",
+     "obs_issue": 416.321655,
+     "obs_target": 289.227509,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.595385,
+     "chain_warns": true
+    },
+    "2024-11-15": {
+     "issue": "2024-11-14",
+     "obs_issue": 289.227509,
+     "obs_target": 273.737427,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.12153,
+     "chain_warns": false
+    },
+    "2024-11-16": {
+     "issue": "2024-11-15",
+     "obs_issue": 273.737427,
+     "obs_target": 368.306091,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.456244,
+     "chain_warns": true
+    },
+    "2024-11-17": {
+     "issue": "2024-11-16",
+     "obs_issue": 368.306091,
+     "obs_target": 427.525238,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.604588,
+     "chain_warns": true
+    },
+    "2024-11-18": {
+     "issue": "2024-11-17",
+     "obs_issue": 427.525238,
+     "obs_target": 592.018921,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.74578,
+     "chain_warns": true
+    },
+    "2024-11-19": {
+     "issue": "2024-11-18",
+     "obs_issue": 592.018921,
+     "obs_target": 338.738647,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.740692,
+     "chain_warns": true
+    }
+   },
+   "severe_days": 7,
+   "persistence_warned": 6,
+   "persistence_hits": 6,
+   "chain_warned": 5,
+   "chain_hits": 5
+  },
+  "h2": {
+   "pstar": 0.3,
+   "days": {
+    "2024-11-13": {
+     "issue": "2024-11-11",
+     "obs_issue": 199.030563,
+     "obs_target": 416.321655,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.216005,
+     "chain_warns": false
+    },
+    "2024-11-14": {
+     "issue": "2024-11-12",
+     "obs_issue": 195.334747,
+     "obs_target": 289.227509,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.354049,
+     "chain_warns": true
+    },
+    "2024-11-15": {
+     "issue": "2024-11-13",
+     "obs_issue": 416.321655,
+     "obs_target": 273.737427,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.546584,
+     "chain_warns": true
+    },
+    "2024-11-16": {
+     "issue": "2024-11-14",
+     "obs_issue": 289.227509,
+     "obs_target": 368.306091,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.269533,
+     "chain_warns": false
+    },
+    "2024-11-17": {
+     "issue": "2024-11-15",
+     "obs_issue": 273.737427,
+     "obs_target": 427.525238,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.486455,
+     "chain_warns": true
+    },
+    "2024-11-18": {
+     "issue": "2024-11-16",
+     "obs_issue": 368.306091,
+     "obs_target": 592.018921,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.434592,
+     "chain_warns": true
+    },
+    "2024-11-19": {
+     "issue": "2024-11-17",
+     "obs_issue": 427.525238,
+     "obs_target": 338.738647,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.488957,
+     "chain_warns": true
+    }
+   },
+   "severe_days": 7,
+   "persistence_warned": 5,
+   "persistence_hits": 5,
+   "chain_warned": 5,
+   "chain_hits": 5
+  },
+  "h3": {
+   "pstar": 0.4,
+   "days": {
+    "2024-11-13": {
+     "issue": "2024-11-10",
+     "obs_issue": 181.712738,
+     "obs_target": 416.321655,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.268817,
+     "chain_warns": false
+    },
+    "2024-11-14": {
+     "issue": "2024-11-11",
+     "obs_issue": 199.030563,
+     "obs_target": 289.227509,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.269937,
+     "chain_warns": false
+    },
+    "2024-11-15": {
+     "issue": "2024-11-12",
+     "obs_issue": 195.334747,
+     "obs_target": 273.737427,
+     "persistence_warns": false,
+     "severe": true,
+     "chain_p250": 0.173002,
+     "chain_warns": false
+    },
+    "2024-11-16": {
+     "issue": "2024-11-13",
+     "obs_issue": 416.321655,
+     "obs_target": 368.306091,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.303583,
+     "chain_warns": false
+    },
+    "2024-11-17": {
+     "issue": "2024-11-14",
+     "obs_issue": 289.227509,
+     "obs_target": 427.525238,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.278931,
+     "chain_warns": false
+    },
+    "2024-11-18": {
+     "issue": "2024-11-15",
+     "obs_issue": 273.737427,
+     "obs_target": 592.018921,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.254416,
+     "chain_warns": false
+    },
+    "2024-11-19": {
+     "issue": "2024-11-16",
+     "obs_issue": 368.306091,
+     "obs_target": 338.738647,
+     "persistence_warns": true,
+     "severe": true,
+     "chain_p250": 0.273346,
+     "chain_warns": false
+    }
+   },
+   "severe_days": 7,
+   "persistence_warned": 4,
+   "persistence_hits": 4,
+   "chain_warned": 0,
+   "chain_hits": 0
+  }
+ }
+}

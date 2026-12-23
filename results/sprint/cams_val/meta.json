@@ -1,0 +1,7 @@
+{
+  "setting": "val",
+  "variants_run": [
+    "log_camsr_fp"
+  ],
+  "seconds": 797
+}

@@ -1,0 +1,2726 @@
+{
+ "rules": {
+  "breakpoints": {
+   "PM2.5": [
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    250.0
+   ],
+   "PM10": [
+    50.0,
+    100.0,
+    250.0,
+    350.0,
+    430.0
+   ],
+   "NO2": [
+    40.0,
+    80.0,
+    180.0,
+    280.0,
+    400.0
+   ],
+   "O3": [
+    50.0,
+    100.0,
+    168.0,
+    208.0,
+    748.0
+   ],
+   "CO": [
+    1.0,
+    2.0,
+    10.0,
+    17.0,
+    34.0
+   ],
+   "SO2": [
+    40.0,
+    80.0,
+    380.0,
+    800.0,
+    1600.0
+   ],
+   "NH3": [
+    200.0,
+    400.0,
+    800.0,
+    1200.0,
+    1800.0
+   ]
+  },
+  "min_hours": 16,
+  "min_pollutants": 3,
+  "window_8h": 8,
+  "window_min_hours": 6,
+  "min_stations": 10
+ },
+ "hourly_checks": {
+  "o3_peak_hour": 14,
+  "max": {
+   "PM2.5": 1000.0,
+   "PM10": 1000.0,
+   "NO2": 499.799988,
+   "O3": 970.0,
+   "CO": 49.619999,
+   "SO2": 200.0,
+   "NH3": 496.0
+  },
+  "negative": {
+   "PM2.5": 0,
+   "PM10": 0,
+   "NO2": 0,
+   "O3": 0,
+   "CO": 0,
+   "SO2": 0,
+   "NH3": 0
+  },
+  "zero": {
+   "PM2.5": 27,
+   "PM10": 6,
+   "NO2": 86,
+   "O3": 373,
+   "CO": 66202,
+   "SO2": 198,
+   "NH3": 31
+  },
+  "co_zero_share": 0.02655,
+  "co_zero_stations": {
+   "105": 6103,
+   "104": 5906,
+   "108": 3851
+  },
+  "pm_at_1000": {
+   "PM2.5": 46,
+   "PM10": 333
+  },
+  "truncated_station_days": {
+   "PM2.5": {
+    "station_days": 31,
+    "test_station_days": 5,
+    "test_below_cap_concentration": 5,
+    "cap_concentration": 380.0
+   },
+   "PM10": {
+    "station_days": 130,
+    "test_station_days": 47,
+    "test_below_cap_concentration": 38,
+    "cap_concentration": 510.0
+   }
+  },
+  "co_zero_station_names": {
+   "North Campus DU": 6103,
+   "Burari Crossing": 5906,
+   "Aya Nagar": 3851
+  }
+ },
+ "contingency": {
+  "test": {
+   "mean_capped": {
+    "vp": {
+     "n": 999,
+     "both": 214,
+     "proxy_only": 36,
+     "index_only": 2,
+     "neither": 747,
+     "proxy_events": 250,
+     "index_events": 216,
+     "agreement": 0.961962,
+     "hit_rate": 0.990741,
+     "far": 0.144,
+     "freq_bias": 1.157407,
+     "kappa": 0.893823
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 946,
+     "proxy_events": 44,
+     "index_events": 53,
+     "agreement": 0.990991,
+     "hit_rate": 0.830189,
+     "far": 0.0,
+     "freq_bias": 0.830189,
+     "kappa": 0.902525
+    }
+   },
+   "median_capped": {
+    "vp": {
+     "n": 999,
+     "both": 244,
+     "proxy_only": 6,
+     "index_only": 4,
+     "neither": 745,
+     "proxy_events": 250,
+     "index_events": 248,
+     "agreement": 0.98999,
+     "hit_rate": 0.983871,
+     "far": 0.024,
+     "freq_bias": 1.008065,
+     "kappa": 0.973253
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 946,
+     "proxy_events": 44,
+     "index_events": 53,
+     "agreement": 0.990991,
+     "hit_rate": 0.830189,
+     "far": 0.0,
+     "freq_bias": 0.830189,
+     "kappa": 0.902525
+    }
+   },
+   "mean_uncapped": {
+    "vp": {
+     "n": 999,
+     "both": 214,
+     "proxy_only": 36,
+     "index_only": 2,
+     "neither": 747,
+     "proxy_events": 250,
+     "index_events": 216,
+     "agreement": 0.961962,
+     "hit_rate": 0.990741,
+     "far": 0.144,
+     "freq_bias": 1.157407,
+     "kappa": 0.893823
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 10,
+     "neither": 945,
+     "proxy_events": 44,
+     "index_events": 54,
+     "agreement": 0.98999,
+     "hit_rate": 0.814815,
+     "far": 0.0,
+     "freq_bias": 0.814815,
+     "kappa": 0.892754
+    }
+   },
+   "median_uncapped": {
+    "vp": {
+     "n": 999,
+     "both": 244,
+     "proxy_only": 6,
+     "index_only": 4,
+     "neither": 745,
+     "proxy_events": 250,
+     "index_events": 248,
+     "agreement": 0.98999,
+     "hit_rate": 0.983871,
+     "far": 0.024,
+     "freq_bias": 1.008065,
+     "kappa": 0.973253
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 946,
+     "proxy_events": 44,
+     "index_events": 53,
+     "agreement": 0.990991,
+     "hit_rate": 0.830189,
+     "far": 0.0,
+     "freq_bias": 0.830189,
+     "kappa": 0.902525
+    }
+   },
+   "mean_rounded": {
+    "vp": {
+     "n": 999,
+     "both": 213,
+     "proxy_only": 37,
+     "index_only": 2,
+     "neither": 747,
+     "proxy_events": 250,
+     "index_events": 215,
+     "agreement": 0.960961,
+     "hit_rate": 0.990698,
+     "far": 0.148,
+     "freq_bias": 1.162791,
+     "kappa": 0.890876
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 946,
+     "proxy_events": 44,
+     "index_events": 53,
+     "agreement": 0.990991,
+     "hit_rate": 0.830189,
+     "far": 0.0,
+     "freq_bias": 0.830189,
+     "kappa": 0.902525
+    }
+   },
+   "mean_literal": {
+    "vp": {
+     "n": 999,
+     "both": 213,
+     "proxy_only": 37,
+     "index_only": 2,
+     "neither": 747,
+     "proxy_events": 250,
+     "index_events": 215,
+     "agreement": 0.960961,
+     "hit_rate": 0.990698,
+     "far": 0.148,
+     "freq_bias": 1.162791,
+     "kappa": 0.890876
+    },
+    "severe": {
+     "n": 999,
+     "both": 44,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 946,
+     "proxy_events": 44,
+     "index_events": 53,
+     "agreement": 0.990991,
+     "hit_rate": 0.830189,
+     "far": 0.0,
+     "freq_bias": 0.830189,
+     "kappa": 0.902525
+    }
+   }
+  },
+  "ifs": {
+   "mean_capped": {
+    "vp": {
+     "n": 919,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 709,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.96518,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895602
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 871,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991295,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904559
+    }
+   },
+   "median_capped": {
+    "vp": {
+     "n": 919,
+     "both": 204,
+     "proxy_only": 4,
+     "index_only": 4,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 208,
+     "agreement": 0.991295,
+     "hit_rate": 0.980769,
+     "far": 0.019231,
+     "freq_bias": 1.0,
+     "kappa": 0.975143
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 871,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991295,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904559
+    }
+   },
+   "mean_uncapped": {
+    "vp": {
+     "n": 919,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 709,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.96518,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895602
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 870,
+     "proxy_events": 40,
+     "index_events": 49,
+     "agreement": 0.990207,
+     "hit_rate": 0.816327,
+     "far": 0.0,
+     "freq_bias": 0.816327,
+     "kappa": 0.893786
+    }
+   },
+   "median_uncapped": {
+    "vp": {
+     "n": 919,
+     "both": 204,
+     "proxy_only": 4,
+     "index_only": 4,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 208,
+     "agreement": 0.991295,
+     "hit_rate": 0.980769,
+     "far": 0.019231,
+     "freq_bias": 1.0,
+     "kappa": 0.975143
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 871,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991295,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904559
+    }
+   },
+   "mean_rounded": {
+    "vp": {
+     "n": 919,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 709,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.96518,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895602
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 871,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991295,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904559
+    }
+   },
+   "mean_literal": {
+    "vp": {
+     "n": 919,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 709,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.96518,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895602
+    },
+    "severe": {
+     "n": 919,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 871,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991295,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904559
+    }
+   }
+  },
+  "ifs_issue_obs": {
+   "mean_capped": {
+    "vp": {
+     "n": 917,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.965104,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895542
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 869,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991276,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904549
+    }
+   },
+   "median_capped": {
+    "vp": {
+     "n": 917,
+     "both": 204,
+     "proxy_only": 4,
+     "index_only": 4,
+     "neither": 705,
+     "proxy_events": 208,
+     "index_events": 208,
+     "agreement": 0.991276,
+     "hit_rate": 0.980769,
+     "far": 0.019231,
+     "freq_bias": 1.0,
+     "kappa": 0.975127
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 869,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991276,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904549
+    }
+   },
+   "mean_uncapped": {
+    "vp": {
+     "n": 917,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.965104,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895542
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 9,
+     "neither": 868,
+     "proxy_events": 40,
+     "index_events": 49,
+     "agreement": 0.990185,
+     "hit_rate": 0.816327,
+     "far": 0.0,
+     "freq_bias": 0.816327,
+     "kappa": 0.893774
+    }
+   },
+   "median_uncapped": {
+    "vp": {
+     "n": 917,
+     "both": 204,
+     "proxy_only": 4,
+     "index_only": 4,
+     "neither": 705,
+     "proxy_events": 208,
+     "index_events": 208,
+     "agreement": 0.991276,
+     "hit_rate": 0.980769,
+     "far": 0.019231,
+     "freq_bias": 1.0,
+     "kappa": 0.975127
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 869,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991276,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904549
+    }
+   },
+   "mean_rounded": {
+    "vp": {
+     "n": 917,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.965104,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895542
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 869,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991276,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904549
+    }
+   },
+   "mean_literal": {
+    "vp": {
+     "n": 917,
+     "both": 178,
+     "proxy_only": 30,
+     "index_only": 2,
+     "neither": 707,
+     "proxy_events": 208,
+     "index_events": 180,
+     "agreement": 0.965104,
+     "hit_rate": 0.988889,
+     "far": 0.144231,
+     "freq_bias": 1.155556,
+     "kappa": 0.895542
+    },
+    "severe": {
+     "n": 917,
+     "both": 40,
+     "proxy_only": 0,
+     "index_only": 8,
+     "neither": 869,
+     "proxy_events": 40,
+     "index_events": 48,
+     "agreement": 0.991276,
+     "hit_rate": 0.833333,
+     "far": 0.0,
+     "freq_bias": 0.833333,
+     "kappa": 0.904549
+    }
+   }
+  },
+  "full_period": {
+   "mean_capped": {
+    "vp": {
+     "n": 3186,
+     "both": 805,
+     "proxy_only": 131,
+     "index_only": 19,
+     "neither": 2231,
+     "proxy_events": 936,
+     "index_events": 824,
+     "agreement": 0.952919,
+     "hit_rate": 0.976942,
+     "far": 0.139957,
+     "freq_bias": 1.135922,
+     "kappa": 0.882431
+    },
+    "severe": {
+     "n": 3186,
+     "both": 189,
+     "proxy_only": 1,
+     "index_only": 39,
+     "neither": 2957,
+     "proxy_events": 190,
+     "index_events": 228,
+     "agreement": 0.987445,
+     "hit_rate": 0.828947,
+     "far": 0.005263,
+     "freq_bias": 0.833333,
+     "kappa": 0.897647
+    }
+   },
+   "median_capped": {
+    "vp": {
+     "n": 3186,
+     "both": 908,
+     "proxy_only": 28,
+     "index_only": 30,
+     "neither": 2220,
+     "proxy_events": 936,
+     "index_events": 938,
+     "agreement": 0.981795,
+     "hit_rate": 0.968017,
+     "far": 0.029915,
+     "freq_bias": 0.997868,
+     "kappa": 0.956156
+    },
+    "severe": {
+     "n": 3186,
+     "both": 188,
+     "proxy_only": 2,
+     "index_only": 26,
+     "neither": 2970,
+     "proxy_events": 190,
+     "index_events": 214,
+     "agreement": 0.991212,
+     "hit_rate": 0.878505,
+     "far": 0.010526,
+     "freq_bias": 0.88785,
+     "kappa": 0.926019
+    }
+   },
+   "mean_uncapped": {
+    "vp": {
+     "n": 3186,
+     "both": 805,
+     "proxy_only": 131,
+     "index_only": 19,
+     "neither": 2231,
+     "proxy_events": 936,
+     "index_events": 824,
+     "agreement": 0.952919,
+     "hit_rate": 0.976942,
+     "far": 0.139957,
+     "freq_bias": 1.135922,
+     "kappa": 0.882431
+    },
+    "severe": {
+     "n": 3186,
+     "both": 190,
+     "proxy_only": 0,
+     "index_only": 46,
+     "neither": 2950,
+     "proxy_events": 190,
+     "index_events": 236,
+     "agreement": 0.985562,
+     "hit_rate": 0.805085,
+     "far": 0.0,
+     "freq_bias": 0.805085,
+     "kappa": 0.884379
+    }
+   },
+   "median_uncapped": {
+    "vp": {
+     "n": 3186,
+     "both": 908,
+     "proxy_only": 28,
+     "index_only": 30,
+     "neither": 2220,
+     "proxy_events": 936,
+     "index_events": 938,
+     "agreement": 0.981795,
+     "hit_rate": 0.968017,
+     "far": 0.029915,
+     "freq_bias": 0.997868,
+     "kappa": 0.956156
+    },
+    "severe": {
+     "n": 3186,
+     "both": 188,
+     "proxy_only": 2,
+     "index_only": 26,
+     "neither": 2970,
+     "proxy_events": 190,
+     "index_events": 214,
+     "agreement": 0.991212,
+     "hit_rate": 0.878505,
+     "far": 0.010526,
+     "freq_bias": 0.88785,
+     "kappa": 0.926019
+    }
+   },
+   "mean_rounded": {
+    "vp": {
+     "n": 3186,
+     "both": 804,
+     "proxy_only": 132,
+     "index_only": 18,
+     "neither": 2232,
+     "proxy_events": 936,
+     "index_events": 822,
+     "agreement": 0.952919,
+     "hit_rate": 0.978102,
+     "far": 0.141026,
+     "freq_bias": 1.138686,
+     "kappa": 0.882355
+    },
+    "severe": {
+     "n": 3186,
+     "both": 189,
+     "proxy_only": 1,
+     "index_only": 38,
+     "neither": 2958,
+     "proxy_events": 190,
+     "index_events": 227,
+     "agreement": 0.987759,
+     "hit_rate": 0.832599,
+     "far": 0.005263,
+     "freq_bias": 0.837004,
+     "kappa": 0.899981
+    }
+   },
+   "mean_literal": {
+    "vp": {
+     "n": 3186,
+     "both": 804,
+     "proxy_only": 132,
+     "index_only": 18,
+     "neither": 2232,
+     "proxy_events": 936,
+     "index_events": 822,
+     "agreement": 0.952919,
+     "hit_rate": 0.978102,
+     "far": 0.141026,
+     "freq_bias": 1.138686,
+     "kappa": 0.882355
+    },
+    "severe": {
+     "n": 3186,
+     "both": 189,
+     "proxy_only": 1,
+     "index_only": 38,
+     "neither": 2958,
+     "proxy_events": 190,
+     "index_events": 227,
+     "agreement": 0.987759,
+     "hit_rate": 0.832599,
+     "far": 0.005263,
+     "freq_bias": 0.837004,
+     "kappa": 0.899981
+    }
+   }
+  }
+ },
+ "city": {
+  "rebuild_check": {
+   "days": 3186,
+   "rebuilt_days": 3186,
+   "equal_days": 3186,
+   "max_abs_diff": 0.0
+  },
+  "test": {
+   "dates": 999,
+   "with_index": 999,
+   "stations_median": 35.0,
+   "stations_min": 28,
+   "stations_max": 36,
+   "target_stations_median": 34.0,
+   "dates_without_index": []
+  },
+  "ifs": {
+   "dates": 919,
+   "with_index": 919,
+   "stations_median": 35.0,
+   "stations_min": 28,
+   "stations_max": 36,
+   "target_stations_median": 34.0,
+   "dates_without_index": []
+  },
+  "ifs_issue_obs_dates": 917
+ },
+ "literal_gap": {
+  "PM2.5": {
+   "Satisfactory": 1.666667,
+   "Moderate": 3.333333,
+   "Poor": 3.333333,
+   "Very poor": 0.769231
+  },
+  "PM10": {
+   "Satisfactory": 1.0,
+   "Moderate": 0.666667,
+   "Poor": 1.0,
+   "Very poor": 1.25
+  },
+  "NO2": {
+   "Satisfactory": 1.25,
+   "Moderate": 1.0,
+   "Poor": 1.0,
+   "Very poor": 0.833333
+  },
+  "O3": {
+   "Satisfactory": 1.0,
+   "Moderate": 1.470588,
+   "Poor": 2.5,
+   "Very poor": 0.185185
+  },
+  "CO": {
+   "Satisfactory": 5.0,
+   "Moderate": 1.25,
+   "Poor": 1.428571,
+   "Very poor": 0.588235
+  },
+  "SO2": {
+   "Satisfactory": 1.25,
+   "Moderate": 0.333333,
+   "Poor": 0.238095,
+   "Very poor": 0.125
+  },
+  "NH3": {
+   "Satisfactory": 0.25,
+   "Moderate": 0.25,
+   "Poor": 0.25,
+   "Very poor": 0.166667
+  }
+ },
+ "near_cuts": {
+  "test": {
+   "300": 1,
+   "400": 0,
+   "450": 1
+  },
+  "ifs": {
+   "300": 0,
+   "400": 0,
+   "450": 1
+  }
+ },
+ "ladder": {
+  "test": {
+   "vp": [
+    {
+     "step": "L0 proxy: city-mean PM2.5 of the target",
+     "events": 250,
+     "agreement_with_L4": 0.961962,
+     "kappa_with_L4": 0.893823,
+     "n": 999,
+     "changed_from_previous": null,
+     "up_from_previous": null,
+     "down_from_previous": null
+    },
+    {
+     "step": "L1 mean of station PM2.5 sub-indices, target stations (>= 18 h)",
+     "events": 208,
+     "agreement_with_L4": 0.991992,
+     "kappa_with_L4": 0.976052,
+     "n": 999,
+     "changed_from_previous": 42,
+     "up_from_previous": 0,
+     "down_from_previous": 42
+    },
+    {
+     "step": "L2 mean of station PM2.5 sub-indices, qualifying stations (>= 16 h)",
+     "events": 208,
+     "agreement_with_L4": 0.991992,
+     "kappa_with_L4": 0.976052,
+     "n": 999,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L3 mean of station max(PM2.5, PM10) sub-indices, qualifying stations",
+     "events": 215,
+     "agreement_with_L4": 0.998999,
+     "kappa_with_L4": 0.997042,
+     "n": 999,
+     "changed_from_previous": 7,
+     "up_from_previous": 7,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L4 full index: mean of station max over all sub-indices",
+     "events": 216,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 999,
+     "changed_from_previous": 1,
+     "up_from_previous": 1,
+     "down_from_previous": 0
+    }
+   ],
+   "severe": [
+    {
+     "step": "L0 proxy: city-mean PM2.5 of the target",
+     "events": 44,
+     "agreement_with_L4": 0.990991,
+     "kappa_with_L4": 0.902525,
+     "n": 999,
+     "changed_from_previous": null,
+     "up_from_previous": null,
+     "down_from_previous": null
+    },
+    {
+     "step": "L1 mean of station PM2.5 sub-indices, target stations (>= 18 h)",
+     "events": 43,
+     "agreement_with_L4": 0.98999,
+     "kappa_with_L4": 0.890636,
+     "n": 999,
+     "changed_from_previous": 1,
+     "up_from_previous": 0,
+     "down_from_previous": 1
+    },
+    {
+     "step": "L2 mean of station PM2.5 sub-indices, qualifying stations (>= 16 h)",
+     "events": 43,
+     "agreement_with_L4": 0.98999,
+     "kappa_with_L4": 0.890636,
+     "n": 999,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L3 mean of station max(PM2.5, PM10) sub-indices, qualifying stations",
+     "events": 53,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 999,
+     "changed_from_previous": 10,
+     "up_from_previous": 10,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L4 full index: mean of station max over all sub-indices",
+     "events": 53,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 999,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    }
+   ]
+  },
+  "ifs": {
+   "vp": [
+    {
+     "step": "L0 proxy: city-mean PM2.5 of the target",
+     "events": 208,
+     "agreement_with_L4": 0.96518,
+     "kappa_with_L4": 0.895602,
+     "n": 919,
+     "changed_from_previous": null,
+     "up_from_previous": null,
+     "down_from_previous": null
+    },
+    {
+     "step": "L1 mean of station PM2.5 sub-indices, target stations (>= 18 h)",
+     "events": 173,
+     "agreement_with_L4": 0.992383,
+     "kappa_with_L4": 0.975458,
+     "n": 919,
+     "changed_from_previous": 35,
+     "up_from_previous": 0,
+     "down_from_previous": 35
+    },
+    {
+     "step": "L2 mean of station PM2.5 sub-indices, qualifying stations (>= 16 h)",
+     "events": 173,
+     "agreement_with_L4": 0.992383,
+     "kappa_with_L4": 0.975458,
+     "n": 919,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L3 mean of station max(PM2.5, PM10) sub-indices, qualifying stations",
+     "events": 180,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 919,
+     "changed_from_previous": 7,
+     "up_from_previous": 7,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L4 full index: mean of station max over all sub-indices",
+     "events": 180,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 919,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    }
+   ],
+   "severe": [
+    {
+     "step": "L0 proxy: city-mean PM2.5 of the target",
+     "events": 40,
+     "agreement_with_L4": 0.991295,
+     "kappa_with_L4": 0.904559,
+     "n": 919,
+     "changed_from_previous": null,
+     "up_from_previous": null,
+     "down_from_previous": null
+    },
+    {
+     "step": "L1 mean of station PM2.5 sub-indices, target stations (>= 18 h)",
+     "events": 39,
+     "agreement_with_L4": 0.990207,
+     "kappa_with_L4": 0.89147,
+     "n": 919,
+     "changed_from_previous": 1,
+     "up_from_previous": 0,
+     "down_from_previous": 1
+    },
+    {
+     "step": "L2 mean of station PM2.5 sub-indices, qualifying stations (>= 16 h)",
+     "events": 39,
+     "agreement_with_L4": 0.990207,
+     "kappa_with_L4": 0.89147,
+     "n": 919,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L3 mean of station max(PM2.5, PM10) sub-indices, qualifying stations",
+     "events": 48,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 919,
+     "changed_from_previous": 9,
+     "up_from_previous": 9,
+     "down_from_previous": 0
+    },
+    {
+     "step": "L4 full index: mean of station max over all sub-indices",
+     "events": 48,
+     "agreement_with_L4": 1.0,
+     "kappa_with_L4": 1.0,
+     "n": 919,
+     "changed_from_previous": 0,
+     "up_from_previous": 0,
+     "down_from_previous": 0
+    }
+   ]
+  }
+ },
+ "attribution": {
+  "test": {
+   "vp": {
+    "index_only_days": 2,
+    "proxy_only_days": 36,
+    "index_only": {
+     "PM2.5 sub-indices alone already above the cut (averaging and station set)": 0,
+     "PM10 lifts the index above the cut": 2,
+     "gaseous pollutants lift the index above the cut": 0,
+     "October-February": 0,
+     "March-September": 2
+    },
+    "proxy_only": {
+     "PM2.5 sub-indices of the target stations already below the cut (averaging alone)": 36,
+     "below only with the qualifying station set and the 16-h rule": 0,
+     "PM2.5 sub-indices of the qualifying stations above the cut": 0,
+     "October-February": 32,
+     "March-September": 4
+    },
+    "dates_index_only": [
+     "2026-05-25",
+     "2026-07-12"
+    ],
+    "dates_proxy_only": [
+     "2024-01-09",
+     "2024-02-04",
+     "2024-02-15",
+     "2024-02-16",
+     "2024-02-20",
+     "2024-05-15",
+     "2024-10-19",
+     "2024-10-29",
+     "2024-12-03",
+     "2024-12-07",
+     "2025-01-08",
+     "2025-01-12",
+     "2025-01-17",
+     "2025-01-21",
+     "2025-01-28",
+     "2025-02-10",
+     "2025-03-11",
+     "2025-10-18",
+     "2025-10-24",
+     "2025-10-28",
+     "2025-11-04",
+     "2025-12-09",
+     "2025-12-10",
+     "2025-12-25",
+     "2026-01-03",
+     "2026-01-05",
+     "2026-01-23",
+     "2026-01-26",
+     "2026-01-28",
+     "2026-01-30",
+     "2026-02-02",
+     "2026-02-03",
+     "2026-02-09",
+     "2026-02-16",
+     "2026-03-10",
+     "2026-04-19"
+    ],
+    "index_only_range": {
+     "pm25_min": 68.197777,
+     "pm25_max": 72.999527,
+     "index_min": 314.648863,
+     "index_max": 341.456289
+    },
+    "proxy_only_range": {
+     "pm25_min": 120.303413,
+     "pm25_max": 142.801727,
+     "index_min": 265.627368,
+     "index_max": 299.498643
+    }
+   },
+   "severe": {
+    "index_only_days": 9,
+    "proxy_only_days": 0,
+    "index_only": {
+     "PM2.5 sub-indices alone already above the cut (averaging and station set)": 0,
+     "PM10 lifts the index above the cut": 9,
+     "gaseous pollutants lift the index above the cut": 0,
+     "October-February": 9,
+     "March-September": 0
+    },
+    "proxy_only": {
+     "PM2.5 sub-indices of the target stations already below the cut (averaging alone)": 0,
+     "below only with the qualifying station set and the 16-h rule": 0,
+     "PM2.5 sub-indices of the qualifying stations above the cut": 0,
+     "October-February": 0,
+     "March-September": 0
+    },
+    "dates_index_only": [
+     "2024-01-24",
+     "2024-11-04",
+     "2024-11-07",
+     "2025-01-03",
+     "2025-01-10",
+     "2025-11-18",
+     "2025-11-20",
+     "2025-11-27",
+     "2025-12-02"
+    ],
+    "dates_proxy_only": [],
+    "index_only_range": {
+     "pm25_min": 232.578857,
+     "pm25_max": 248.193253,
+     "index_min": 400.754871,
+     "index_max": 416.524067
+    },
+    "proxy_only_range": {
+     "pm25_min": null,
+     "pm25_max": null,
+     "index_min": null,
+     "index_max": null
+    }
+   }
+  },
+  "ifs": {
+   "vp": {
+    "index_only_days": 2,
+    "proxy_only_days": 30,
+    "index_only": {
+     "PM2.5 sub-indices alone already above the cut (averaging and station set)": 0,
+     "PM10 lifts the index above the cut": 2,
+     "gaseous pollutants lift the index above the cut": 0,
+     "October-February": 0,
+     "March-September": 2
+    },
+    "proxy_only": {
+     "PM2.5 sub-indices of the target stations already below the cut (averaging alone)": 30,
+     "below only with the qualifying station set and the 16-h rule": 0,
+     "PM2.5 sub-indices of the qualifying stations above the cut": 0,
+     "October-February": 27,
+     "March-September": 3
+    },
+    "dates_index_only": [
+     "2026-05-25",
+     "2026-07-12"
+    ],
+    "dates_proxy_only": [
+     "2024-05-15",
+     "2024-10-19",
+     "2024-10-29",
+     "2024-12-03",
+     "2024-12-07",
+     "2025-01-08",
+     "2025-01-12",
+     "2025-01-17",
+     "2025-01-21",
+     "2025-01-28",
+     "2025-02-10",
+     "2025-03-11",
+     "2025-10-18",
+     "2025-10-24",
+     "2025-10-28",
+     "2025-11-04",
+     "2025-12-09",
+     "2025-12-10",
+     "2025-12-25",
+     "2026-01-03",
+     "2026-01-05",
+     "2026-01-23",
+     "2026-01-26",
+     "2026-01-28",
+     "2026-01-30",
+     "2026-02-02",
+     "2026-02-03",
+     "2026-02-09",
+     "2026-02-16",
+     "2026-03-10"
+    ],
+    "index_only_range": {
+     "pm25_min": 68.197777,
+     "pm25_max": 72.999527,
+     "index_min": 314.648863,
+     "index_max": 341.456289
+    },
+    "proxy_only_range": {
+     "pm25_min": 120.316284,
+     "pm25_max": 142.801727,
+     "index_min": 265.627368,
+     "index_max": 299.498643
+    }
+   },
+   "severe": {
+    "index_only_days": 8,
+    "proxy_only_days": 0,
+    "index_only": {
+     "PM2.5 sub-indices alone already above the cut (averaging and station set)": 0,
+     "PM10 lifts the index above the cut": 8,
+     "gaseous pollutants lift the index above the cut": 0,
+     "October-February": 8,
+     "March-September": 0
+    },
+    "proxy_only": {
+     "PM2.5 sub-indices of the target stations already below the cut (averaging alone)": 0,
+     "below only with the qualifying station set and the 16-h rule": 0,
+     "PM2.5 sub-indices of the qualifying stations above the cut": 0,
+     "October-February": 0,
+     "March-September": 0
+    },
+    "dates_index_only": [
+     "2024-11-04",
+     "2024-11-07",
+     "2025-01-03",
+     "2025-01-10",
+     "2025-11-18",
+     "2025-11-20",
+     "2025-11-27",
+     "2025-12-02"
+    ],
+    "dates_proxy_only": [],
+    "index_only_range": {
+     "pm25_min": 232.578857,
+     "pm25_max": 248.193253,
+     "index_min": 400.754871,
+     "index_max": 416.524067
+    },
+    "proxy_only_range": {
+     "pm25_min": null,
+     "pm25_max": null,
+     "index_min": null,
+     "index_max": null
+    }
+   }
+  }
+ },
+ "cross": {
+  "test": {
+   "table": {
+    "0-30": {
+     "Good": 0,
+     "Satisfactory": 103,
+     "Moderate": 6,
+     "Poor": 0,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "30-60": {
+     "Good": 0,
+     "Satisfactory": 87,
+     "Moderate": 219,
+     "Poor": 4,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "60-90": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 158,
+     "Poor": 67,
+     "Very poor": 2,
+     "Severe": 0
+    },
+    "90-120": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 103,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "120-250": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 36,
+     "Very poor": 161,
+     "Severe": 9
+    },
+    ">250": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 0,
+     "Very poor": 0,
+     "Severe": 44
+    }
+   },
+   "n": 999,
+   "unweighted": {
+    "po": 0.553554,
+    "pe": 0.203788,
+    "kappa": 0.439287
+   },
+   "linear": {
+    "po": 0.908308,
+    "pe": 0.702345,
+    "kappa": 0.691953
+   }
+  },
+  "ifs": {
+   "table": {
+    "0-30": {
+     "Good": 0,
+     "Satisfactory": 103,
+     "Moderate": 6,
+     "Poor": 0,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "30-60": {
+     "Good": 0,
+     "Satisfactory": 86,
+     "Moderate": 216,
+     "Poor": 4,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "60-90": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 133,
+     "Poor": 63,
+     "Very poor": 2,
+     "Severe": 0
+    },
+    "90-120": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 98,
+     "Very poor": 0,
+     "Severe": 0
+    },
+    "120-250": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 30,
+     "Very poor": 130,
+     "Severe": 8
+    },
+    ">250": {
+     "Good": 0,
+     "Satisfactory": 0,
+     "Moderate": 0,
+     "Poor": 0,
+     "Very poor": 0,
+     "Severe": 40
+    }
+   },
+   "n": 919,
+   "unweighted": {
+    "po": 0.529924,
+    "pe": 0.202863,
+    "kappa": 0.410295
+   },
+   "linear": {
+    "po": 0.903373,
+    "pe": 0.703174,
+    "kappa": 0.674467
+   }
+  }
+ },
+ "governing": {
+  "test": {
+   "Satisfactory": {
+    "city_days": 190,
+    "station_days": 6426,
+    "strict_share": {
+     "PM2.5": 0.060224,
+     "PM10": 0.555556,
+     "NO2": 0.061158,
+     "O3": 0.095238,
+     "CO": 0.221133,
+     "SO2": 0.006692,
+     "NH3": 0.0,
+     "tie at 500": 0.0
+    },
+    "strict_other": 0.38422,
+    "ties_by_pollutants": {},
+    "c6_share": {
+     "PM2.5": 0.060224,
+     "PM10": 0.555556,
+     "NO2": 0.061158,
+     "O3": 0.095238,
+     "CO": 0.221133,
+     "SO2": 0.006692,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 387,
+     "PM10": 3570,
+     "NO2": 393,
+     "O3": 612,
+     "CO": 1421,
+     "SO2": 43,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.060224,
+    "share_PM10": 0.555556,
+    "share_other": 0.38422,
+    "city_plurality_days": {
+     "PM2.5": 0,
+     "PM10": 157,
+     "NO2": 0,
+     "O3": 3,
+     "CO": 30,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Moderate": {
+    "city_days": 383,
+    "station_days": 13328,
+    "strict_share": {
+     "PM2.5": 0.181498,
+     "PM10": 0.695378,
+     "NO2": 0.015906,
+     "O3": 0.085159,
+     "CO": 0.021834,
+     "SO2": 0.00015,
+     "NH3": 0.0,
+     "tie at 500": 7.5e-05
+    },
+    "strict_other": 0.123049,
+    "ties_by_pollutants": {
+     "pm25+pm10": 1
+    },
+    "c6_share": {
+     "PM2.5": 0.181573,
+     "PM10": 0.695378,
+     "NO2": 0.015906,
+     "O3": 0.085159,
+     "CO": 0.021834,
+     "SO2": 0.00015,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 2420,
+     "PM10": 9268,
+     "NO2": 212,
+     "O3": 1135,
+     "CO": 291,
+     "SO2": 2,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.181573,
+    "share_PM10": 0.695378,
+    "share_other": 0.123049,
+    "city_plurality_days": {
+     "PM2.5": 40,
+     "PM10": 340,
+     "NO2": 0,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Poor": {
+    "city_days": 210,
+    "station_days": 7350,
+    "strict_share": {
+     "PM2.5": 0.576735,
+     "PM10": 0.369524,
+     "NO2": 0.00449,
+     "O3": 0.048435,
+     "CO": 0.000816,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.0
+    },
+    "strict_other": 0.053741,
+    "ties_by_pollutants": {},
+    "c6_share": {
+     "PM2.5": 0.576735,
+     "PM10": 0.369524,
+     "NO2": 0.00449,
+     "O3": 0.048435,
+     "CO": 0.000816,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 4239,
+     "PM10": 2716,
+     "NO2": 33,
+     "O3": 356,
+     "CO": 6,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.576735,
+    "share_PM10": 0.369524,
+    "share_other": 0.053741,
+    "city_plurality_days": {
+     "PM2.5": 134,
+     "PM10": 76,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Very poor": {
+    "city_days": 163,
+    "station_days": 5729,
+    "strict_share": {
+     "PM2.5": 0.872578,
+     "PM10": 0.125502,
+     "NO2": 0.001222,
+     "O3": 0.000524,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.000175
+    },
+    "strict_other": 0.001746,
+    "ties_by_pollutants": {
+     "pm25+pm10": 1
+    },
+    "c6_share": {
+     "PM2.5": 0.872578,
+     "PM10": 0.125676,
+     "NO2": 0.001222,
+     "O3": 0.000524,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 4999,
+     "PM10": 720,
+     "NO2": 7,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.872578,
+    "share_PM10": 0.125676,
+    "share_other": 0.001746,
+    "city_plurality_days": {
+     "PM2.5": 160,
+     "PM10": 3,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Severe": {
+    "city_days": 53,
+    "station_days": 1881,
+    "strict_share": {
+     "PM2.5": 0.581606,
+     "PM10": 0.285486,
+     "NO2": 0.0,
+     "O3": 0.0,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.132908
+    },
+    "strict_other": 0.0,
+    "ties_by_pollutants": {
+     "pm25+pm10": 250
+    },
+    "c6_share": {
+     "PM2.5": 0.593301,
+     "PM10": 0.406699,
+     "NO2": 0.0,
+     "O3": 0.0,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 1116,
+     "PM10": 765,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.593301,
+    "share_PM10": 0.406699,
+    "share_other": 0.0,
+    "city_plurality_days": {
+     "PM2.5": 38,
+     "PM10": 15,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Very poor or severe": {
+    "city_days": 216,
+    "station_days": 7610,
+    "strict_share": {
+     "PM2.5": 0.800657,
+     "PM10": 0.165046,
+     "NO2": 0.00092,
+     "O3": 0.000394,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.032983
+    },
+    "strict_other": 0.001314,
+    "ties_by_pollutants": {
+     "pm25+pm10": 251
+    },
+    "c6_share": {
+     "PM2.5": 0.803548,
+     "PM10": 0.195138,
+     "NO2": 0.00092,
+     "O3": 0.000394,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 6115,
+     "PM10": 1485,
+     "NO2": 7,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.803548,
+    "share_PM10": 0.195138,
+    "share_other": 0.001314,
+    "city_plurality_days": {
+     "PM2.5": 198,
+     "PM10": 18,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   }
+  },
+  "ifs": {
+   "Satisfactory": {
+    "city_days": 189,
+    "station_days": 6393,
+    "strict_share": {
+     "PM2.5": 0.060066,
+     "PM10": 0.554513,
+     "NO2": 0.061161,
+     "O3": 0.095573,
+     "CO": 0.221962,
+     "SO2": 0.006726,
+     "NH3": 0.0,
+     "tie at 500": 0.0
+    },
+    "strict_other": 0.385422,
+    "ties_by_pollutants": {},
+    "c6_share": {
+     "PM2.5": 0.060066,
+     "PM10": 0.554513,
+     "NO2": 0.061161,
+     "O3": 0.095573,
+     "CO": 0.221962,
+     "SO2": 0.006726,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 384,
+     "PM10": 3545,
+     "NO2": 391,
+     "O3": 611,
+     "CO": 1419,
+     "SO2": 43,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.060066,
+    "share_PM10": 0.554513,
+    "share_other": 0.385422,
+    "city_plurality_days": {
+     "PM2.5": 0,
+     "PM10": 156,
+     "NO2": 0,
+     "O3": 3,
+     "CO": 30,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Moderate": {
+    "city_days": 355,
+    "station_days": 12359,
+    "strict_share": {
+     "PM2.5": 0.167085,
+     "PM10": 0.710333,
+     "NO2": 0.013917,
+     "O3": 0.085282,
+     "CO": 0.023141,
+     "SO2": 0.000162,
+     "NH3": 0.0,
+     "tie at 500": 8.1e-05
+    },
+    "strict_other": 0.122502,
+    "ties_by_pollutants": {
+     "pm25+pm10": 1
+    },
+    "c6_share": {
+     "PM2.5": 0.167166,
+     "PM10": 0.710333,
+     "NO2": 0.013917,
+     "O3": 0.085282,
+     "CO": 0.023141,
+     "SO2": 0.000162,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 2066,
+     "PM10": 8779,
+     "NO2": 172,
+     "O3": 1054,
+     "CO": 286,
+     "SO2": 2,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.167166,
+    "share_PM10": 0.710333,
+    "share_other": 0.122502,
+    "city_plurality_days": {
+     "PM2.5": 28,
+     "PM10": 324,
+     "NO2": 0,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Poor": {
+    "city_days": 195,
+    "station_days": 6835,
+    "strict_share": {
+     "PM2.5": 0.564887,
+     "PM10": 0.380102,
+     "NO2": 0.003219,
+     "O3": 0.050914,
+     "CO": 0.000878,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.0
+    },
+    "strict_other": 0.055011,
+    "ties_by_pollutants": {},
+    "c6_share": {
+     "PM2.5": 0.564887,
+     "PM10": 0.380102,
+     "NO2": 0.003219,
+     "O3": 0.050914,
+     "CO": 0.000878,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 3861,
+     "PM10": 2598,
+     "NO2": 22,
+     "O3": 348,
+     "CO": 6,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.564887,
+    "share_PM10": 0.380102,
+    "share_other": 0.055011,
+    "city_plurality_days": {
+     "PM2.5": 120,
+     "PM10": 75,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Very poor": {
+    "city_days": 132,
+    "station_days": 4643,
+    "strict_share": {
+     "PM2.5": 0.868835,
+     "PM10": 0.130088,
+     "NO2": 0.000215,
+     "O3": 0.000646,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.000215
+    },
+    "strict_other": 0.000862,
+    "ties_by_pollutants": {
+     "pm25+pm10": 1
+    },
+    "c6_share": {
+     "PM2.5": 0.868835,
+     "PM10": 0.130304,
+     "NO2": 0.000215,
+     "O3": 0.000646,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 4034,
+     "PM10": 605,
+     "NO2": 1,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.868835,
+    "share_PM10": 0.130304,
+    "share_other": 0.000862,
+    "city_plurality_days": {
+     "PM2.5": 129,
+     "PM10": 3,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Severe": {
+    "city_days": 48,
+    "station_days": 1702,
+    "strict_share": {
+     "PM2.5": 0.585194,
+     "PM10": 0.283196,
+     "NO2": 0.0,
+     "O3": 0.0,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.13161
+    },
+    "strict_other": 0.0,
+    "ties_by_pollutants": {
+     "pm25+pm10": 224
+    },
+    "c6_share": {
+     "PM2.5": 0.59812,
+     "PM10": 0.40188,
+     "NO2": 0.0,
+     "O3": 0.0,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 1018,
+     "PM10": 684,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.59812,
+    "share_PM10": 0.40188,
+    "share_other": 0.0,
+    "city_plurality_days": {
+     "PM2.5": 35,
+     "PM10": 13,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   },
+   "Very poor or severe": {
+    "city_days": 180,
+    "station_days": 6345,
+    "strict_share": {
+     "PM2.5": 0.79275,
+     "PM10": 0.171158,
+     "NO2": 0.000158,
+     "O3": 0.000473,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0,
+     "tie at 500": 0.035461
+    },
+    "strict_other": 0.00063,
+    "ties_by_pollutants": {
+     "pm25+pm10": 225
+    },
+    "c6_share": {
+     "PM2.5": 0.796217,
+     "PM10": 0.203152,
+     "NO2": 0.000158,
+     "O3": 0.000473,
+     "CO": 0.0,
+     "SO2": 0.0,
+     "NH3": 0.0
+    },
+    "c6_counts": {
+     "PM2.5": 5052,
+     "PM10": 1289,
+     "NO2": 1,
+     "O3": 3,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    },
+    "share_PM2.5": 0.796217,
+    "share_PM10": 0.203152,
+    "share_other": 0.00063,
+    "city_plurality_days": {
+     "PM2.5": 164,
+     "PM10": 16,
+     "NO2": 0,
+     "O3": 0,
+     "CO": 0,
+     "SO2": 0,
+     "NH3": 0
+    }
+   }
+  }
+ },
+ "stage_iv": {
+  "test": {
+   "mean_capped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 747,
+      "II 300-400": 2,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 36,
+      "II 300-400": 161,
+      "III 400-450": 9,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 29,
+      "IV > 450": 15
+     }
+    },
+    "n": 999,
+    "stage_iv_days": 15,
+    "pm25_on_stage_iv": {
+     "min": 314.482086,
+     "median": 357.585449,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 999,
+     "both": 15,
+     "proxy_only": 29,
+     "index_only": 0,
+     "neither": 955,
+     "proxy_events": 44,
+     "index_events": 15,
+     "agreement": 0.970971,
+     "hit_rate": 1.0,
+     "far": 0.659091,
+     "freq_bias": 2.933333,
+     "kappa": 0.497215
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 999,
+     "both": 14,
+     "proxy_only": 0,
+     "index_only": 1,
+     "neither": 984,
+     "proxy_events": 14,
+     "index_events": 15,
+     "agreement": 0.998999,
+     "hit_rate": 0.933333,
+     "far": 0.0,
+     "freq_bias": 0.933333,
+     "kappa": 0.96501
+    },
+    "iv_dates": [
+     "2024-01-13",
+     "2024-01-14",
+     "2024-11-13",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   },
+   "mean_uncapped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 747,
+      "II 300-400": 2,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 36,
+      "II 300-400": 160,
+      "III 400-450": 10,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 24,
+      "IV > 450": 20
+     }
+    },
+    "n": 999,
+    "stage_iv_days": 20,
+    "pm25_on_stage_iv": {
+     "min": 282.565399,
+     "median": 337.955475,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 999,
+     "both": 20,
+     "proxy_only": 24,
+     "index_only": 0,
+     "neither": 955,
+     "proxy_events": 44,
+     "index_events": 20,
+     "agreement": 0.975976,
+     "hit_rate": 1.0,
+     "far": 0.545455,
+     "freq_bias": 2.2,
+     "kappa": 0.614385
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 999,
+     "both": 14,
+     "proxy_only": 0,
+     "index_only": 6,
+     "neither": 979,
+     "proxy_events": 14,
+     "index_events": 20,
+     "agreement": 0.993994,
+     "hit_rate": 0.7,
+     "far": 0.0,
+     "freq_bias": 0.7,
+     "kappa": 0.820571
+    },
+    "iv_dates": [
+     "2024-01-13",
+     "2024-01-14",
+     "2024-11-13",
+     "2024-11-14",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-11-22",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2024-12-20",
+     "2024-12-22",
+     "2025-11-11",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   },
+   "median_capped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 745,
+      "II 300-400": 4,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 6,
+      "II 300-400": 191,
+      "III 400-450": 9,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 26,
+      "IV > 450": 18
+     }
+    },
+    "n": 999,
+    "stage_iv_days": 18,
+    "pm25_on_stage_iv": {
+     "min": 289.227509,
+     "median": 347.913574,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 999,
+     "both": 18,
+     "proxy_only": 26,
+     "index_only": 0,
+     "neither": 955,
+     "proxy_events": 44,
+     "index_events": 18,
+     "agreement": 0.973974,
+     "hit_rate": 1.0,
+     "far": 0.590909,
+     "freq_bias": 2.444444,
+     "kappa": 0.569639
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 999,
+     "both": 14,
+     "proxy_only": 0,
+     "index_only": 4,
+     "neither": 981,
+     "proxy_events": 14,
+     "index_events": 18,
+     "agreement": 0.995996,
+     "hit_rate": 0.777778,
+     "far": 0.0,
+     "freq_bias": 0.777778,
+     "kappa": 0.872998
+    },
+    "iv_dates": [
+     "2024-01-13",
+     "2024-01-14",
+     "2024-11-13",
+     "2024-11-14",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2024-12-20",
+     "2025-11-11",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   }
+  },
+  "ifs": {
+   "mean_capped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 709,
+      "II 300-400": 2,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 30,
+      "II 300-400": 130,
+      "III 400-450": 8,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 27,
+      "IV > 450": 13
+     }
+    },
+    "n": 919,
+    "stage_iv_days": 13,
+    "pm25_on_stage_iv": {
+     "min": 314.482086,
+     "median": 357.585449,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 919,
+     "both": 13,
+     "proxy_only": 27,
+     "index_only": 0,
+     "neither": 879,
+     "proxy_events": 40,
+     "index_events": 13,
+     "agreement": 0.97062,
+     "hit_rate": 1.0,
+     "far": 0.675,
+     "freq_bias": 3.076923,
+     "kappa": 0.479451
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 919,
+     "both": 12,
+     "proxy_only": 0,
+     "index_only": 1,
+     "neither": 906,
+     "proxy_events": 12,
+     "index_events": 13,
+     "agreement": 0.998912,
+     "hit_rate": 0.923077,
+     "far": 0.0,
+     "freq_bias": 0.923077,
+     "kappa": 0.959449
+    },
+    "iv_dates": [
+     "2024-11-13",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   },
+   "mean_uncapped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 709,
+      "II 300-400": 2,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 30,
+      "II 300-400": 129,
+      "III 400-450": 9,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 22,
+      "IV > 450": 18
+     }
+    },
+    "n": 919,
+    "stage_iv_days": 18,
+    "pm25_on_stage_iv": {
+     "min": 282.565399,
+     "median": 337.955475,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 919,
+     "both": 18,
+     "proxy_only": 22,
+     "index_only": 0,
+     "neither": 879,
+     "proxy_events": 40,
+     "index_events": 18,
+     "agreement": 0.976061,
+     "hit_rate": 1.0,
+     "far": 0.55,
+     "freq_bias": 2.222222,
+     "kappa": 0.610158
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 919,
+     "both": 12,
+     "proxy_only": 0,
+     "index_only": 6,
+     "neither": 901,
+     "proxy_events": 12,
+     "index_events": 18,
+     "agreement": 0.993471,
+     "hit_rate": 0.666667,
+     "far": 0.0,
+     "freq_bias": 0.666667,
+     "kappa": 0.796816
+    },
+    "iv_dates": [
+     "2024-11-13",
+     "2024-11-14",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-11-22",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2024-12-20",
+     "2024-12-22",
+     "2025-11-11",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   },
+   "median_capped": {
+    "table": {
+     "PM2.5 <= 120": {
+      "index <= 300": 707,
+      "II 300-400": 4,
+      "III 400-450": 0,
+      "IV > 450": 0
+     },
+     "120 < PM2.5 <= 250": {
+      "index <= 300": 4,
+      "II 300-400": 156,
+      "III 400-450": 8,
+      "IV > 450": 0
+     },
+     "PM2.5 > 250": {
+      "index <= 300": 0,
+      "II 300-400": 0,
+      "III 400-450": 24,
+      "IV > 450": 16
+     }
+    },
+    "n": 919,
+    "stage_iv_days": 16,
+    "pm25_on_stage_iv": {
+     "min": 289.227509,
+     "median": 347.913574,
+     "max": 592.018921
+    },
+    "severe_proxy_vs_iv": {
+     "n": 919,
+     "both": 16,
+     "proxy_only": 24,
+     "index_only": 0,
+     "neither": 879,
+     "proxy_events": 40,
+     "index_events": 16,
+     "agreement": 0.973885,
+     "hit_rate": 1.0,
+     "far": 0.6,
+     "freq_bias": 2.5,
+     "kappa": 0.560497
+    },
+    "pm25_cut_for_450": 315.0,
+    "pm25_above_cut_vs_iv": {
+     "n": 919,
+     "both": 12,
+     "proxy_only": 0,
+     "index_only": 4,
+     "neither": 903,
+     "proxy_events": 12,
+     "index_events": 16,
+     "agreement": 0.995647,
+     "hit_rate": 0.75,
+     "far": 0.0,
+     "freq_bias": 0.75,
+     "kappa": 0.854979
+    },
+    "iv_dates": [
+     "2024-11-13",
+     "2024-11-14",
+     "2024-11-16",
+     "2024-11-17",
+     "2024-11-18",
+     "2024-11-19",
+     "2024-12-17",
+     "2024-12-18",
+     "2024-12-19",
+     "2024-12-20",
+     "2025-11-11",
+     "2025-11-12",
+     "2025-12-13",
+     "2025-12-14",
+     "2026-01-17",
+     "2026-01-18"
+    ]
+   }
+  }
+ },
+ "station_days": {
+  "test": {
+   "station_days": 36417,
+   "qualifying": 34745,
+   "no_pm": 1635,
+   "fewer_than_3": 37,
+   "pm25_target_days": 33804,
+   "avail": {
+    "pm25": 0.984832,
+    "pm10": 0.989495,
+    "no2": 0.992172,
+    "o3": 0.975766,
+    "co": 0.976054,
+    "so2": 0.823572,
+    "nh3": 0.814045
+   },
+   "n_sub_dist": {
+    "3": 50,
+    "4": 754,
+    "5": 5566,
+    "6": 1835,
+    "7": 26540
+   },
+   "categories": {
+    "0": 552,
+    "1": 6022,
+    "2": 14076,
+    "3": 5121,
+    "4": 6806,
+    "5": 2168
+   },
+   "governing_all": {
+    "PM10": 17068,
+    "PM2.5": 13162,
+    "O3": 2107,
+    "CO": 1718,
+    "NO2": 645,
+    "SO2": 45
+   },
+   "above_poor_by_gas": {
+    "PM2.5": 8572,
+    "PM10": 3534,
+    "NO2": 8,
+    "O3": 166,
+    "CO": 1,
+    "SO2": 0,
+    "NH3": 0
+   },
+   "above_severe_by_gas": {
+    "PM2.5": 1855,
+    "PM10": 1402,
+    "NO2": 0,
+    "O3": 0,
+    "CO": 0,
+    "SO2": 0,
+    "NH3": 0
+   },
+   "o3_8h_above_208": 166,
+   "o3_8h_above_350": 7,
+   "o3_8h_above_208_oct_feb": 71,
+   "o3_8h_above_208_stations": {
+    "North Campus DU": 29,
+    "Pusa IITM": 19,
+    "Nehru Nagar": 18,
+    "Punjabi Bagh": 17,
+    "Burari Crossing": 15
+   },
+   "o3_8h_max": 448.815008,
+   "uncapped_above_500": 573,
+   "ties_at_500": 252,
+   "ties_pm25_pm10_only": 252,
+   "o3_8h_above_208_nov_jan": 44
+  },
+  "full": {
+   "station_days": 115293,
+   "qualifying": 106401,
+   "no_pm": 8715,
+   "fewer_than_3": 177,
+   "pm25_target_days": 103466,
+   "avail": {
+    "pm25": 0.983102,
+    "pm10": 0.955912,
+    "no2": 0.977275,
+    "o3": 0.965292,
+    "co": 0.969906,
+    "so2": 0.820227,
+    "nh3": 0.794974
+   },
+   "n_sub_dist": {
+    "3": 501,
+    "4": 2391,
+    "5": 19460,
+    "6": 8648,
+    "7": 75401
+   },
+   "categories": {
+    "0": 1917,
+    "1": 17967,
+    "2": 38390,
+    "3": 15937,
+    "4": 23657,
+    "5": 8533
+   },
+   "governing_all": {
+    "PM10": 47350,
+    "PM2.5": 45104,
+    "CO": 6627,
+    "O3": 5955,
+    "NO2": 1299,
+    "SO2": 63,
+    "NH3": 3
+   },
+   "above_poor_by_gas": {
+    "PM2.5": 30763,
+    "PM10": 13250,
+    "NO2": 30,
+    "O3": 166,
+    "CO": 36,
+    "SO2": 0,
+    "NH3": 0
+   },
+   "above_severe_by_gas": {
+    "PM2.5": 6991,
+    "PM10": 5781,
+    "NO2": 4,
+    "O3": 0,
+    "CO": 1,
+    "SO2": 0,
+    "NH3": 0
+   },
+   "o3_8h_above_208": 166,
+   "o3_8h_above_350": 7,
+   "o3_8h_above_208_oct_feb": 71,
+   "o3_8h_above_208_stations": {
+    "North Campus DU": 29,
+    "Pusa IITM": 19,
+    "Nehru Nagar": 18,
+    "Punjabi Bagh": 17,
+    "Burari Crossing": 15
+   },
+   "o3_8h_max": 448.815008,
+   "uncapped_above_500": 2596,
+   "ties_at_500": 930,
+   "ties_pm25_pm10_only": 930
+  }
+ },
+ "literal_moves_test": {
+  "vp": 1,
+  "severe": 0
+ },
+ "problems": [
+  "The report leaves four rules open: the city value (C5), the upper end of the severe band (C2), the 8-h windows and their completeness (C3), and how concentrations between two integer ranges map (C1). It is inconsistent on the cap: Tables 3.2 and 3.11 define a 0-500 scale, the worked example prints sub-indices up to 1765 (pdf pp 40-43).",
+  "The published index of Delhi that GRAP reads cannot be rebuilt exactly: the report gives no rule for a city value, its stations and its time window, and the bulletin values are not in the project; the comparison is with an index rebuilt by stated conventions, not with the published one.",
+  "Stage IV depends on the open severe band: under C2 a station's PM2.5 sub-index reaches 450 at 315 µg m-3, a value set by the convention, and the number of stage IV test days is 15 with the cap at 500, 20 without it and 18 with the median of the stations.",
+  "Hourly PM2.5 and PM10 stop at 1000 µg m-3 in the export, the largest value present: 46 and 333 hours at 1000 from 2018-01-01, on 31 and 130 qualifying station-days. Such an hour can only lower a daily mean, and the sub-index only where the mean stays below the concentration of the cap, 380 for PM2.5 and 510 for PM10: on 5 and 38 station-days of the test period. Index events can therefore only be undercounted.",
+  "No negative values. Zeros make up 2.7 % of the CO hours, most at North Campus DU 6103, Burari Crossing 5906, Aya Nagar 3851 hours; they count as valid under C4 and can only lower CO sub-indices, which set none of the station indices on the very poor and severe city-days of the test period.",
+  "Gaseous sub-indices above 300 on qualifying station-days of the test period: NO2 8, O3 166, CO 1. O3 8-h maxima above 208 µg m-3, very poor by O3: 166 station-days, 71 of them in October to February and 44 in November to January, when ozone formation is weakest; above 350: 7, largest 449; most at North Campus DU 29, Pusa IITM 19, Nehru Nagar 18, Punjabi Bagh 17, Burari Crossing 15. The winter values are doubtful; they enter unscreened under C4 but change little: adding every gas to the PM index, ladder step L3 to L4, changes the city category on 1 test day at the 300 cut and on 0 test days at the 400 cut.",
+  "The station sets differ: the index uses stations with three sub-indices and 16 h, the target stations with 18 h of PM2.5; on the test dates the median numbers per day are 35 and 34. Passing from the target stations to the qualifying stations, ladder step L1 to L2, changes the city category on 0 test days at the 300 cut and on 0 test days at the 400 cut.",
+  "Ties at the cap: 252 qualifying station-days of the test period have two or more sub-indices at 500, 252 of them PM2.5 and PM10 alone, so on severe days the pollutant that sets the index is often both; the shares are given with ties apart and with ties split by the uncapped sub-index (C6).",
+  "The literal formula of pdf p 39 is not continuous: with \"subtract one from ILO\" a concentration at the bottom of a range gets the top index of the range below, e.g. PM2.5 121 µg m-3, a very poor concentration in Table 3.11, gets 300, a Poor index; it differs from C1 by up to 5.0 index points (CO at 1.1 mg m-3), 3.3 for PM2.5 at 61 and 91 µg m-3, and by 0.77 for PM2.5 at the 300 cut. In the contingency tables the variant 'literal formula' moves 1 test day across the 300 cut and 0 test days across the 400 cut.",
+  "The supplement has its own reference list, which lacks CPCB 2015; the suggested caption cites it with \\rf{CPCB2015}, so the entry of main.tex (line 231) must be added to the supplement's list, or the caption must cite it without the link."
+ ],
+ "run": {
+  "run_date": "2026-12-19 10:33",
+  "seconds": 19.194965,
+  "machine": "Windows 10, Python 3.10.4, pandas 2.3.3, NumPy 2.2.6, below-normal priority",
+  "inputs": {
+   "data/interim/delhi_hourly_long.parquet": {
+    "use": "hourly station panel",
+    "sha256": "599da99ad82c3094280e6cda1bc2c4264c76491cd6bed8c4397588e640310df5"
+   },
+   "data/interim/daily_city.parquet": {
+    "use": "the Letter's target (common.load_city)",
+    "sha256": "0e77ea563380a385c928216abfe78c24e8f37dd473fee30e6e592f3f66ffa428"
+   },
+   "results/revision/hw/cal_log_h1_nwp_cqr_aci.parquet": {
+    "use": "IFS-scored target dates",
+    "sha256": "760bb12b26680321763eaa3fa48651154bc55cd84e4449b4cc3823a15799551a"
+   },
+   "literature/official_documents/CPCB2014_NAQI/CPCB_2014_National_Air_Quality_Index_CUPS-82-2014-15.pdf": {
+    "use": "rules of the index",
+    "sha256": "d2b0fd754a8f9fb36919ec8d5a41e85a81b471dc4ebcf7831e3a1172aee8db37"
+   }
+  }
+ }
+}

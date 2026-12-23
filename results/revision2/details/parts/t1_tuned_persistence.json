@@ -1,0 +1,770 @@
+{
+ "script": "src/revision2/sf_t1_tuned_persistence.py",
+ "written": "2026-12-19 10:26:20",
+ "grid_threshold": [
+  50.0,
+  400.0,
+  5.0
+ ],
+ "label": "post hoc reference; parameters chosen on 2021-2023 only, test scored once",
+ "h1_120": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 337,
+   "tuned_threshold": 115.0,
+   "tuned_threshold_csi": 0.746867,
+   "threshold_ties": [
+    115.0
+   ],
+   "plain_persistence_csi": 0.737113,
+   "dressed_level": 0.5,
+   "dressed_level_csi": 0.75,
+   "dressed_level_per_year_variant": 0.5,
+   "chain_level": 0.35,
+   "chain_csi": 0.835509
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 917,
+    "events": 208,
+    "hits": 198,
+    "misses": 10,
+    "false_alarms": 26,
+    "pod": 0.951923,
+    "far": 0.116071,
+    "csi": 0.846154,
+    "pod_ci": [
+     0.905512,
+     0.974139
+    ],
+    "far_ci": [
+     0.059637,
+     0.21128
+    ],
+    "csi_ci": [
+     0.734694,
+     0.90763
+    ]
+   },
+   "persistence": {
+    "n": 917,
+    "events": 208,
+    "hits": 181,
+    "misses": 27,
+    "false_alarms": 27,
+    "pod": 0.870192,
+    "far": 0.129808,
+    "csi": 0.770213,
+    "pod_ci": [
+     0.764692,
+     0.922136
+    ],
+    "far_ci": [
+     0.07178,
+     0.25
+    ],
+    "csi_ci": [
+     0.611447,
+     0.860003
+    ],
+    "d_csi": 0.075941,
+    "d_csi_ci": [
+     0.033149,
+     0.139195
+    ]
+   },
+   "tuned_persistence": {
+    "n": 917,
+    "events": 208,
+    "hits": 183,
+    "misses": 25,
+    "false_alarms": 30,
+    "pod": 0.879808,
+    "far": 0.140845,
+    "csi": 0.768908,
+    "pod_ci": [
+     0.7731,
+     0.931034
+    ],
+    "far_ci": [
+     0.077626,
+     0.269027
+    ],
+    "csi_ci": [
+     0.605203,
+     0.860727
+    ],
+    "d_csi": 0.077246,
+    "d_csi_ci": [
+     0.030133,
+     0.146979
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 917,
+    "events": 208,
+    "hits": 183,
+    "misses": 25,
+    "false_alarms": 29,
+    "pod": 0.879808,
+    "far": 0.136792,
+    "csi": 0.772152,
+    "pod_ci": [
+     0.7731,
+     0.931034
+    ],
+    "far_ci": [
+     0.074627,
+     0.26725
+    ],
+    "csi_ci": [
+     0.606361,
+     0.864965
+    ],
+    "d_csi": 0.074002,
+    "d_csi_ci": [
+     0.022199,
+     0.146183
+    ]
+   }
+  }
+ },
+ "h1_250": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 62,
+   "tuned_threshold": 225.0,
+   "tuned_threshold_csi": 0.428571,
+   "threshold_ties": [
+    225.0
+   ],
+   "plain_persistence_csi": 0.393258,
+   "dressed_level": 0.4,
+   "dressed_level_csi": 0.428571,
+   "dressed_level_per_year_variant": 0.4,
+   "chain_level": 0.4,
+   "chain_csi": 0.571429
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 917,
+    "events": 40,
+    "hits": 23,
+    "misses": 17,
+    "false_alarms": 9,
+    "pod": 0.575,
+    "far": 0.28125,
+    "csi": 0.469388,
+    "pod_ci": [
+     0.242424,
+     0.84318
+    ],
+    "far_ci": [
+     0.136364,
+     0.5
+    ],
+    "csi_ci": [
+     0.195639,
+     0.714286
+    ]
+   },
+   "persistence": {
+    "n": 917,
+    "events": 40,
+    "hits": 22,
+    "misses": 18,
+    "false_alarms": 18,
+    "pod": 0.55,
+    "far": 0.45,
+    "csi": 0.37931,
+    "pod_ci": [
+     0.333333,
+     0.681846
+    ],
+    "far_ci": [
+     0.318154,
+     0.666667
+    ],
+    "csi_ci": [
+     0.2,
+     0.517273
+    ],
+    "d_csi": 0.090077,
+    "d_csi_ci": [
+     -0.086477,
+     0.3
+    ]
+   },
+   "tuned_persistence": {
+    "n": 917,
+    "events": 40,
+    "hits": 27,
+    "misses": 13,
+    "false_alarms": 35,
+    "pod": 0.675,
+    "far": 0.564516,
+    "csi": 0.36,
+    "pod_ci": [
+     0.533333,
+     0.740741
+    ],
+    "far_ci": [
+     0.428571,
+     0.737811
+    ],
+    "csi_ci": [
+     0.214262,
+     0.473684
+    ],
+    "d_csi": 0.109388,
+    "d_csi_ci": [
+     -0.104762,
+     0.319494
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 917,
+    "events": 40,
+    "hits": 27,
+    "misses": 13,
+    "false_alarms": 32,
+    "pod": 0.675,
+    "far": 0.542373,
+    "csi": 0.375,
+    "pod_ci": [
+     0.533333,
+     0.740741
+    ],
+    "far_ci": [
+     0.4,
+     0.717425
+    ],
+    "csi_ci": [
+     0.230714,
+     0.494127
+    ],
+    "d_csi": 0.094388,
+    "d_csi_ci": [
+     -0.124224,
+     0.319444
+    ]
+   }
+  }
+ },
+ "h2_120": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 337,
+   "tuned_threshold": 115.0,
+   "tuned_threshold_csi": 0.675481,
+   "threshold_ties": [
+    115.0
+   ],
+   "plain_persistence_csi": 0.65602,
+   "dressed_level": 0.55,
+   "dressed_level_csi": 0.672589,
+   "dressed_level_per_year_variant": 0.5,
+   "chain_level": 0.3,
+   "chain_csi": 0.774684
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 916,
+    "events": 208,
+    "hits": 200,
+    "misses": 8,
+    "false_alarms": 39,
+    "pod": 0.961538,
+    "far": 0.16318,
+    "csi": 0.809717,
+    "pod_ci": [
+     0.886356,
+     0.993081
+    ],
+    "far_ci": [
+     0.071131,
+     0.294127
+    ],
+    "csi_ci": [
+     0.656701,
+     0.902463
+    ]
+   },
+   "persistence": {
+    "n": 916,
+    "events": 208,
+    "hits": 173,
+    "misses": 35,
+    "false_alarms": 35,
+    "pod": 0.831731,
+    "far": 0.168269,
+    "csi": 0.711934,
+    "pod_ci": [
+     0.704673,
+     0.898028
+    ],
+    "far_ci": [
+     0.088454,
+     0.313594
+    ],
+    "csi_ci": [
+     0.532465,
+     0.825587
+    ],
+    "d_csi": 0.097782,
+    "d_csi_ci": [
+     0.057575,
+     0.14744
+    ]
+   },
+   "tuned_persistence": {
+    "n": 916,
+    "events": 208,
+    "hits": 175,
+    "misses": 33,
+    "false_alarms": 38,
+    "pod": 0.841346,
+    "far": 0.178404,
+    "csi": 0.711382,
+    "pod_ci": [
+     0.717733,
+     0.905952
+    ],
+    "far_ci": [
+     0.094936,
+     0.333333
+    ],
+    "csi_ci": [
+     0.533322,
+     0.826089
+    ],
+    "d_csi": 0.098334,
+    "d_csi_ci": [
+     0.058621,
+     0.146142
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 916,
+    "events": 208,
+    "hits": 171,
+    "misses": 37,
+    "false_alarms": 29,
+    "pod": 0.822115,
+    "far": 0.145,
+    "csi": 0.721519,
+    "pod_ci": [
+     0.695099,
+     0.895472
+    ],
+    "far_ci": [
+     0.075099,
+     0.27195
+    ],
+    "csi_ci": [
+     0.551671,
+     0.834151
+    ],
+    "d_csi": 0.088198,
+    "d_csi_ci": [
+     0.038847,
+     0.147603
+    ]
+   },
+   "dressed_persistence_per_year_level": {
+    "n": 916,
+    "events": 208,
+    "hits": 174,
+    "misses": 34,
+    "false_alarms": 36,
+    "pod": 0.836538,
+    "far": 0.171429,
+    "csi": 0.713115,
+    "pod_ci": [
+     0.707317,
+     0.904261
+    ],
+    "far_ci": [
+     0.087649,
+     0.319285
+    ],
+    "csi_ci": [
+     0.530364,
+     0.829716
+    ],
+    "level": 0.5,
+    "d_csi": 0.096602,
+    "d_csi_ci": [
+     0.054719,
+     0.144907
+    ]
+   }
+  }
+ },
+ "h2_250": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 62,
+   "tuned_threshold": 225.0,
+   "tuned_threshold_csi": 0.303279,
+   "threshold_ties": [
+    225.0
+   ],
+   "plain_persistence_csi": 0.252525,
+   "dressed_level": 0.45,
+   "dressed_level_csi": 0.3,
+   "dressed_level_per_year_variant": 0.45,
+   "chain_level": 0.3,
+   "chain_csi": 0.5
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 916,
+    "events": 40,
+    "hits": 20,
+    "misses": 20,
+    "false_alarms": 16,
+    "pod": 0.5,
+    "far": 0.444444,
+    "csi": 0.357143,
+    "pod_ci": [
+     0.119941,
+     0.787879
+    ],
+    "far_ci": [
+     0.166167,
+     0.685395
+    ],
+    "csi_ci": [
+     0.099951,
+     0.608204
+    ]
+   },
+   "persistence": {
+    "n": 916,
+    "events": 40,
+    "hits": 20,
+    "misses": 20,
+    "false_alarms": 20,
+    "pod": 0.5,
+    "far": 0.5,
+    "csi": 0.333333,
+    "pod_ci": [
+     0.285714,
+     0.631579
+    ],
+    "far_ci": [
+     0.368421,
+     0.714286
+    ],
+    "csi_ci": [
+     0.166667,
+     0.461538
+    ],
+    "d_csi": 0.02381,
+    "d_csi_ci": [
+     -0.147446,
+     0.307894
+    ]
+   },
+   "tuned_persistence": {
+    "n": 916,
+    "events": 40,
+    "hits": 22,
+    "misses": 18,
+    "false_alarms": 40,
+    "pod": 0.55,
+    "far": 0.645161,
+    "csi": 0.275,
+    "pod_ci": [
+     0.294118,
+     0.661544
+    ],
+    "far_ci": [
+     0.5,
+     0.863712
+    ],
+    "csi_ci": [
+     0.103362,
+     0.4
+    ],
+    "d_csi": 0.082143,
+    "d_csi_ci": [
+     -0.078962,
+     0.361111
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 916,
+    "events": 40,
+    "hits": 21,
+    "misses": 19,
+    "false_alarms": 37,
+    "pod": 0.525,
+    "far": 0.637931,
+    "csi": 0.272727,
+    "pod_ci": [
+     0.294118,
+     0.639361
+    ],
+    "far_ci": [
+     0.477547,
+     0.850179
+    ],
+    "csi_ci": [
+     0.110993,
+     0.404762
+    ],
+    "d_csi": 0.084416,
+    "d_csi_ci": [
+     -0.072222,
+     0.35568
+    ]
+   }
+  }
+ },
+ "h3_120": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 337,
+   "tuned_threshold": 115.0,
+   "tuned_threshold_csi": 0.64,
+   "threshold_ties": [
+    115.0
+   ],
+   "plain_persistence_csi": 0.631961,
+   "dressed_level": 0.45,
+   "dressed_level_csi": 0.645833,
+   "dressed_level_per_year_variant": 0.45,
+   "chain_level": 0.35,
+   "chain_csi": 0.755155
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 916,
+    "events": 208,
+    "hits": 198,
+    "misses": 10,
+    "false_alarms": 37,
+    "pod": 0.951923,
+    "far": 0.157447,
+    "csi": 0.808163,
+    "pod_ci": [
+     0.858485,
+     0.990071
+    ],
+    "far_ci": [
+     0.054781,
+     0.301892
+    ],
+    "csi_ci": [
+     0.652174,
+     0.905755
+    ]
+   },
+   "persistence": {
+    "n": 916,
+    "events": 208,
+    "hits": 168,
+    "misses": 40,
+    "false_alarms": 40,
+    "pod": 0.807692,
+    "far": 0.192308,
+    "csi": 0.677419,
+    "pod_ci": [
+     0.661146,
+     0.887789
+    ],
+    "far_ci": [
+     0.099474,
+     0.361312
+    ],
+    "csi_ci": [
+     0.480736,
+     0.805974
+    ],
+    "d_csi": 0.130744,
+    "d_csi_ci": [
+     0.078941,
+     0.194819
+    ]
+   },
+   "tuned_persistence": {
+    "n": 916,
+    "events": 208,
+    "hits": 171,
+    "misses": 37,
+    "false_alarms": 42,
+    "pod": 0.822115,
+    "far": 0.197183,
+    "csi": 0.684,
+    "pod_ci": [
+     0.682885,
+     0.897205
+    ],
+    "far_ci": [
+     0.104815,
+     0.36175
+    ],
+    "csi_ci": [
+     0.490189,
+     0.808835
+    ],
+    "d_csi": 0.124163,
+    "d_csi_ci": [
+     0.075499,
+     0.181562
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 916,
+    "events": 208,
+    "hits": 177,
+    "misses": 31,
+    "false_alarms": 43,
+    "pod": 0.850962,
+    "far": 0.195455,
+    "csi": 0.705179,
+    "pod_ci": [
+     0.716212,
+     0.921216
+    ],
+    "far_ci": [
+     0.102184,
+     0.359545
+    ],
+    "csi_ci": [
+     0.507034,
+     0.832143
+    ],
+    "d_csi": 0.102984,
+    "d_csi_ci": [
+     0.053467,
+     0.162435
+    ]
+   }
+  }
+ },
+ "h3_250": {
+  "validation_2021_2023": {
+   "n": 1088,
+   "events": 62,
+   "tuned_threshold": 225.0,
+   "tuned_threshold_csi": 0.274194,
+   "threshold_ties": [
+    225.0
+   ],
+   "plain_persistence_csi": 0.217822,
+   "dressed_level": 0.45,
+   "dressed_level_csi": 0.278689,
+   "dressed_level_per_year_variant": 0.45,
+   "chain_level": 0.4,
+   "chain_csi": 0.406977
+  },
+  "test_ifs": {
+   "chain": {
+    "n": 916,
+    "events": 40,
+    "hits": 12,
+    "misses": 28,
+    "false_alarms": 4,
+    "pod": 0.3,
+    "far": 0.25,
+    "csi": 0.272727,
+    "pod_ci": [
+     0.062453,
+     0.650054
+    ],
+    "far_ci": [
+     0.0,
+     0.625
+    ],
+    "csi_ci": [
+     0.057143,
+     0.576937
+    ]
+   },
+   "persistence": {
+    "n": 916,
+    "events": 40,
+    "hits": 15,
+    "misses": 25,
+    "false_alarms": 25,
+    "pod": 0.375,
+    "far": 0.625,
+    "csi": 0.230769,
+    "pod_ci": [
+     0.07131,
+     0.611111
+    ],
+    "far_ci": [
+     0.395349,
+     0.928571
+    ],
+    "csi_ci": [
+     0.037004,
+     0.436364
+    ],
+    "d_csi": 0.041958,
+    "d_csi_ci": [
+     -0.22469,
+     0.350427
+    ]
+   },
+   "tuned_persistence": {
+    "n": 916,
+    "events": 40,
+    "hits": 19,
+    "misses": 21,
+    "false_alarms": 43,
+    "pod": 0.475,
+    "far": 0.693548,
+    "csi": 0.228916,
+    "pod_ci": [
+     0.2,
+     0.64
+    ],
+    "far_ci": [
+     0.523774,
+     0.897436
+    ],
+    "csi_ci": [
+     0.073171,
+     0.370725
+    ],
+    "d_csi": 0.043812,
+    "d_csi_ci": [
+     -0.185729,
+     0.360555
+    ]
+   },
+   "dressed_persistence_tuned": {
+    "n": 916,
+    "events": 40,
+    "hits": 19,
+    "misses": 21,
+    "false_alarms": 46,
+    "pod": 0.475,
+    "far": 0.707692,
+    "csi": 0.22093,
+    "pod_ci": [
+     0.2,
+     0.64
+    ],
+    "far_ci": [
+     0.578947,
+     0.894737
+    ],
+    "csi_ci": [
+     0.074051,
+     0.333333
+    ],
+    "d_csi": 0.051797,
+    "d_csi_ci": [
+     -0.166667,
+     0.355862
+    ]
+   }
+  }
+ }
+}

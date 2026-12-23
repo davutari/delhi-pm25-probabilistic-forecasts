@@ -1,0 +1,368 @@
+{
+ "script": "src/revision2/sf_t9_blh.py",
+ "written": "2026-12-19 11:20:18",
+ "label": "descriptive check of an existing component; refitted because no model is stored",
+ "fit": {
+  "hours": 248352,
+  "first": "2016-12-01 00:00:00",
+  "last": "2023-12-31 23:00:00",
+  "params": {
+   "n_estimators": 900,
+   "learning_rate": 0.05,
+   "num_leaves": 63,
+   "min_child_samples": 50,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 1.0,
+   "verbose": -1,
+   "n_jobs": 2,
+   "random_state": 0
+  }
+ },
+ "check_gap_fill": {
+  "hours": 17472,
+  "max_abs_log_diff": 0.0,
+  "mean_abs_diff_m": 0.0
+ },
+ "check_vent_checks": {
+  "h1_all": {
+   "n": 826,
+   "rmse": 0.117352,
+   "bias": 0.002911,
+   "stored_rmse": 0.117352,
+   "stored_bias": 0.002911
+  },
+  "h1_ONDJF": {
+   "n": 307,
+   "rmse": 0.075907,
+   "bias": 0.012797,
+   "stored_rmse": 0.075907,
+   "stored_bias": 0.012797
+  },
+  "h3_all": {
+   "n": 826,
+   "rmse": 0.11972,
+   "bias": 0.003191,
+   "stored_rmse": 0.11972,
+   "stored_bias": 0.003191
+  },
+  "h3_ONDJF": {
+   "n": 307,
+   "rmse": 0.075936,
+   "bias": 0.012539,
+   "stored_rmse": 0.075936,
+   "stored_bias": 0.012539
+  }
+ },
+ "evaluation": {
+  "sample": {
+   "first": "2024-07-02 00:00:00",
+   "last": "2026-10-05 23:00:00",
+   "cell_hours": 79296,
+   "city_hours": 19824
+  },
+  "oct_feb|night_18_06": {
+   "cell_hour": {
+    "n": 14736,
+    "era5_mean_m": 63.421213,
+    "era5_median_m": 45.0,
+    "r2": 0.89103,
+    "rmse_m": 18.731199,
+    "bias_m": 0.140192,
+    "bias_pct_of_mean": 0.22105,
+    "r2_log": 0.933946,
+    "rmse_log": 0.186943,
+    "bias_log": 0.016967
+   },
+   "four_cell_mean": {
+    "n": 3684,
+    "era5_mean_m": 63.421213,
+    "era5_median_m": 45.0,
+    "r2": 0.904298,
+    "rmse_m": 17.303285,
+    "bias_m": 0.140192,
+    "bias_pct_of_mean": 0.22105,
+    "r2_log": 0.943801,
+    "rmse_log": 0.168227,
+    "bias_log": 0.016628
+   }
+  },
+  "oct_feb|day_06_18": {
+   "cell_hour": {
+    "n": 14736,
+    "era5_mean_m": 538.2424,
+    "era5_median_m": 420.0,
+    "r2": 0.886213,
+    "rmse_m": 157.883634,
+    "bias_m": 4.295427,
+    "bias_pct_of_mean": 0.798047,
+    "r2_log": 0.954724,
+    "rmse_log": 0.260073,
+    "bias_log": 0.030068
+   },
+   "four_cell_mean": {
+    "n": 3684,
+    "era5_mean_m": 538.2424,
+    "era5_median_m": 421.875,
+    "r2": 0.893767,
+    "rmse_m": 151.638222,
+    "bias_m": 4.295427,
+    "bias_pct_of_mean": 0.798047,
+    "r2_log": 0.959236,
+    "rmse_log": 0.245105,
+    "bias_log": 0.02919
+   }
+  },
+  "oct_feb|all_hours": {
+   "cell_hour": {
+    "n": 29472,
+    "era5_mean_m": 300.831806,
+    "era5_median_m": 85.0,
+    "r2": 0.924547,
+    "rmse_m": 112.423529,
+    "bias_m": 2.21781,
+    "bias_pct_of_mean": 0.737226,
+    "r2_log": 0.972676,
+    "rmse_log": 0.22648,
+    "bias_log": 0.023518
+   },
+   "four_cell_mean": {
+    "n": 7368,
+    "era5_mean_m": 300.831806,
+    "era5_median_m": 87.5,
+    "r2": 0.929903,
+    "rmse_m": 107.920235,
+    "bias_m": 2.21781,
+    "bias_pct_of_mean": 0.737226,
+    "r2_log": 0.976118,
+    "rmse_log": 0.21021,
+    "bias_log": 0.022909
+   }
+  },
+  "all_months|night_18_06": {
+   "cell_hour": {
+    "n": 39648,
+    "era5_mean_m": 135.577583,
+    "era5_median_m": 80.0,
+    "r2": 0.847724,
+    "rmse_m": 56.860807,
+    "bias_m": -5.180581,
+    "bias_pct_of_mean": -3.821119,
+    "r2_log": 0.923327,
+    "rmse_log": 0.264796,
+    "bias_log": -0.001144
+   },
+   "four_cell_mean": {
+    "n": 9912,
+    "era5_mean_m": 135.577583,
+    "era5_median_m": 80.0,
+    "r2": 0.864453,
+    "rmse_m": 52.817387,
+    "bias_m": -5.180581,
+    "bias_pct_of_mean": -3.821119,
+    "r2_log": 0.932724,
+    "rmse_log": 0.243687,
+    "bias_log": -0.000121
+   }
+  },
+  "all_months|day_06_18": {
+   "cell_hour": {
+    "n": 39648,
+    "era5_mean_m": 789.688887,
+    "era5_median_m": 635.0,
+    "r2": 0.884288,
+    "rmse_m": 239.47974,
+    "bias_m": -13.469849,
+    "bias_pct_of_mean": -1.705716,
+    "r2_log": 0.939621,
+    "rmse_log": 0.275241,
+    "bias_log": 0.008794
+   },
+   "four_cell_mean": {
+    "n": 9912,
+    "era5_mean_m": 789.688887,
+    "era5_median_m": 638.125,
+    "r2": 0.896523,
+    "rmse_m": 224.480959,
+    "bias_m": -13.469849,
+    "bias_pct_of_mean": -1.705716,
+    "r2_log": 0.946787,
+    "rmse_log": 0.256429,
+    "bias_log": 0.007479
+   }
+  },
+  "all_months|all_hours": {
+   "cell_hour": {
+    "n": 79296,
+    "era5_mean_m": 462.633235,
+    "era5_median_m": 205.0,
+    "r2": 0.917099,
+    "rmse_m": 174.045536,
+    "bias_m": -9.325215,
+    "bias_pct_of_mean": -2.015682,
+    "r2_log": 0.960578,
+    "rmse_log": 0.270069,
+    "bias_log": 0.003825
+   },
+   "four_cell_mean": {
+    "n": 19824,
+    "era5_mean_m": 462.633235,
+    "era5_median_m": 205.625,
+    "r2": 0.92629,
+    "rmse_m": 163.066516,
+    "bias_m": -9.325215,
+    "bias_pct_of_mean": -2.015682,
+    "r2_log": 0.965597,
+    "rmse_log": 0.250139,
+    "bias_log": 0.003679
+   }
+  },
+  "oct_feb_by_night_hour_four_cell_mean": {
+   "18": {
+    "n": 307,
+    "era5_mean_m": 73.261401,
+    "era5_median_m": 56.25,
+    "r2": 0.921544,
+    "rmse_m": 18.358616,
+    "bias_m": -0.988034,
+    "bias_pct_of_mean": -1.348642,
+    "r2_log": 0.947823,
+    "rmse_log": 0.146225,
+    "bias_log": -0.001663
+   },
+   "19": {
+    "n": 307,
+    "era5_mean_m": 63.868078,
+    "era5_median_m": 46.25,
+    "r2": 0.893128,
+    "rmse_m": 19.349873,
+    "bias_m": 2.190527,
+    "bias_pct_of_mean": 3.429769,
+    "r2_log": 0.952064,
+    "rmse_log": 0.146586,
+    "bias_log": 0.025707
+   },
+   "20": {
+    "n": 307,
+    "era5_mean_m": 61.478013,
+    "era5_median_m": 42.5,
+    "r2": 0.905745,
+    "rmse_m": 17.636561,
+    "bias_m": 1.42117,
+    "bias_pct_of_mean": 2.311672,
+    "r2_log": 0.95756,
+    "rmse_log": 0.143514,
+    "bias_log": 0.027612
+   },
+   "21": {
+    "n": 307,
+    "era5_mean_m": 60.594463,
+    "era5_median_m": 42.5,
+    "r2": 0.911794,
+    "rmse_m": 16.721268,
+    "bias_m": 0.109527,
+    "bias_pct_of_mean": 0.180754,
+    "r2_log": 0.96003,
+    "rmse_log": 0.145282,
+    "bias_log": 0.016043
+   },
+   "22": {
+    "n": 307,
+    "era5_mean_m": 60.036645,
+    "era5_median_m": 42.5,
+    "r2": 0.898868,
+    "rmse_m": 17.273627,
+    "bias_m": -0.452658,
+    "bias_pct_of_mean": -0.753969,
+    "r2_log": 0.95968,
+    "rmse_log": 0.146459,
+    "bias_log": 0.009936
+   },
+   "23": {
+    "n": 307,
+    "era5_mean_m": 60.203583,
+    "era5_median_m": 45.0,
+    "r2": 0.910829,
+    "rmse_m": 15.881866,
+    "bias_m": -0.121915,
+    "bias_pct_of_mean": -0.202504,
+    "r2_log": 0.950552,
+    "rmse_log": 0.163966,
+    "bias_log": 0.011512
+   },
+   "0": {
+    "n": 307,
+    "era5_mean_m": 60.541531,
+    "era5_median_m": 43.75,
+    "r2": 0.912605,
+    "rmse_m": 15.596855,
+    "bias_m": 0.409595,
+    "bias_pct_of_mean": 0.676553,
+    "r2_log": 0.943634,
+    "rmse_log": 0.17434,
+    "bias_log": 0.030393
+   },
+   "1": {
+    "n": 307,
+    "era5_mean_m": 61.986971,
+    "era5_median_m": 45.0,
+    "r2": 0.90692,
+    "rmse_m": 16.451243,
+    "bias_m": -0.410228,
+    "bias_pct_of_mean": -0.661798,
+    "r2_log": 0.938327,
+    "rmse_log": 0.181071,
+    "bias_log": 0.02263
+   },
+   "2": {
+    "n": 307,
+    "era5_mean_m": 62.691368,
+    "era5_median_m": 43.75,
+    "r2": 0.923441,
+    "rmse_m": 14.886996,
+    "bias_m": -0.609163,
+    "bias_pct_of_mean": -0.971686,
+    "r2_log": 0.941557,
+    "rmse_log": 0.1745,
+    "bias_log": 0.019786
+   },
+   "3": {
+    "n": 307,
+    "era5_mean_m": 63.668567,
+    "era5_median_m": 46.25,
+    "r2": 0.896549,
+    "rmse_m": 17.535047,
+    "bias_m": 0.171885,
+    "bias_pct_of_mean": 0.269969,
+    "r2_log": 0.930904,
+    "rmse_log": 0.185997,
+    "bias_log": 0.021777
+   },
+   "4": {
+    "n": 307,
+    "era5_mean_m": 65.040717,
+    "era5_median_m": 48.75,
+    "r2": 0.89133,
+    "rmse_m": 17.626938,
+    "bias_m": -0.009602,
+    "bias_pct_of_mean": -0.014763,
+    "r2_log": 0.914424,
+    "rmse_log": 0.20179,
+    "bias_log": 0.013774
+   },
+   "5": {
+    "n": 307,
+    "era5_mean_m": 67.683225,
+    "era5_median_m": 50.0,
+    "r2": 0.867399,
+    "rmse_m": 19.657366,
+    "bias_m": -0.028794,
+    "bias_pct_of_mean": -0.042543,
+    "r2_log": 0.918771,
+    "rmse_log": 0.194296,
+    "bias_log": 0.002028
+   }
+  }
+ }
+}

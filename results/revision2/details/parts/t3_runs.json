@@ -1,0 +1,380 @@
+{
+ "script": "src/revision2/sf_t3_runs.py",
+ "written": "2026-12-19 11:22:44",
+ "code_lines_exp_episodes": {
+  "10": "  emp      empirical copula of the observed three-day sequences of earlier years within 15 days of the issue",
+  "11": "           day of year (Schaake-type reordering by historical ranks)",
+  "12": "Samples: M draws per issue day through the inverse marginal CDF, piecewise linear between the 19 quantiles with",
+  "13": "the exponential tails of analyze_main.exceed_prob, truncated at zero; common random numbers for ind, gauss and",
+  "14": "gauss_s. Scores on 2024-2026: energy score and variogram score (p = 0.5) of the three-day vector, Brier scores of",
+  "35": "M = 1000",
+  "39": "EVENTS = (\"all3\", \"ge2\", \"any\")",
+  "173": "            rng = np.random.default_rng(Y)",
+  "174": "            G = rng.standard_normal((s.sum(), M, 3))",
+  "175": "            iw = np.isin(issue[s].month, WINTER)",
+  "176": "            levels = {\"ind\": stats.norm.cdf(G),",
+  "177": "                      \"gauss\": stats.norm.cdf(G @ np.linalg.cholesky(R).T),",
+  "178": "                      \"gauss_s\": stats.norm.cdf(np.where(iw[:, None, None], G @ np.linalg.cholesky(Rw).T,",
+  "179": "                                                         G @ np.linalg.cholesky(Rs).T)),",
+  "180": "                      \"emp\": emp_levels(issue[s], obs, M, rng)}"
+ },
+ "first_run_files_local_time": {
+  "corr_log_cqr_aci.json": "2026-12-09 10:23:35",
+  "metrics_log_cqr_aci.csv": "2026-12-09 10:23:35",
+  "reliability_log_cqr_aci.csv": "2026-12-09 10:23:35",
+  "tests_log_cqr_aci.csv": "2026-12-09 10:23:35"
+ },
+ "first_run_event_columns": [
+  "p_all3_120",
+  "p_ge2_120",
+  "p_any_120",
+  "p_all3_250",
+  "p_ge2_250",
+  "p_any_250"
+ ],
+ "mc": {
+  "nwp": {
+   "n": 912,
+   "events": 14,
+   "obs_pct": 1.535088,
+   "ind": {
+    "stored_mc_p3_pct": 0.327961,
+    "exact_p3_pct": 0.32501,
+    "mc_minus_exact_pct": 0.002951,
+    "mc_se_p3_pct": 0.005565,
+    "mc_se_ratio": 0.003625,
+    "stored_ratio": 0.213643,
+    "exact_ratio": 0.211721,
+    "max_abs_daily_diff": 0.017676
+   },
+   "gauss": {
+    "stored_mc_p3_pct": 0.711842,
+    "exact_p3_pct": 0.715322,
+    "mc_minus_exact_pct": -0.00348,
+    "mc_se_p3_pct": 0.008029,
+    "mc_se_ratio": 0.00523,
+    "stored_ratio": 0.463714,
+    "exact_ratio": 0.465981,
+    "max_abs_daily_diff": 0.030782
+   },
+   "gauss_s": {
+    "stored_mc_p3_pct": 0.746491,
+    "mc_se_p3_pct": 0.008188,
+    "mc_se_ratio": 0.005334,
+    "stored_ratio": 0.486286
+   },
+   "emp": {
+    "stored_mc_p3_pct": 0.897368,
+    "mc_se_p3_pct": 0.008799,
+    "mc_se_ratio": 0.005732,
+    "stored_ratio": 0.584571
+   }
+  },
+  "pp": {
+   "n": 994,
+   "events": 14,
+   "obs_pct": 1.408451,
+   "ind": {
+    "stored_mc_p3_pct": 0.439638,
+    "exact_p3_pct": 0.439539,
+    "mc_minus_exact_pct": 9.9e-05,
+    "mc_se_p3_pct": 0.006018,
+    "mc_se_ratio": 0.004273,
+    "stored_ratio": 0.312143,
+    "exact_ratio": 0.312073,
+    "max_abs_daily_diff": 0.028235
+   },
+   "gauss": {
+    "stored_mc_p3_pct": 0.899396,
+    "exact_p3_pct": 0.900124,
+    "mc_minus_exact_pct": -0.000728,
+    "mc_se_p3_pct": 0.008438,
+    "mc_se_ratio": 0.005991,
+    "stored_ratio": 0.638571,
+    "exact_ratio": 0.639088,
+    "max_abs_daily_diff": 0.034346
+   },
+   "gauss_s": {
+    "stored_mc_p3_pct": 0.907545,
+    "mc_se_p3_pct": 0.008452,
+    "mc_se_ratio": 0.006001,
+    "stored_ratio": 0.644357
+   },
+   "emp": {
+    "stored_mc_p3_pct": 1.10332,
+    "mc_se_p3_pct": 0.009129,
+    "mc_se_ratio": 0.006482,
+    "stored_ratio": 0.783357
+   }
+  }
+ },
+ "events": {
+  "nwp": {
+   "250_two_days_D1_D2": {
+    "events": 22,
+    "issue_day_runs": 8,
+    "obs_pct": 2.412281,
+    "winter_obs_pct": 7.284768,
+    "ind": {
+     "p_pct": 1.057571,
+     "ratio": 0.438411,
+     "ratio_ci": [
+      0.323425,
+      0.611405
+     ]
+    },
+    "gauss": {
+     "p_pct": 1.508899,
+     "ratio": 0.625507,
+     "ratio_ci": [
+      0.524258,
+      0.864297
+     ]
+    }
+   },
+   "250_two_days_D2_D3": {
+    "events": 22,
+    "issue_day_runs": 8,
+    "obs_pct": 2.412281,
+    "winter_obs_pct": 7.284768,
+    "ind": {
+     "p_pct": 0.851334,
+     "ratio": 0.352917,
+     "ratio_ci": [
+      0.257064,
+      0.494585
+     ]
+    },
+    "gauss": {
+     "p_pct": 1.490619,
+     "ratio": 0.617929,
+     "ratio_ci": [
+      0.512897,
+      0.89969
+     ]
+    }
+   },
+   "250_three_days": {
+    "events": 14,
+    "issue_day_runs": 6,
+    "obs_pct": 1.535088,
+    "winter_obs_pct": 4.635762,
+    "ind": {
+     "p_pct": 0.32501,
+     "ratio": 0.211721,
+     "ratio_ci": [
+      0.099948,
+      0.370727
+     ]
+    },
+    "gauss": {
+     "p_pct": 0.715322,
+     "ratio": 0.465981,
+     "ratio_ci": [
+      0.344028,
+      0.705269
+     ]
+    }
+   },
+   "250_two_days_either_pair": {
+    "events": 30,
+    "issue_day_runs": 8,
+    "obs_pct": 3.289474,
+    "winter_obs_pct": 9.933775,
+    "ind": {
+     "p_pct": 1.583895,
+     "ratio": 0.481504,
+     "ratio_ci": [
+      0.363597,
+      0.657289
+     ]
+    },
+    "gauss": {
+     "p_pct": 2.284196,
+     "ratio": 0.694396,
+     "ratio_ci": [
+      0.585138,
+      1.00963
+     ]
+    }
+   },
+   "120_three_days": {
+    "events": 163,
+    "issue_day_runs": 15,
+    "obs_pct": 17.872807,
+    "winter_obs_pct": 53.642384,
+    "ind": {
+     "p_pct": 14.847749,
+     "ratio": 0.830745,
+     "ratio_ci": [
+      0.732556,
+      0.928519
+     ]
+    },
+    "gauss": {
+     "p_pct": 16.396455,
+     "ratio": 0.917397,
+     "ratio_ci": [
+      0.827481,
+      1.056985
+     ]
+    }
+   }
+  },
+  "pp": {
+   "250_two_days_D1_D2": {
+    "events": 23,
+    "issue_day_runs": 9,
+    "obs_pct": 2.313883,
+    "winter_obs_pct": 6.336088,
+    "ind": {
+     "p_pct": 1.190179,
+     "ratio": 0.514364,
+     "ratio_ci": [
+      0.399699,
+      0.850982
+     ]
+    },
+    "gauss": {
+     "p_pct": 1.695549,
+     "ratio": 0.732772,
+     "ratio_ci": [
+      0.572487,
+      1.255557
+     ]
+    }
+   },
+   "250_two_days_D2_D3": {
+    "events": 23,
+    "issue_day_runs": 9,
+    "obs_pct": 2.313883,
+    "winter_obs_pct": 6.336088,
+    "ind": {
+     "p_pct": 1.096164,
+     "ratio": 0.473733,
+     "ratio_ci": [
+      0.359897,
+      0.819984
+     ]
+    },
+    "gauss": {
+     "p_pct": 1.771289,
+     "ratio": 0.765505,
+     "ratio_ci": [
+      0.603302,
+      1.341904
+     ]
+    }
+   },
+   "250_three_days": {
+    "events": 14,
+    "issue_day_runs": 6,
+    "obs_pct": 1.408451,
+    "winter_obs_pct": 3.856749,
+    "ind": {
+     "p_pct": 0.439539,
+     "ratio": 0.312073,
+     "ratio_ci": [
+      0.179854,
+      0.687788
+     ]
+    },
+    "gauss": {
+     "p_pct": 0.900124,
+     "ratio": 0.639088,
+     "ratio_ci": [
+      0.44089,
+      1.388318
+     ]
+    }
+   },
+   "250_two_days_either_pair": {
+    "events": 32,
+    "issue_day_runs": 9,
+    "obs_pct": 3.219316,
+    "winter_obs_pct": 8.815427,
+    "ind": {
+     "p_pct": 1.846804,
+     "ratio": 0.573663,
+     "ratio_ci": [
+      0.470061,
+      0.883002
+     ]
+    },
+    "gauss": {
+     "p_pct": 2.566714,
+     "ratio": 0.797286,
+     "ratio_ci": [
+      0.639536,
+      1.29307
+     ]
+    }
+   },
+   "120_three_days": {
+    "events": 197,
+    "issue_day_runs": 17,
+    "obs_pct": 19.818913,
+    "winter_obs_pct": 53.99449,
+    "ind": {
+     "p_pct": 16.996641,
+     "ratio": 0.857597,
+     "ratio_ci": [
+      0.767712,
+      0.935374
+     ]
+    },
+    "gauss": {
+     "p_pct": 18.379366,
+     "ratio": 0.927365,
+     "ratio_ci": [
+      0.846381,
+      1.021584
+     ]
+    }
+   }
+  }
+ },
+ "split_three_day_250_ifs": {
+  "all": {
+   "issue_days": 912,
+   "events": 14,
+   "expected_ind": 2.96409,
+   "expected_gauss": 6.52374,
+   "ratio_ind": 0.211721,
+   "ratio_gauss": 0.465981
+  },
+  "without_record_12_17_nov_2024": {
+   "issue_days": 906,
+   "events": 8,
+   "expected_ind": 2.621882,
+   "expected_gauss": 5.772032,
+   "ratio_ind": 0.327735,
+   "ratio_gauss": 0.721504
+  },
+  "record_only": {
+   "issue_days": 6,
+   "events": 6,
+   "expected_ind": 0.342208,
+   "expected_gauss": 0.751708,
+   "ratio_ind": 0.057035,
+   "ratio_gauss": 0.125285
+  },
+  "winter_2024_25": {
+   "issue_days": 151,
+   "events": 9,
+   "expected_ind": 2.419188,
+   "expected_gauss": 4.828479,
+   "ratio_ind": 0.268799,
+   "ratio_gauss": 0.536498
+  },
+  "winter_2025_26": {
+   "issue_days": 151,
+   "events": 5,
+   "expected_ind": 0.544903,
+   "expected_gauss": 1.695257,
+   "ratio_ind": 0.108981,
+   "ratio_gauss": 0.339051
+  }
+ },
+ "label": "item 4 exploratory; the two-day events and the 120 run were not reported before"
+}

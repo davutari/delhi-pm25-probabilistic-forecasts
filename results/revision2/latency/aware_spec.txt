@@ -1,0 +1,4 @@
+2026-12-21 21:00:44 UTC
+728d5e4a377b377d7f3f250f41c07027be5df22b04a2dba4991cfb51bd0b8d03 *src/revision2/rev25_aware.py
+Specification of rev25_aware.py, step 6 of REV-25, fixed before any fit of this step; the text is the docstring of the script.
+Known at this point: the results of step 5 (numbers.md), L3, L6 and MISS with unchanged models.

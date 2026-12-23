@@ -1,0 +1,8899 @@
+{
+ "script": "src/revision2/mf_harness.py",
+ "priority": "below normal (psutil)",
+ "tolerance": 1e-09,
+ "n_checks": 1134,
+ "n_failed": 0,
+ "passed": true,
+ "summary": {
+  "H0": {
+   "checks": 26,
+   "failed": 0
+  },
+  "H1": {
+   "checks": 328,
+   "failed": 0
+  },
+  "H2": {
+   "checks": 603,
+   "failed": 0
+  },
+  "H3": {
+   "checks": 30,
+   "failed": 0
+  },
+  "H4": {
+   "checks": 15,
+   "failed": 0
+  },
+  "H5": {
+   "checks": 132,
+   "failed": 0
+  }
+ },
+ "letter_counts": [
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe chain hits",
+   "mine": 12,
+   "stored": 12,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe chain false alarms",
+   "mine": 4,
+   "stored": 4,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe persistence hits",
+   "mine": 15,
+   "stored": 15,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe persistence false alarms",
+   "mine": 25,
+   "stored": 25,
+   "ok": true
+  }
+ ],
+ "printed_intervals": [
+  {
+   "group": "H2 printed",
+   "check": "h1 ERA5 dCRPS interval [-8.6, -1.2]",
+   "mine": [
+    -8.6,
+    -1.2
+   ],
+   "stored": [
+    -8.6,
+    -1.2
+   ],
+   "ok": true
+  },
+  {
+   "group": "H2 printed",
+   "check": "h2 VentBox-CQR dCSI250 interval [0.02, 0.25]",
+   "mine": [
+    0.02,
+    0.25
+   ],
+   "stored": [
+    0.02,
+    0.25
+   ],
+   "ok": true
+  },
+  {
+   "group": "H2 printed",
+   "check": "h3 ERA5 dCRPS interval [-16.8, -6.5]",
+   "mine": [
+    -16.8,
+    -6.5
+   ],
+   "stored": [
+    -16.8,
+    -6.5
+   ],
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "seconds": 139.4,
+ "checks": [
+  {
+   "group": "H0",
+   "check": "CRPS max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>30) max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>120) max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>250) max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>400) max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>600) max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "climatology c=120 h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "choose_level c=120 h1",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "climatology c=250 h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "choose_level c=250 h1",
+   "mine": 0.1,
+   "stored": 0.1,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "DM p lag h+6 vs analyze_main.dm_test h1",
+   "mine": 0.003809211449201581,
+   "stored": 0.003809211449201581,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "DM p lag 30 vs dm_robust.dm_p h1",
+   "mine": 0.011194906135665907,
+   "stored": 0.011194906135665907,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "month bootstrap replicates max |diff| h1",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "CRPS max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>30) max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>120) max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>250) max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>400) max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "P(C>600) max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "climatology c=120 h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "choose_level c=120 h3",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "climatology c=250 h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "choose_level c=250 h3",
+   "mine": 0.2,
+   "stored": 0.2,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "DM p lag h+6 vs analyze_main.dm_test h3",
+   "mine": 3.4900901123352463e-06,
+   "stored": 3.4900901123352463e-06,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "DM p lag 30 vs dm_robust.dm_p h3",
+   "mine": 7.73561216146199e-05,
+   "stored": 7.73561216146199e-05,
+   "ok": true
+  },
+  {
+   "group": "H0",
+   "check": "month bootstrap replicates max |diff| h3",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "p* chain",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "level climatology",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "runs of event days",
+   "mine": 27,
+   "stored": 27,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain H",
+   "mine": 198,
+   "stored": 198,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain M",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain F",
+   "mine": 26,
+   "stored": 26,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain pod",
+   "mine": 0.9519230769230769,
+   "stored": 0.9519230769230768,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain pod_lo",
+   "mine": 0.905511811023622,
+   "stored": 0.905511811023622,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain pod_hi",
+   "mine": 0.9741393214682981,
+   "stored": 0.974139321468298,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain far",
+   "mine": 0.11607142857142858,
+   "stored": 0.1160714285714285,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain far_lo",
+   "mine": 0.05963718467767053,
+   "stored": 0.0596371846776705,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain far_hi",
+   "mine": 0.2112800331400165,
+   "stored": 0.2112800331400165,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain csi",
+   "mine": 0.8461538461538461,
+   "stored": 0.8461538461538461,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain csi_lo",
+   "mine": 0.7346938775510204,
+   "stored": 0.7346938775510204,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain csi_hi",
+   "mine": 0.9076301024384023,
+   "stored": 0.9076301024384024,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain bss_clim",
+   "mine": 0.4981235352554024,
+   "stored": 0.4981235352554024,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain bss_lo",
+   "mine": 0.38211892646562096,
+   "stored": 0.3821189264656209,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "chain bss_hi",
+   "mine": 0.5904589491664958,
+   "stored": 0.5904589491664958,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence H",
+   "mine": 181,
+   "stored": 181,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence M",
+   "mine": 27,
+   "stored": 27,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence F",
+   "mine": 27,
+   "stored": 27,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence pod",
+   "mine": 0.8701923076923077,
+   "stored": 0.8701923076923077,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence pod_lo",
+   "mine": 0.7646920088790233,
+   "stored": 0.7646920088790233,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence pod_hi",
+   "mine": 0.9221361212796434,
+   "stored": 0.9221361212796434,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence far",
+   "mine": 0.12980769230769232,
+   "stored": 0.1298076923076923,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence far_lo",
+   "mine": 0.0717804524476352,
+   "stored": 0.0717804524476352,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence far_hi",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence csi",
+   "mine": 0.7702127659574468,
+   "stored": 0.7702127659574468,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence csi_lo",
+   "mine": 0.6114468003248835,
+   "stored": 0.6114468003248835,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence csi_hi",
+   "mine": 0.8600034965034965,
+   "stored": 0.8600034965034965,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence d_csi",
+   "mine": 0.07594108019639934,
+   "stored": 0.0759410801963993,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence d_csi_lo",
+   "mine": 0.033149255265525014,
+   "stored": 0.033149255265525,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "persistence d_csi_hi",
+   "mine": 0.13919473062546875,
+   "stored": 0.1391947306254687,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology H",
+   "mine": 198,
+   "stored": 198,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology M",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology F",
+   "mine": 51,
+   "stored": 51,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology pod",
+   "mine": 0.9519230769230769,
+   "stored": 0.9519230769230768,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology pod_lo",
+   "mine": 0.8571428571428571,
+   "stored": 0.8571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology pod_hi",
+   "mine": 0.9914908600539406,
+   "stored": 0.9914908600539406,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology far",
+   "mine": 0.20481927710843373,
+   "stored": 0.2048192771084337,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology far_lo",
+   "mine": 0.08333333333333333,
+   "stored": 0.0833333333333333,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology far_hi",
+   "mine": 0.37127253031625185,
+   "stored": 0.3712725303162518,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology csi",
+   "mine": 0.7644787644787645,
+   "stored": 0.7644787644787645,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology csi_lo",
+   "mine": 0.5946989295272079,
+   "stored": 0.5946989295272079,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology csi_hi",
+   "mine": 0.8813808574277167,
+   "stored": 0.8813808574277167,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology d_csi",
+   "mine": 0.08167508167508164,
+   "stored": 0.0816750816750816,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology d_csi_lo",
+   "mine": 0.014653274711556237,
+   "stored": 0.0146532747115562,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c120",
+   "check": "climatology d_csi_hi",
+   "mine": 0.1621595036609204,
+   "stored": 0.1621595036609204,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "p* chain",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "level climatology",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "runs of event days",
+   "mine": 18,
+   "stored": 18,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain H",
+   "mine": 23,
+   "stored": 23,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain M",
+   "mine": 17,
+   "stored": 17,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain F",
+   "mine": 9,
+   "stored": 9,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain pod",
+   "mine": 0.575,
+   "stored": 0.575,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain pod_lo",
+   "mine": 0.24242424242424243,
+   "stored": 0.2424242424242424,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain pod_hi",
+   "mine": 0.843179513184584,
+   "stored": 0.843179513184584,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain far",
+   "mine": 0.28125,
+   "stored": 0.28125,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain far_lo",
+   "mine": 0.13636363636363635,
+   "stored": 0.1363636363636363,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain far_hi",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain csi",
+   "mine": 0.46938775510204084,
+   "stored": 0.4693877551020408,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain csi_lo",
+   "mine": 0.19563891834570524,
+   "stored": 0.1956389183457052,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain csi_hi",
+   "mine": 0.7142857142857143,
+   "stored": 0.7142857142857143,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain bss_clim",
+   "mine": 0.3836306290400573,
+   "stored": 0.3836306290400573,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain bss_lo",
+   "mine": 0.13461657560018822,
+   "stored": 0.1346165756001882,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "chain bss_hi",
+   "mine": 0.6742182205205545,
+   "stored": 0.6742182205205545,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence H",
+   "mine": 22,
+   "stored": 22,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence M",
+   "mine": 18,
+   "stored": 18,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence F",
+   "mine": 18,
+   "stored": 18,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence pod",
+   "mine": 0.55,
+   "stored": 0.55,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence pod_lo",
+   "mine": 0.3333333333333333,
+   "stored": 0.3333333333333333,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence pod_hi",
+   "mine": 0.6818458980044344,
+   "stored": 0.6818458980044344,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence far",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence far_lo",
+   "mine": 0.31815410199556543,
+   "stored": 0.3181541019955654,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence far_hi",
+   "mine": 0.6666666666666666,
+   "stored": 0.6666666666666666,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence csi",
+   "mine": 0.3793103448275862,
+   "stored": 0.3793103448275862,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence csi_lo",
+   "mine": 0.2,
+   "stored": 0.2,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence csi_hi",
+   "mine": 0.517273307790549,
+   "stored": 0.517273307790549,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence d_csi",
+   "mine": 0.09007741027445465,
+   "stored": 0.0900774102744546,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence d_csi_lo",
+   "mine": -0.08647733845102264,
+   "stored": -0.0864773384510226,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "persistence d_csi_hi",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology H",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology M",
+   "mine": 30,
+   "stored": 30,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology F",
+   "mine": 45,
+   "stored": 45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology n",
+   "mine": 917,
+   "stored": 917,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology pod",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology pod_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology pod_hi",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology far",
+   "mine": 0.8181818181818182,
+   "stored": 0.8181818181818182,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology far_lo",
+   "mine": 0.7368421052631579,
+   "stored": 0.7368421052631579,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology far_hi",
+   "mine": 1.0,
+   "stored": 1.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology csi",
+   "mine": 0.11764705882352941,
+   "stored": 0.1176470588235294,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology csi_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology csi_hi",
+   "mine": 0.20408163265306123,
+   "stored": 0.2040816326530612,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology d_csi",
+   "mine": 0.35174069627851146,
+   "stored": 0.3517406962785114,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology d_csi_lo",
+   "mine": 0.022163925127623434,
+   "stored": 0.0221639251276234,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h1 c250",
+   "check": "climatology d_csi_hi",
+   "mine": 0.6842105263157895,
+   "stored": 0.6842105263157895,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "p* chain",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "level climatology",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "runs of event days",
+   "mine": 27,
+   "stored": 27,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain H",
+   "mine": 200,
+   "stored": 200,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain M",
+   "mine": 8,
+   "stored": 8,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain F",
+   "mine": 39,
+   "stored": 39,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain pod",
+   "mine": 0.9615384615384616,
+   "stored": 0.9615384615384616,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain pod_lo",
+   "mine": 0.8863564441887227,
+   "stored": 0.8863564441887227,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain pod_hi",
+   "mine": 0.9930807738498674,
+   "stored": 0.9930807738498674,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain far",
+   "mine": 0.16317991631799164,
+   "stored": 0.1631799163179916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain far_lo",
+   "mine": 0.07113107440998478,
+   "stored": 0.0711310744099847,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain far_hi",
+   "mine": 0.29412666907253693,
+   "stored": 0.2941266690725369,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain csi",
+   "mine": 0.8097165991902834,
+   "stored": 0.8097165991902834,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain csi_lo",
+   "mine": 0.6567012223948133,
+   "stored": 0.6567012223948133,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain csi_hi",
+   "mine": 0.902463276053215,
+   "stored": 0.902463276053215,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain bss_clim",
+   "mine": 0.3680568068878165,
+   "stored": 0.3680568068878165,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain bss_lo",
+   "mine": 0.18017639332871682,
+   "stored": 0.1801763933287168,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "chain bss_hi",
+   "mine": 0.4776529300563627,
+   "stored": 0.4776529300563627,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence H",
+   "mine": 173,
+   "stored": 173,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence M",
+   "mine": 35,
+   "stored": 35,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence F",
+   "mine": 35,
+   "stored": 35,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence pod",
+   "mine": 0.8317307692307693,
+   "stored": 0.8317307692307693,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence pod_lo",
+   "mine": 0.7046731295053443,
+   "stored": 0.7046731295053443,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence pod_hi",
+   "mine": 0.8980284880834161,
+   "stored": 0.8980284880834161,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence far",
+   "mine": 0.16826923076923078,
+   "stored": 0.1682692307692307,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence far_lo",
+   "mine": 0.08845403022670027,
+   "stored": 0.0884540302267002,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence far_hi",
+   "mine": 0.31359435473108216,
+   "stored": 0.3135943547310821,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence csi",
+   "mine": 0.7119341563786008,
+   "stored": 0.7119341563786008,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence csi_lo",
+   "mine": 0.5324651966738297,
+   "stored": 0.5324651966738297,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence csi_hi",
+   "mine": 0.8255866568452068,
+   "stored": 0.8255866568452068,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence d_csi",
+   "mine": 0.09778244281168258,
+   "stored": 0.0977824428116825,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence d_csi_lo",
+   "mine": 0.05757523726273726,
+   "stored": 0.0575752372627372,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "persistence d_csi_hi",
+   "mine": 0.14743958760962866,
+   "stored": 0.1474395876096286,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology H",
+   "mine": 198,
+   "stored": 198,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology M",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology F",
+   "mine": 51,
+   "stored": 51,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology pod",
+   "mine": 0.9519230769230769,
+   "stored": 0.9519230769230768,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology pod_lo",
+   "mine": 0.8571428571428571,
+   "stored": 0.8571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology pod_hi",
+   "mine": 0.9914908600539406,
+   "stored": 0.9914908600539406,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology far",
+   "mine": 0.20481927710843373,
+   "stored": 0.2048192771084337,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology far_lo",
+   "mine": 0.08333333333333333,
+   "stored": 0.0833333333333333,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology far_hi",
+   "mine": 0.37127253031625185,
+   "stored": 0.3712725303162518,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology csi",
+   "mine": 0.7644787644787645,
+   "stored": 0.7644787644787645,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology csi_lo",
+   "mine": 0.5946989295272079,
+   "stored": 0.5946989295272079,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology csi_hi",
+   "mine": 0.8813808574277167,
+   "stored": 0.8813808574277167,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology d_csi",
+   "mine": 0.045237834711518876,
+   "stored": 0.0452378347115188,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology d_csi_lo",
+   "mine": 0.008066520467836232,
+   "stored": 0.0080665204678362,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c120",
+   "check": "climatology d_csi_hi",
+   "mine": 0.08548729231040618,
+   "stored": 0.0854872923104061,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "p* chain",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "level climatology",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "runs of event days",
+   "mine": 18,
+   "stored": 18,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain H",
+   "mine": 20,
+   "stored": 20,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain M",
+   "mine": 20,
+   "stored": 20,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain F",
+   "mine": 16,
+   "stored": 16,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain pod",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain pod_lo",
+   "mine": 0.11994117647058833,
+   "stored": 0.1199411764705883,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain pod_hi",
+   "mine": 0.7878787878787878,
+   "stored": 0.7878787878787878,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain far",
+   "mine": 0.4444444444444444,
+   "stored": 0.4444444444444444,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain far_lo",
+   "mine": 0.16616666666666696,
+   "stored": 0.1661666666666669,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain far_hi",
+   "mine": 0.685394736842106,
+   "stored": 0.685394736842106,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain csi",
+   "mine": 0.35714285714285715,
+   "stored": 0.3571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain csi_lo",
+   "mine": 0.09995098039215695,
+   "stored": 0.0999509803921569,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain csi_hi",
+   "mine": 0.6082039128680915,
+   "stored": 0.6082039128680915,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain bss_clim",
+   "mine": 0.20808939350745537,
+   "stored": 0.2080893935074553,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain bss_lo",
+   "mine": 0.01585276771085232,
+   "stored": 0.0158527677108523,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "chain bss_hi",
+   "mine": 0.46595428415600526,
+   "stored": 0.4659542841560052,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence H",
+   "mine": 20,
+   "stored": 20,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence M",
+   "mine": 20,
+   "stored": 20,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence F",
+   "mine": 20,
+   "stored": 20,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence pod",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence pod_lo",
+   "mine": 0.2857142857142857,
+   "stored": 0.2857142857142857,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence pod_hi",
+   "mine": 0.631578947368421,
+   "stored": 0.631578947368421,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence far",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence far_lo",
+   "mine": 0.3684210526315789,
+   "stored": 0.3684210526315789,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence far_hi",
+   "mine": 0.7142857142857143,
+   "stored": 0.7142857142857143,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence csi",
+   "mine": 0.3333333333333333,
+   "stored": 0.3333333333333333,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence csi_lo",
+   "mine": 0.16666666666666666,
+   "stored": 0.1666666666666666,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence csi_hi",
+   "mine": 0.46153846153846156,
+   "stored": 0.4615384615384615,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence d_csi",
+   "mine": 0.023809523809523836,
+   "stored": 0.0238095238095238,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence d_csi_lo",
+   "mine": -0.14744584309133488,
+   "stored": -0.1474458430913348,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "persistence d_csi_hi",
+   "mine": 0.30789384054901286,
+   "stored": 0.3078938405490128,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology H",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology M",
+   "mine": 30,
+   "stored": 30,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology F",
+   "mine": 45,
+   "stored": 45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology pod",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology pod_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology pod_hi",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology far",
+   "mine": 0.8181818181818182,
+   "stored": 0.8181818181818182,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology far_lo",
+   "mine": 0.7368421052631579,
+   "stored": 0.7368421052631579,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology far_hi",
+   "mine": 1.0,
+   "stored": 1.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology csi",
+   "mine": 0.11764705882352941,
+   "stored": 0.1176470588235294,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology csi_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology csi_hi",
+   "mine": 0.20408163265306123,
+   "stored": 0.2040816326530612,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology d_csi",
+   "mine": 0.23949579831932774,
+   "stored": 0.2394957983193277,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology d_csi_lo",
+   "mine": -0.04915081070917697,
+   "stored": -0.0491508107091769,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h2 c250",
+   "check": "climatology d_csi_hi",
+   "mine": 0.5834450595026488,
+   "stored": 0.5834450595026488,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "p* chain",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "level climatology",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "runs of event days",
+   "mine": 27,
+   "stored": 27,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain H",
+   "mine": 198,
+   "stored": 198,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain M",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain F",
+   "mine": 37,
+   "stored": 37,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain pod",
+   "mine": 0.9519230769230769,
+   "stored": 0.9519230769230768,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain pod_lo",
+   "mine": 0.8584849948001784,
+   "stored": 0.8584849948001784,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain pod_hi",
+   "mine": 0.9900706670973993,
+   "stored": 0.9900706670973992,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain far",
+   "mine": 0.1574468085106383,
+   "stored": 0.1574468085106383,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain far_lo",
+   "mine": 0.05478124668153342,
+   "stored": 0.0547812466815334,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain far_hi",
+   "mine": 0.3018917059748427,
+   "stored": 0.3018917059748427,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain csi",
+   "mine": 0.8081632653061225,
+   "stored": 0.8081632653061225,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain csi_lo",
+   "mine": 0.6521739130434783,
+   "stored": 0.6521739130434783,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain csi_hi",
+   "mine": 0.9057553819775195,
+   "stored": 0.9057553819775196,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain bss_clim",
+   "mine": 0.277004323173318,
+   "stored": 0.277004323173318,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain bss_lo",
+   "mine": 0.12051700214036251,
+   "stored": 0.1205170021403625,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "chain bss_hi",
+   "mine": 0.36637853199004095,
+   "stored": 0.3663785319900409,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence H",
+   "mine": 168,
+   "stored": 168,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence M",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence F",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence pod",
+   "mine": 0.8076923076923077,
+   "stored": 0.8076923076923077,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence pod_lo",
+   "mine": 0.6611459563164109,
+   "stored": 0.6611459563164109,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence pod_hi",
+   "mine": 0.8877891813571601,
+   "stored": 0.8877891813571601,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence far",
+   "mine": 0.19230769230769232,
+   "stored": 0.1923076923076923,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence far_lo",
+   "mine": 0.09947446855484766,
+   "stored": 0.0994744685548476,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence far_hi",
+   "mine": 0.36131211857018297,
+   "stored": 0.3613121185701829,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence csi",
+   "mine": 0.6774193548387096,
+   "stored": 0.6774193548387096,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence csi_lo",
+   "mine": 0.48073630136986306,
+   "stored": 0.480736301369863,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence csi_hi",
+   "mine": 0.8059739567468779,
+   "stored": 0.8059739567468779,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence d_csi",
+   "mine": 0.13074391046741285,
+   "stored": 0.1307439104674128,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence d_csi_lo",
+   "mine": 0.07894144624918335,
+   "stored": 0.0789414462491833,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "persistence d_csi_hi",
+   "mine": 0.19481942016057602,
+   "stored": 0.194819420160576,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology H",
+   "mine": 198,
+   "stored": 198,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology M",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology F",
+   "mine": 51,
+   "stored": 51,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology events",
+   "mine": 208,
+   "stored": 208,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology pod",
+   "mine": 0.9519230769230769,
+   "stored": 0.9519230769230768,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology pod_lo",
+   "mine": 0.8571428571428571,
+   "stored": 0.8571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology pod_hi",
+   "mine": 0.9914908600539406,
+   "stored": 0.9914908600539406,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology far",
+   "mine": 0.20481927710843373,
+   "stored": 0.2048192771084337,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology far_lo",
+   "mine": 0.08333333333333333,
+   "stored": 0.0833333333333333,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology far_hi",
+   "mine": 0.37127253031625185,
+   "stored": 0.3712725303162518,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology csi",
+   "mine": 0.7644787644787645,
+   "stored": 0.7644787644787645,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology csi_lo",
+   "mine": 0.5946989295272079,
+   "stored": 0.5946989295272079,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology csi_hi",
+   "mine": 0.8813808574277167,
+   "stored": 0.8813808574277167,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology d_csi",
+   "mine": 0.043684500827357975,
+   "stored": 0.0436845008273579,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology d_csi_lo",
+   "mine": 0.007776080007748925,
+   "stored": 0.0077760800077489,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c120",
+   "check": "climatology d_csi_hi",
+   "mine": 0.07780589219993633,
+   "stored": 0.0778058921999363,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "p* chain",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "level climatology",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "runs of event days",
+   "mine": 18,
+   "stored": 18,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain H",
+   "mine": 12,
+   "stored": 12,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain M",
+   "mine": 28,
+   "stored": 28,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain F",
+   "mine": 4,
+   "stored": 4,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain pod",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain pod_lo",
+   "mine": 0.0624526515151516,
+   "stored": 0.0624526515151516,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain pod_hi",
+   "mine": 0.6500543478260867,
+   "stored": 0.6500543478260867,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain far",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain far_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain far_hi",
+   "mine": 0.625,
+   "stored": 0.625,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain csi",
+   "mine": 0.2727272727272727,
+   "stored": 0.2727272727272727,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain csi_lo",
+   "mine": 0.05714285714285714,
+   "stored": 0.0571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain csi_hi",
+   "mine": 0.5769366197183098,
+   "stored": 0.5769366197183098,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain bss_clim",
+   "mine": 0.19199329096399242,
+   "stored": 0.1919932909639924,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain bss_lo",
+   "mine": 0.02303229652944144,
+   "stored": 0.0230322965294414,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "chain bss_hi",
+   "mine": 0.4576110257019547,
+   "stored": 0.4576110257019547,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence H",
+   "mine": 15,
+   "stored": 15,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence M",
+   "mine": 25,
+   "stored": 25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence F",
+   "mine": 25,
+   "stored": 25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence pod",
+   "mine": 0.375,
+   "stored": 0.375,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence pod_lo",
+   "mine": 0.07130952380952402,
+   "stored": 0.071309523809524,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence pod_hi",
+   "mine": 0.6111111111111112,
+   "stored": 0.6111111111111112,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence far",
+   "mine": 0.625,
+   "stored": 0.625,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence far_lo",
+   "mine": 0.3953488372093023,
+   "stored": 0.3953488372093023,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence far_hi",
+   "mine": 0.9285714285714286,
+   "stored": 0.9285714285714286,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence csi",
+   "mine": 0.23076923076923078,
+   "stored": 0.2307692307692307,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence csi_lo",
+   "mine": 0.03700396825396831,
+   "stored": 0.0370039682539683,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence csi_hi",
+   "mine": 0.43636363636363634,
+   "stored": 0.4363636363636363,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence d_csi",
+   "mine": 0.041958041958041925,
+   "stored": 0.0419580419580419,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence d_csi_lo",
+   "mine": -0.2246895508613615,
+   "stored": -0.2246895508613615,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "persistence d_csi_hi",
+   "mine": 0.35042735042735046,
+   "stored": 0.3504273504273504,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology H",
+   "mine": 10,
+   "stored": 10,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology M",
+   "mine": 30,
+   "stored": 30,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology F",
+   "mine": 45,
+   "stored": 45,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology n",
+   "mine": 916,
+   "stored": 916,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology events",
+   "mine": 40,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology pod",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology pod_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology pod_hi",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology far",
+   "mine": 0.8181818181818182,
+   "stored": 0.8181818181818182,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology far_lo",
+   "mine": 0.7368421052631579,
+   "stored": 0.7368421052631579,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology far_hi",
+   "mine": 1.0,
+   "stored": 1.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology csi",
+   "mine": 0.11764705882352941,
+   "stored": 0.1176470588235294,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology csi_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology csi_hi",
+   "mine": 0.20408163265306123,
+   "stored": 0.2040816326530612,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology d_csi",
+   "mine": 0.1550802139037433,
+   "stored": 0.1550802139037433,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology d_csi_lo",
+   "mine": -0.11179611508262036,
+   "stored": -0.1117961150826203,
+   "ok": true
+  },
+  {
+   "group": "H1 S1(b) h3 c250",
+   "check": "climatology d_csi_hi",
+   "mine": 0.548470522803114,
+   "stored": 0.548470522803114,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe chain hits",
+   "mine": 12,
+   "stored": 12,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe chain false alarms",
+   "mine": 4,
+   "stored": 4,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe persistence hits",
+   "mine": 15,
+   "stored": 15,
+   "ok": true
+  },
+  {
+   "group": "H1 letter",
+   "check": "lead 3 severe persistence false alarms",
+   "mine": 25,
+   "stored": 25,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "crps_other",
+   "mine": 8.947140668398603,
+   "stored": 8.947140668398603,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcrps_pct",
+   "mine": -4.7784450074600455,
+   "stored": -4.7784450074600455,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcrps_lo",
+   "mine": -8.621797872198607,
+   "stored": -8.621797872198607,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcrps_hi",
+   "mine": -1.1799980703164845,
+   "stored": -1.1799980703164843,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "mde_crps_pct",
+   "mine": 5.502295383413288,
+   "stored": 5.502295383413288,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dm_p",
+   "mine": 0.003809211449201581,
+   "stored": 0.0038092114492015,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_120_pct",
+   "mine": -11.796581704320285,
+   "stored": -11.796581704320284,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_120_lo",
+   "mine": -22.356840698557342,
+   "stored": -22.356840698557345,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_120_hi",
+   "mine": -1.864947504391842,
+   "stored": -1.864947504391842,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_120",
+   "mine": 0.008547008547008517,
+   "stored": 0.0085470085470085,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_lo",
+   "mine": -0.007252109891073246,
+   "stored": -0.0072521098910732,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_hi",
+   "mine": 0.025712847555538862,
+   "stored": 0.0257128475555388,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_250_pct",
+   "mine": -3.9430374676704445,
+   "stored": -3.943037467670445,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_250_lo",
+   "mine": -20.781104460813083,
+   "stored": -20.781104460813083,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dbs_250_hi",
+   "mine": 13.466329345612536,
+   "stored": 13.466329345612536,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_250",
+   "mine": -0.03188775510204084,
+   "stored": -0.0318877551020408,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_lo",
+   "mine": -0.11050505050505044,
+   "stored": -0.1105050505050504,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_hi",
+   "mine": 0.09722222222222221,
+   "stored": 0.0972222222222222,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "crps_other",
+   "mine": 9.618735353144352,
+   "stored": 9.618735353144352,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcrps_pct",
+   "mine": 2.3691223077703825,
+   "stored": 2.3691223077703825,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcrps_lo",
+   "mine": -0.38074755213075895,
+   "stored": -0.3807475521307589,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcrps_hi",
+   "mine": 5.7110558776095575,
+   "stored": 5.7110558776095575,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "mde_crps_pct",
+   "mine": 4.416222236857162,
+   "stored": 4.416222236857162,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dm_p",
+   "mine": 0.08612394326864786,
+   "stored": 0.0861239432686478,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_120_pct",
+   "mine": -1.1315316737214884,
+   "stored": -1.1315316737214884,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_120_lo",
+   "mine": -5.828699558198831,
+   "stored": -5.828699558198831,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_120_hi",
+   "mine": 3.073663498793292,
+   "stored": 3.073663498793292,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_120",
+   "mine": 0.021687563537783783,
+   "stored": 0.0216875635377837,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_120_lo",
+   "mine": 0.004327799768724393,
+   "stored": 0.0043277997687243,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_120_hi",
+   "mine": 0.04396053120105878,
+   "stored": 0.0439605312010587,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_250_pct",
+   "mine": -2.6305443903864343,
+   "stored": -2.6305443903864343,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_250_lo",
+   "mine": -8.837711760933182,
+   "stored": -8.837711760933182,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dbs_250_hi",
+   "mine": 8.385379191429005,
+   "stored": 8.385379191429005,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_250",
+   "mine": 0.0397031539888682,
+   "stored": 0.0397031539888682,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_250_lo",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: qrf",
+   "check": "dcsi_250_hi",
+   "mine": 0.12424641148325359,
+   "stored": 0.1242464114832535,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "crps_other",
+   "mine": 9.388182249261513,
+   "stored": 9.388182249261511,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcrps_pct",
+   "mine": -0.0845805984129121,
+   "stored": -0.0845805984129121,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcrps_lo",
+   "mine": -1.0668677378372593,
+   "stored": -1.0668677378372593,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcrps_hi",
+   "mine": 1.057993365470737,
+   "stored": 1.057993365470737,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "mde_crps_pct",
+   "mine": 1.5023048300916801,
+   "stored": 1.50230483009168,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dm_p",
+   "mine": 0.8662291138178921,
+   "stored": 0.8662291138178921,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_120_pct",
+   "mine": -0.3389041668702113,
+   "stored": -0.3389041668702113,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_120_lo",
+   "mine": -4.927719741726399,
+   "stored": -4.927719741726399,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_120_hi",
+   "mine": 3.817659992273702,
+   "stored": 3.817659992273702,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_120",
+   "mine": 0.0065247252747252515,
+   "stored": 0.0065247252747252,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_120_lo",
+   "mine": -0.03285441431727329,
+   "stored": -0.0328544143172732,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_120_hi",
+   "mine": 0.045661773292261384,
+   "stored": 0.0456617732922613,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_250_pct",
+   "mine": -3.436493270931748,
+   "stored": -3.436493270931748,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_250_lo",
+   "mine": -8.980296728803303,
+   "stored": -8.980296728803303,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dbs_250_hi",
+   "mine": 1.7530266958252965,
+   "stored": 1.7530266958252965,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_250",
+   "mine": 0.052351375332741756,
+   "stored": 0.0523513753327417,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_250_lo",
+   "mine": -0.009101731601731533,
+   "stored": -0.0091017316017315,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: vbox",
+   "check": "dcsi_250_hi",
+   "mine": 0.1331222943722943,
+   "stored": 0.1331222943722943,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "crps_other",
+   "mine": 9.916530154821162,
+   "stored": 9.916530154821162,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcrps_pct",
+   "mine": 5.538457085809174,
+   "stored": 5.538457085809174,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcrps_lo",
+   "mine": 1.6185806779866743,
+   "stored": 1.6185806779866745,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcrps_hi",
+   "mine": 9.735276136338618,
+   "stored": 9.735276136338618,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "mde_crps_pct",
+   "mine": 5.822352200399176,
+   "stored": 5.822352200399176,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dm_p",
+   "mine": 0.03411802335897635,
+   "stored": 0.0341180233589763,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_120_pct",
+   "mine": 12.614831615672141,
+   "stored": 12.61483161567214,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_120_lo",
+   "mine": 2.4246602779969257,
+   "stored": 2.4246602779969257,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_120_hi",
+   "mine": 25.847621548591864,
+   "stored": 25.847621548591864,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_120",
+   "mine": -0.005445881552076259,
+   "stored": -0.0054458815520762,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_120_lo",
+   "mine": -0.030643817534532894,
+   "stored": -0.0306438175345328,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_120_hi",
+   "mine": 0.019735848676209616,
+   "stored": 0.0197358486762096,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_250_pct",
+   "mine": 8.866776053357244,
+   "stored": 8.866776053357244,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_250_lo",
+   "mine": -2.119570160200984,
+   "stored": -2.119570160200984,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dbs_250_hi",
+   "mine": 46.7980897770049,
+   "stored": 46.7980897770049,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_250",
+   "mine": -0.04938775510204085,
+   "stored": -0.0493877551020408,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_250_lo",
+   "mine": -0.19700197628458496,
+   "stored": -0.1970019762845849,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: cnnbilstm",
+   "check": "dcsi_250_hi",
+   "mine": 0.06250931571815713,
+   "stored": 0.0625093157181571,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "crps_other",
+   "mine": 11.387091953985749,
+   "stored": 11.387091953985747,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcrps_pct",
+   "mine": 21.189175725302974,
+   "stored": 21.189175725302974,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcrps_lo",
+   "mine": 13.708361349003239,
+   "stored": 13.70836134900324,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcrps_hi",
+   "mine": 27.630739192560267,
+   "stored": 27.630739192560267,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "mde_crps_pct",
+   "mine": 9.845141806970993,
+   "stored": 9.845141806970991,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dm_p",
+   "mine": 1.8786494763594646e-08,
+   "stored": 1.878649476359465e-08,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_120_pct",
+   "mine": 33.11613011323406,
+   "stored": 33.11613011323406,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_120_lo",
+   "mine": 14.40547372327208,
+   "stored": 14.40547372327208,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_120_hi",
+   "mine": 54.8877012662841,
+   "stored": 54.8877012662841,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_120",
+   "mine": -0.01720647773279349,
+   "stored": -0.0172064777327934,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_120_lo",
+   "mine": -0.05776417869961673,
+   "stored": -0.0577641786996167,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_120_hi",
+   "mine": 0.019476511475910112,
+   "stored": 0.0194765114759101,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_250_pct",
+   "mine": 18.03752216681153,
+   "stored": 18.03752216681153,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_250_lo",
+   "mine": -2.0180955499497357,
+   "stored": -2.018095549949736,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dbs_250_hi",
+   "mine": 58.885451221973476,
+   "stored": 58.88545122197348,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_250",
+   "mine": -0.0834228428213391,
+   "stored": -0.0834228428213391,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_250_lo",
+   "mine": -0.25,
+   "stored": -0.25,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 learner: tide",
+   "check": "dcsi_250_hi",
+   "mine": 0.11251555429864243,
+   "stored": 0.1125155542986424,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "crps_other",
+   "mine": 9.416602218975534,
+   "stored": 9.416602218975534,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcrps_pct",
+   "mine": 0.21788404468455433,
+   "stored": 0.2178840446845543,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcrps_lo",
+   "mine": -1.3832905146062844,
+   "stored": -1.3832905146062844,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcrps_hi",
+   "mine": 1.8337663029057218,
+   "stored": 1.8337663029057216,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "mde_crps_pct",
+   "mine": 2.3189890699208346,
+   "stored": 2.318989069920834,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dm_p",
+   "mine": 0.7550406214121769,
+   "stored": 0.7550406214121769,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_120_pct",
+   "mine": 0.10572704094331326,
+   "stored": 0.1057270409433132,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_120_lo",
+   "mine": -4.577434507167873,
+   "stored": -4.577434507167873,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_120_hi",
+   "mine": 5.36045795889896,
+   "stored": 5.36045795889896,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_120",
+   "mine": -0.007170795306388533,
+   "stored": -0.0071707953063885,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_120_lo",
+   "mine": -0.02623050487663984,
+   "stored": -0.0262305048766398,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_120_hi",
+   "mine": 0.011425377332867753,
+   "stored": 0.0114253773328677,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_250_pct",
+   "mine": -2.9584891029018054,
+   "stored": -2.958489102901805,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_250_lo",
+   "mine": -11.240622724718966,
+   "stored": -11.240622724718966,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dbs_250_hi",
+   "mine": 5.557709434199948,
+   "stored": 5.557709434199948,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_250",
+   "mine": 0.01997394702561872,
+   "stored": 0.0199739470256187,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_250_lo",
+   "mine": -0.025870986075589634,
+   "stored": -0.0258709860755896,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: first",
+   "check": "dcsi_250_hi",
+   "mine": 0.12501352813852806,
+   "stored": 0.125013528138528,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "crps_other",
+   "mine": 9.531140695499936,
+   "stored": 9.531140695499936,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcrps_pct",
+   "mine": 1.4368803973016326,
+   "stored": 1.4368803973016326,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcrps_lo",
+   "mine": 0.3822411763623616,
+   "stored": 0.3822411763623616,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcrps_hi",
+   "mine": 2.6962464863635978,
+   "stored": 2.6962464863635978,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "mde_crps_pct",
+   "mine": 1.6412006705820559,
+   "stored": 1.641200670582056,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dm_p",
+   "mine": 0.004204459033561265,
+   "stored": 0.0042044590335612,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_120_pct",
+   "mine": 2.0434890719360146,
+   "stored": 2.0434890719360146,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_120_lo",
+   "mine": -1.2402971181196647,
+   "stored": -1.2402971181196647,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_120_hi",
+   "mine": 5.367974595440001,
+   "stored": 5.367974595440001,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_120",
+   "mine": -0.007855973813420625,
+   "stored": -0.0078559738134206,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_120_lo",
+   "mine": -0.021586526984081287,
+   "stored": -0.0215865269840812,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_120_hi",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_250_pct",
+   "mine": -1.9704374373366775,
+   "stored": -1.9704374373366773,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_250_lo",
+   "mine": -5.836588187825928,
+   "stored": -5.836588187825928,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dbs_250_hi",
+   "mine": 1.8844441589428615,
+   "stored": 1.884444158942861,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_250",
+   "mine": -0.011054421768707523,
+   "stored": -0.0110544217687075,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_250_lo",
+   "mine": -0.026666666666666672,
+   "stored": -0.0266666666666666,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: cons",
+   "check": "dcsi_250_hi",
+   "mine": 0.011781011781011763,
+   "stored": 0.0117810117810117,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "crps_other",
+   "mine": 9.42332988727133,
+   "stored": 9.42332988727133,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcrps_pct",
+   "mine": 0.2894844654605789,
+   "stored": 0.2894844654605789,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcrps_lo",
+   "mine": -1.0736021206736233,
+   "stored": -1.0736021206736233,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcrps_hi",
+   "mine": 1.5124640823869484,
+   "stored": 1.5124640823869484,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "mde_crps_pct",
+   "mine": 1.9053631973985476,
+   "stored": 1.905363197398548,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dm_p",
+   "mine": 0.5951232122621768,
+   "stored": 0.5951232122621768,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_120_pct",
+   "mine": -2.8438203079067135,
+   "stored": -2.843820307906713,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_120_lo",
+   "mine": -5.582950583186095,
+   "stored": -5.582950583186095,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_120_hi",
+   "mine": 0.4363128290514317,
+   "stored": 0.4363128290514317,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_120",
+   "mine": 0.004909983633387904,
+   "stored": 0.0049099836333879,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.0094470562635302,
+   "stored": -0.0094470562635302,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.02696961689660289,
+   "stored": 0.0269696168966028,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_250_pct",
+   "mine": -1.2053836446194106,
+   "stored": -1.2053836446194106,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_250_lo",
+   "mine": -8.143106553855752,
+   "stored": -8.143106553855752,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dbs_250_hi",
+   "mine": 7.598233720990085,
+   "stored": 7.598233720990085,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_250",
+   "mine": -0.011054421768707523,
+   "stored": -0.0110544217687075,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.033333333333333326,
+   "stored": -0.0333333333333333,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: hw_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.04679356940144473,
+   "stored": 0.0467935694014447,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "crps_chain",
+   "mine": 9.396129551864133,
+   "stored": 9.396129551864131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "crps_other",
+   "mine": 9.419650726238627,
+   "stored": 9.419650726238627,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcrps_pct",
+   "mine": 0.25032833194416626,
+   "stored": 0.2503283319441662,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcrps_lo",
+   "mine": -1.3331323814191018,
+   "stored": -1.3331323814191018,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcrps_hi",
+   "mine": 1.848982164631168,
+   "stored": 1.848982164631168,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "mde_crps_pct",
+   "mine": 2.304705753555109,
+   "stored": 2.304705753555109,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dm_p",
+   "mine": 0.7184412655567138,
+   "stored": 0.7184412655567138,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_120_pct",
+   "mine": 0.23058627842086887,
+   "stored": 0.2305862784208688,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_120_lo",
+   "mine": -4.465493221805696,
+   "stored": -4.465493221805696,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_120_hi",
+   "mine": 5.391412796938087,
+   "stored": 5.391412796938087,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_120",
+   "mine": -0.011408083441981742,
+   "stored": -0.0114080834419817,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.03554488075521561,
+   "stored": -0.0355448807552156,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.00841986273049129,
+   "stored": 0.0084198627304912,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_250_pct",
+   "mine": -2.6646050857328882,
+   "stored": -2.664605085732888,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_250_lo",
+   "mine": -9.876011820081597,
+   "stored": -9.876011820081596,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dbs_250_hi",
+   "mine": 5.840193924044517,
+   "stored": 5.840193924044517,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_250",
+   "mine": -0.001302648719062105,
+   "stored": -0.0013026487190621,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.033333333333333326,
+   "stored": -0.0333333333333333,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 setting: la_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.04999999999999999,
+   "stored": 0.0499999999999999,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "crps_chain",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "crps_other",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcrps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcrps_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcrps_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "mde_crps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dm_p",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_120_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_120_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_120_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_120",
+   "mine": 0.0027350427350427697,
+   "stored": 0.0027350427350427,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_120_lo",
+   "mine": -0.02559473191735419,
+   "stored": -0.0255947319173541,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_120_hi",
+   "mine": 0.02454033412940654,
+   "stored": 0.0245403341294065,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_250_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_250_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dbs_250_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_250",
+   "mine": -0.014842300556586308,
+   "stored": -0.0148423005565863,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_250_lo",
+   "mine": -0.1067766336772962,
+   "stored": -0.1067766336772962,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h1 level: P >= 0.5",
+   "check": "dcsi_250_hi",
+   "mine": 0.025722862683225507,
+   "stored": 0.0257228626832255,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "crps_other",
+   "mine": 11.520832714086675,
+   "stored": 11.520832714086676,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcrps_pct",
+   "mine": -9.085114483623554,
+   "stored": -9.085114483623554,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcrps_lo",
+   "mine": -14.706273079693537,
+   "stored": -14.706273079693537,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcrps_hi",
+   "mine": -3.342720190076259,
+   "stored": -3.342720190076259,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "mde_crps_pct",
+   "mine": 8.26811215515091,
+   "stored": 8.26811215515091,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dm_p",
+   "mine": 0.000254041170499312,
+   "stored": 0.0002540411704993,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_120_pct",
+   "mine": -7.428998389938652,
+   "stored": -7.428998389938652,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_120_lo",
+   "mine": -19.02853340188497,
+   "stored": -19.02853340188497,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_120_hi",
+   "mine": 4.455764708842751,
+   "stored": 4.455764708842751,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_120",
+   "mine": -0.007297244351573751,
+   "stored": -0.0072972443515737,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_lo",
+   "mine": -0.03475566913335812,
+   "stored": -0.0347556691333581,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_hi",
+   "mine": 0.023234113055541655,
+   "stored": 0.0232341130555416,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_250_pct",
+   "mine": -4.395253455769981,
+   "stored": -4.395253455769981,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_250_lo",
+   "mine": -19.62556761625092,
+   "stored": -19.62556761625092,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dbs_250_hi",
+   "mine": 12.253837804977563,
+   "stored": 12.253837804977564,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_250",
+   "mine": -0.00626566416040103,
+   "stored": -0.006265664160401,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_lo",
+   "mine": -0.10973084886128365,
+   "stored": -0.1097308488612836,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_hi",
+   "mine": 0.15394736842105208,
+   "stored": 0.153947368421052,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "crps_other",
+   "mine": 13.091327218350374,
+   "stored": 13.091327218350374,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcrps_pct",
+   "mine": 3.3082021804273234,
+   "stored": 3.3082021804273234,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcrps_lo",
+   "mine": -0.04947506346967686,
+   "stored": -0.0494750634696768,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcrps_hi",
+   "mine": 6.990242416604305,
+   "stored": 6.990242416604305,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "mde_crps_pct",
+   "mine": 5.081580695869923,
+   "stored": 5.081580695869923,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dm_p",
+   "mine": 0.026055173410048066,
+   "stored": 0.026055173410048,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_120_pct",
+   "mine": 1.2755189445994555,
+   "stored": 1.2755189445994557,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_120_lo",
+   "mine": -8.46499094762674,
+   "stored": -8.46499094762674,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_120_hi",
+   "mine": 10.896316683856668,
+   "stored": 10.896316683856668,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_120",
+   "mine": 0.030991365411486504,
+   "stored": 0.0309913654114865,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_120_lo",
+   "mine": -0.021292230572955723,
+   "stored": -0.0212922305729557,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_120_hi",
+   "mine": 0.08309516098521903,
+   "stored": 0.083095160985219,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_250_pct",
+   "mine": 6.36928349136518,
+   "stored": 6.36928349136518,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_250_lo",
+   "mine": -0.8677347775259534,
+   "stored": -0.8677347775259534,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dbs_250_hi",
+   "mine": 20.020468184188235,
+   "stored": 20.020468184188235,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_250",
+   "mine": -0.023809523809523836,
+   "stored": -0.0238095238095238,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_250_lo",
+   "mine": -0.16294625173301627,
+   "stored": -0.1629462517330162,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: qrf",
+   "check": "dcsi_250_hi",
+   "mine": 0.12593078283945128,
+   "stored": 0.1259307828394512,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "crps_other",
+   "mine": 12.671684259488181,
+   "stored": 12.67168425948818,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcrps_pct",
+   "mine": -0.0033459089795480437,
+   "stored": -0.003345908979548,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcrps_lo",
+   "mine": -2.424074696263721,
+   "stored": -2.424074696263721,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcrps_hi",
+   "mine": 2.214454881064407,
+   "stored": 2.214454881064407,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "mde_crps_pct",
+   "mine": 3.4457182634365067,
+   "stored": 3.4457182634365067,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dm_p",
+   "mine": 0.9979214862172489,
+   "stored": 0.9979214862172489,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_120_pct",
+   "mine": 6.405992069969726,
+   "stored": 6.405992069969726,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_120_lo",
+   "mine": -1.6175635161435313,
+   "stored": -1.617563516143531,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_120_hi",
+   "mine": 16.625930582537592,
+   "stored": 16.625930582537592,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_120",
+   "mine": 0.003049358256525081,
+   "stored": 0.003049358256525,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_120_lo",
+   "mine": -0.04322672904062355,
+   "stored": -0.0432267290406235,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_120_hi",
+   "mine": 0.06096660051694358,
+   "stored": 0.0609666005169435,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_250_pct",
+   "mine": -4.508944947772017,
+   "stored": -4.508944947772017,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_250_lo",
+   "mine": -18.392412038405737,
+   "stored": -18.392412038405737,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dbs_250_hi",
+   "mine": 8.05077303328528,
+   "stored": 8.05077303328528,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_250",
+   "mine": 0.13305322128851538,
+   "stored": 0.1330532212885153,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_250_lo",
+   "mine": 0.019230769230769273,
+   "stored": 0.0192307692307692,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: vbox",
+   "check": "dcsi_250_hi",
+   "mine": 0.2500153061224489,
+   "stored": 0.2500153061224489,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "crps_other",
+   "mine": 13.07181129091325,
+   "stored": 13.07181129091325,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcrps_pct",
+   "mine": 3.154195230346124,
+   "stored": 3.154195230346124,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcrps_lo",
+   "mine": -2.290379079333539,
+   "stored": -2.290379079333539,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcrps_hi",
+   "mine": 8.390986248913615,
+   "stored": 8.390986248913615,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "mde_crps_pct",
+   "mine": 7.783604108686138,
+   "stored": 7.783604108686138,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dm_p",
+   "mine": 0.293002384755919,
+   "stored": 0.293002384755919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_120_pct",
+   "mine": 1.2238112775028767,
+   "stored": 1.2238112775028769,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_120_lo",
+   "mine": -8.321654070199342,
+   "stored": -8.321654070199342,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_120_hi",
+   "mine": 12.040838642814824,
+   "stored": 12.040838642814824,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_120",
+   "mine": 0.03541614417254846,
+   "stored": 0.0354161441725484,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_120_lo",
+   "mine": -0.014005073229940589,
+   "stored": -0.0140050732299405,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_120_hi",
+   "mine": 0.09004230023852117,
+   "stored": 0.0900423002385211,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_250_pct",
+   "mine": 1.0525403638426842,
+   "stored": 1.0525403638426842,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_250_lo",
+   "mine": -9.77916916622309,
+   "stored": -9.77916916622309,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dbs_250_hi",
+   "mine": 15.687605584535289,
+   "stored": 15.687605584535287,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_250",
+   "mine": 0.021645021645021634,
+   "stored": 0.0216450216450216,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_250_lo",
+   "mine": -0.17277820910973057,
+   "stored": -0.1727782091097305,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: cnnbilstm",
+   "check": "dcsi_250_hi",
+   "mine": 0.20833333333333334,
+   "stored": 0.2083333333333333,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "crps_other",
+   "mine": 14.487008104731755,
+   "stored": 14.487008104731755,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcrps_pct",
+   "mine": 14.32200397338368,
+   "stored": 14.32200397338368,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcrps_lo",
+   "mine": 7.199031933638875,
+   "stored": 7.199031933638875,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcrps_hi",
+   "mine": 20.920655198483598,
+   "stored": 20.9206551984836,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "mde_crps_pct",
+   "mine": 9.771538134794413,
+   "stored": 9.771538134794412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dm_p",
+   "mine": 3.324040592525253e-05,
+   "stored": 3.324040592525253e-05,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_120_pct",
+   "mine": 23.3530443278809,
+   "stored": 23.3530443278809,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_120_lo",
+   "mine": 6.509007195550784,
+   "stored": 6.509007195550784,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_120_hi",
+   "mine": 43.26748020290087,
+   "stored": 43.26748020290087,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_120",
+   "mine": -0.04449920788593553,
+   "stored": -0.0444992078859355,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_120_lo",
+   "mine": -0.11940002183471035,
+   "stored": -0.1194000218347103,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_120_hi",
+   "mine": 0.013801596803581277,
+   "stored": 0.0138015968035812,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_250_pct",
+   "mine": 3.1530724694820385,
+   "stored": 3.1530724694820385,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_250_lo",
+   "mine": -7.518582560527424,
+   "stored": -7.518582560527424,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dbs_250_hi",
+   "mine": 31.91017094870506,
+   "stored": 31.91017094870506,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_250",
+   "mine": -0.015679442508710784,
+   "stored": -0.0156794425087107,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_250_lo",
+   "mine": -0.19844466600199395,
+   "stored": -0.1984446660019939,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 learner: tide",
+   "check": "dcsi_250_hi",
+   "mine": 0.15460917919799497,
+   "stored": 0.1546091791979949,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "crps_other",
+   "mine": 12.602513756140418,
+   "stored": 12.602513756140418,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcrps_pct",
+   "mine": -0.5491943340923314,
+   "stored": -0.5491943340923314,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcrps_lo",
+   "mine": -2.5675568215769973,
+   "stored": -2.5675568215769973,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcrps_hi",
+   "mine": 1.3281744721802315,
+   "stored": 1.3281744721802315,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "mde_crps_pct",
+   "mine": 2.7487275694795508,
+   "stored": 2.7487275694795508,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dm_p",
+   "mine": 0.57038015823339,
+   "stored": 0.57038015823339,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_120_pct",
+   "mine": -0.3212567749436764,
+   "stored": -0.3212567749436764,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_120_lo",
+   "mine": -4.717649583708085,
+   "stored": -4.717649583708085,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_120_hi",
+   "mine": 3.4218410330188083,
+   "stored": 3.4218410330188083,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_120",
+   "mine": 0.005857171301519859,
+   "stored": 0.0058571713015198,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_120_lo",
+   "mine": -0.016807700282335046,
+   "stored": -0.016807700282335,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_120_hi",
+   "mine": 0.038596619412506666,
+   "stored": 0.0385966194125066,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_250_pct",
+   "mine": 1.663086086796709,
+   "stored": 1.663086086796709,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_250_lo",
+   "mine": -4.557856111817797,
+   "stored": -4.557856111817797,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dbs_250_hi",
+   "mine": 6.346103979401753,
+   "stored": 6.346103979401753,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_250",
+   "mine": -0.001210653753026647,
+   "stored": -0.0012106537530266,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_250_lo",
+   "mine": -0.06303578672848448,
+   "stored": -0.0630357867284844,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: first",
+   "check": "dcsi_250_hi",
+   "mine": 0.07867494824016563,
+   "stored": 0.0786749482401656,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "crps_other",
+   "mine": 12.73465074844413,
+   "stored": 12.73465074844413,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcrps_pct",
+   "mine": 0.49354448747579827,
+   "stored": 0.4935444874757982,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcrps_lo",
+   "mine": -0.8265387588907228,
+   "stored": -0.8265387588907228,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcrps_hi",
+   "mine": 2.0401232820566957,
+   "stored": 2.040123282056696,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "mde_crps_pct",
+   "mine": 2.0818431771834023,
+   "stored": 2.0818431771834023,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dm_p",
+   "mine": 0.4430051898229779,
+   "stored": 0.4430051898229779,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_120_pct",
+   "mine": -2.1261295183415743,
+   "stored": -2.1261295183415743,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_120_lo",
+   "mine": -5.132415346548099,
+   "stored": -5.132415346548099,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_120_hi",
+   "mine": 0.11395932145782812,
+   "stored": 0.1139593214578281,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_120",
+   "mine": -0.003264986287057625,
+   "stored": -0.0032649862870576,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_120_lo",
+   "mine": -0.01677067755328442,
+   "stored": -0.0167706775532844,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_120_hi",
+   "mine": 0.007348232441098996,
+   "stored": 0.0073482324410989,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_250_pct",
+   "mine": -2.0503531655697715,
+   "stored": -2.0503531655697715,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_250_lo",
+   "mine": -4.935879888665041,
+   "stored": -4.935879888665041,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dbs_250_hi",
+   "mine": -0.02770058800058052,
+   "stored": -0.0277005880005805,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_250",
+   "mine": 0.024675324675324684,
+   "stored": 0.0246753246753246,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_250_lo",
+   "mine": -0.040868454661558085,
+   "stored": -0.040868454661558,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: cons",
+   "check": "dcsi_250_hi",
+   "mine": 0.10526315789473684,
+   "stored": 0.1052631578947368,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "crps_other",
+   "mine": 12.684381753896773,
+   "stored": 12.684381753896773,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcrps_pct",
+   "mine": 0.09685442194709101,
+   "stored": 0.096854421947091,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcrps_lo",
+   "mine": -1.4353123407265547,
+   "stored": -1.435312340726555,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcrps_hi",
+   "mine": 1.8601386508210067,
+   "stored": 1.8601386508210067,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "mde_crps_pct",
+   "mine": 2.2860099396699445,
+   "stored": 2.2860099396699445,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dm_p",
+   "mine": 0.8952125540928395,
+   "stored": 0.8952125540928395,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_120_pct",
+   "mine": -0.7410568676995923,
+   "stored": -0.7410568676995923,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_120_lo",
+   "mine": -4.318735585132377,
+   "stored": -4.318735585132377,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_120_hi",
+   "mine": 2.7687776668616326,
+   "stored": 2.7687776668616326,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_120",
+   "mine": -0.007297244351573751,
+   "stored": -0.0072972443515737,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.020382750082306604,
+   "stored": -0.0203827500823066,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_250_pct",
+   "mine": 0.6733431315433429,
+   "stored": 0.6733431315433429,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_250_lo",
+   "mine": -4.987866737696296,
+   "stored": -4.987866737696296,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dbs_250_hi",
+   "mine": 6.367998036666234,
+   "stored": 6.367998036666234,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_250",
+   "mine": -0.007142857142857173,
+   "stored": -0.0071428571428571,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.06879606879606881,
+   "stored": -0.0687960687960688,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: hw_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.07867494824016563,
+   "stored": 0.0786749482401656,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "crps_chain",
+   "mine": 12.672108256696239,
+   "stored": 12.67210825669624,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "crps_other",
+   "mine": 12.59693109840227,
+   "stored": 12.59693109840227,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcrps_pct",
+   "mine": -0.5932490219553205,
+   "stored": -0.5932490219553205,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcrps_lo",
+   "mine": -2.6079730976378315,
+   "stored": -2.6079730976378315,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcrps_hi",
+   "mine": 1.2882405158623473,
+   "stored": 1.2882405158623471,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "mde_crps_pct",
+   "mine": 2.750195385684601,
+   "stored": 2.750195385684601,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dm_p",
+   "mine": 0.536050409036678,
+   "stored": 0.536050409036678,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_120_pct",
+   "mine": -0.3758604668469256,
+   "stored": -0.3758604668469256,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_120_lo",
+   "mine": -5.030611261522668,
+   "stored": -5.030611261522668,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_120_hi",
+   "mine": 3.5693595621831373,
+   "stored": 3.5693595621831373,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_120",
+   "mine": 0.005857171301519859,
+   "stored": 0.0058571713015198,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.016807700282335046,
+   "stored": -0.016807700282335,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.038596619412506666,
+   "stored": 0.0385966194125066,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_250_pct",
+   "mine": 1.4381070781397125,
+   "stored": 1.4381070781397125,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_250_lo",
+   "mine": -5.10481573178002,
+   "stored": -5.10481573178002,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dbs_250_hi",
+   "mine": 7.001564258851913,
+   "stored": 7.001564258851913,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_250",
+   "mine": -0.001210653753026647,
+   "stored": -0.0012106537530266,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.06303578672848448,
+   "stored": -0.0630357867284844,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 setting: la_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.07867494824016563,
+   "stored": 0.0786749482401656,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "crps_chain",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "crps_other",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcrps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcrps_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcrps_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "mde_crps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dm_p",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_120_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_120_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_120_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_120",
+   "mine": 0.02361673414304999,
+   "stored": 0.0236167341430499,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_120_lo",
+   "mine": -0.03200687219837492,
+   "stored": -0.0320068721983749,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_120_hi",
+   "mine": 0.09420231692691902,
+   "stored": 0.094202316926919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_250_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_250_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dbs_250_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_250",
+   "mine": -0.13492063492063494,
+   "stored": -0.1349206349206349,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_250_lo",
+   "mine": -0.2069872958257712,
+   "stored": -0.2069872958257712,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h2 level: P >= 0.5",
+   "check": "dcsi_250_hi",
+   "mine": -0.03970741901776384,
+   "stored": -0.0397074190177638,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "crps_other",
+   "mine": 12.114602119906996,
+   "stored": 12.114602119906996,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcrps_pct",
+   "mine": -11.612829810685586,
+   "stored": -11.612829810685586,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcrps_lo",
+   "mine": -16.773812486674224,
+   "stored": -16.773812486674224,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcrps_hi",
+   "mine": -6.451844178986211,
+   "stored": -6.451844178986211,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "mde_crps_pct",
+   "mine": 7.571140055317495,
+   "stored": 7.571140055317495,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dm_p",
+   "mine": 3.4900901123352463e-06,
+   "stored": 3.4900901123352463e-06,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_120_pct",
+   "mine": -9.56283721535524,
+   "stored": -9.56283721535524,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_120_lo",
+   "mine": -21.116596136448685,
+   "stored": -21.116596136448685,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_120_hi",
+   "mine": 3.9695948995497625,
+   "stored": 3.9695948995497625,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_120",
+   "mine": -0.008163265306122436,
+   "stored": -0.0081632653061224,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_lo",
+   "mine": -0.05481894477248331,
+   "stored": -0.0548189447724833,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_120_hi",
+   "mine": 0.03581365787696147,
+   "stored": 0.0358136578769614,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_250_pct",
+   "mine": -4.687848907769782,
+   "stored": -4.687848907769782,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_250_lo",
+   "mine": -13.456900274841102,
+   "stored": -13.456900274841102,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dbs_250_hi",
+   "mine": 1.3767581949317071,
+   "stored": 1.3767581949317071,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_250",
+   "mine": 0.009881422924901184,
+   "stored": 0.0098814229249011,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_lo",
+   "mine": -0.06666666666666665,
+   "stored": -0.0666666666666666,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 meteorology: ERA5 of the target day",
+   "check": "dcsi_250_hi",
+   "mine": 0.06021896534505141,
+   "stored": 0.0602189653450514,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "crps_other",
+   "mine": 13.90940193365305,
+   "stored": 13.90940193365305,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcrps_pct",
+   "mine": 1.481886385783294,
+   "stored": 1.481886385783294,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcrps_lo",
+   "mine": -2.148846886328165,
+   "stored": -2.148846886328165,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcrps_hi",
+   "mine": 5.352541506110932,
+   "stored": 5.352541506110932,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "mde_crps_pct",
+   "mine": 5.434554450577791,
+   "stored": 5.434554450577791,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dm_p",
+   "mine": 0.32973668019158275,
+   "stored": 0.3297366801915827,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_120_pct",
+   "mine": -3.1533536731281915,
+   "stored": -3.1533536731281915,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_120_lo",
+   "mine": -11.18465329856901,
+   "stored": -11.18465329856901,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_120_hi",
+   "mine": 3.469331923361459,
+   "stored": 3.469331923361459,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_120",
+   "mine": -0.008966478157528157,
+   "stored": -0.0089664781575281,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_120_lo",
+   "mine": -0.03060727507681085,
+   "stored": -0.0306072750768108,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_120_hi",
+   "mine": 0.01157721047643805,
+   "stored": 0.011577210476438,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_250_pct",
+   "mine": 7.572273676986993,
+   "stored": 7.572273676986993,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_250_lo",
+   "mine": 2.2848656243715224,
+   "stored": 2.2848656243715224,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dbs_250_hi",
+   "mine": 21.231928168868674,
+   "stored": 21.231928168868677,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_250",
+   "mine": 0.07251082251082253,
+   "stored": 0.0725108225108225,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_250_lo",
+   "mine": -0.16043707313010155,
+   "stored": -0.1604370731301015,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: qrf",
+   "check": "dcsi_250_hi",
+   "mine": 0.22454021672771668,
+   "stored": 0.2245402167277166,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "crps_other",
+   "mine": 14.085056265490765,
+   "stored": 14.085056265490763,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcrps_pct",
+   "mine": 2.7634463717376136,
+   "stored": 2.7634463717376136,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcrps_lo",
+   "mine": -0.8597375441227344,
+   "stored": -0.8597375441227344,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcrps_hi",
+   "mine": 6.281598242263201,
+   "stored": 6.281598242263201,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "mde_crps_pct",
+   "mine": 5.205285727294571,
+   "stored": 5.205285727294571,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dm_p",
+   "mine": 0.09809740667259614,
+   "stored": 0.0980974066725961,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_120_pct",
+   "mine": 3.57408634669587,
+   "stored": 3.57408634669587,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_120_lo",
+   "mine": -10.134128575618426,
+   "stored": -10.134128575618426,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_120_hi",
+   "mine": 20.191188011467062,
+   "stored": 20.191188011467062,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_120",
+   "mine": 0.01867656153370434,
+   "stored": 0.0186765615337043,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_120_lo",
+   "mine": -0.0459813983402904,
+   "stored": -0.0459813983402904,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_120_hi",
+   "mine": 0.0936647230190944,
+   "stored": 0.0936647230190944,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_250_pct",
+   "mine": 5.761885951482271,
+   "stored": 5.761885951482271,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_250_lo",
+   "mine": -8.004133305407967,
+   "stored": -8.004133305407967,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dbs_250_hi",
+   "mine": 19.49185192245966,
+   "stored": 19.49185192245966,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_250",
+   "mine": -0.10606060606060605,
+   "stored": -0.106060606060606,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_250_lo",
+   "mine": -0.2570869990224829,
+   "stored": -0.2570869990224829,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: vbox",
+   "check": "dcsi_250_hi",
+   "mine": 0.05194805194805194,
+   "stored": 0.0519480519480519,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "crps_other",
+   "mine": 14.516393411189307,
+   "stored": 14.516393411189307,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcrps_pct",
+   "mine": 5.9104477613402455,
+   "stored": 5.9104477613402455,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcrps_lo",
+   "mine": 0.4439568482636484,
+   "stored": 0.4439568482636484,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcrps_hi",
+   "mine": 10.98466430112777,
+   "stored": 10.98466430112777,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "mde_crps_pct",
+   "mine": 7.627514661403217,
+   "stored": 7.627514661403217,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dm_p",
+   "mine": 0.051785053878255445,
+   "stored": 0.0517850538782554,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_120_pct",
+   "mine": 7.0167189168675845,
+   "stored": 7.0167189168675845,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_120_lo",
+   "mine": -4.660796233658106,
+   "stored": -4.660796233658106,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_120_hi",
+   "mine": 22.240767759992544,
+   "stored": 22.240767759992544,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_120",
+   "mine": -0.023353138723844036,
+   "stored": -0.023353138723844,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_120_lo",
+   "mine": -0.08097389691219305,
+   "stored": -0.080973896912193,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_120_hi",
+   "mine": 0.019097598846435686,
+   "stored": 0.0190975988464356,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_250_pct",
+   "mine": 9.629906285829723,
+   "stored": 9.629906285829724,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_250_lo",
+   "mine": 0.455453860457245,
+   "stored": 0.455453860457245,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dbs_250_hi",
+   "mine": 23.29010499123297,
+   "stored": 23.29010499123297,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_250",
+   "mine": 0.027272727272727282,
+   "stored": 0.0272727272727272,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_250_lo",
+   "mine": -0.16358618233618233,
+   "stored": -0.1635861823361823,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: cnnbilstm",
+   "check": "dcsi_250_hi",
+   "mine": 0.21031746031746035,
+   "stored": 0.2103174603174603,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "crps_other",
+   "mine": 15.908288770936185,
+   "stored": 15.908288770936185,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcrps_pct",
+   "mine": 16.065605217605825,
+   "stored": 16.065605217605825,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcrps_lo",
+   "mine": 8.114070742588495,
+   "stored": 8.114070742588495,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcrps_hi",
+   "mine": 23.710825900667206,
+   "stored": 23.710825900667206,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "mde_crps_pct",
+   "mine": 11.241243884024366,
+   "stored": 11.241243884024366,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dm_p",
+   "mine": 0.00026472738715591125,
+   "stored": 0.0002647273871559,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_120_pct",
+   "mine": 17.108056919355235,
+   "stored": 17.108056919355235,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_120_lo",
+   "mine": 4.4905551822764,
+   "stored": 4.4905551822764,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_120_hi",
+   "mine": 32.958351252507526,
+   "stored": 32.958351252507526,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_120",
+   "mine": -0.04939133548156105,
+   "stored": -0.049391335481561,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_120_lo",
+   "mine": -0.11442698097499727,
+   "stored": -0.1144269809749972,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_120_hi",
+   "mine": 0.010263613579403072,
+   "stored": 0.010263613579403,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_250_pct",
+   "mine": 14.4445145725204,
+   "stored": 14.4445145725204,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_250_lo",
+   "mine": 0.6778968565441073,
+   "stored": 0.6778968565441073,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dbs_250_hi",
+   "mine": 49.074783501721825,
+   "stored": 49.07478350172183,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_250",
+   "mine": 0.025145067698259194,
+   "stored": 0.0251450676982591,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_250_lo",
+   "mine": -0.3179555204694906,
+   "stored": -0.3179555204694906,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 learner: tide",
+   "check": "dcsi_250_hi",
+   "mine": 0.22767956271707712,
+   "stored": 0.2276795627170771,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "crps_other",
+   "mine": 13.341862172631135,
+   "stored": 13.341862172631137,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcrps_pct",
+   "mine": -2.658838414762777,
+   "stored": -2.658838414762777,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcrps_lo",
+   "mine": -4.214680874918172,
+   "stored": -4.214680874918172,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcrps_hi",
+   "mine": -0.9826413442076395,
+   "stored": -0.9826413442076396,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "mde_crps_pct",
+   "mine": 2.3173566046927774,
+   "stored": 2.3173566046927774,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dm_p",
+   "mine": 0.004409455548654421,
+   "stored": 0.0044094555486544,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_120_pct",
+   "mine": -6.7731104898682055,
+   "stored": -6.7731104898682055,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_120_lo",
+   "mine": -11.972418646730718,
+   "stored": -11.972418646730718,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_120_hi",
+   "mine": -2.45224790575372,
+   "stored": -2.45224790575372,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_120",
+   "mine": 0.006651549508692289,
+   "stored": 0.0066515495086922,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_120_lo",
+   "mine": -0.010958374596418166,
+   "stored": -0.0109583745964181,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_120_hi",
+   "mine": 0.02746695055242523,
+   "stored": 0.0274669505524252,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_250_pct",
+   "mine": 0.8654963258919143,
+   "stored": 0.8654963258919143,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_250_lo",
+   "mine": -2.6545838177286654,
+   "stored": -2.6545838177286654,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dbs_250_hi",
+   "mine": 6.630514824194018,
+   "stored": 6.630514824194018,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_250",
+   "mine": -0.007421150278293098,
+   "stored": -0.007421150278293,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_250_lo",
+   "mine": -0.10743321810182277,
+   "stored": -0.1074332181018227,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: first",
+   "check": "dcsi_250_hi",
+   "mine": 0.05555555555555555,
+   "stored": 0.0555555555555555,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "crps_other",
+   "mine": 13.830257384955003,
+   "stored": 13.830257384955004,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcrps_pct",
+   "mine": 0.9044540750814892,
+   "stored": 0.9044540750814892,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcrps_lo",
+   "mine": -0.415193700884163,
+   "stored": -0.415193700884163,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcrps_hi",
+   "mine": 2.2333031664554497,
+   "stored": 2.2333031664554497,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "mde_crps_pct",
+   "mine": 1.9090753503342812,
+   "stored": 1.9090753503342808,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dm_p",
+   "mine": 0.14213350636686167,
+   "stored": 0.1421335063668616,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_120_pct",
+   "mine": 2.710552341112295,
+   "stored": 2.710552341112295,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_120_lo",
+   "mine": -2.059416592357309,
+   "stored": -2.059416592357309,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_120_hi",
+   "mine": 7.8899054449166925,
+   "stored": 7.889905444916691,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_120",
+   "mine": -0.006543832107741898,
+   "stored": -0.0065438321077418,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_120_lo",
+   "mine": -0.0188053848079583,
+   "stored": -0.0188053848079583,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_120_hi",
+   "mine": 0.006560716171700149,
+   "stored": 0.0065607161717001,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_250_pct",
+   "mine": -1.5467096142150116,
+   "stored": -1.5467096142150116,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_250_lo",
+   "mine": -4.892042575827627,
+   "stored": -4.892042575827627,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dbs_250_hi",
+   "mine": 4.013449824807911,
+   "stored": 4.013449824807911,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_250",
+   "mine": 0.016161616161616155,
+   "stored": 0.0161616161616161,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_250_lo",
+   "mine": -0.03831417624521072,
+   "stored": -0.0383141762452107,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: cons",
+   "check": "dcsi_250_hi",
+   "mine": 0.06060606060606061,
+   "stored": 0.0606060606060606,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "crps_other",
+   "mine": 13.636241168312063,
+   "stored": 13.636241168312065,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcrps_pct",
+   "mine": -0.5110727569328675,
+   "stored": -0.5110727569328675,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcrps_lo",
+   "mine": -1.834854478563834,
+   "stored": -1.834854478563834,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcrps_hi",
+   "mine": 0.9453491880196373,
+   "stored": 0.9453491880196372,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "mde_crps_pct",
+   "mine": 1.9923096560892362,
+   "stored": 1.992309656089236,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dm_p",
+   "mine": 0.47903391647273863,
+   "stored": 0.4790339164727386,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_120_pct",
+   "mine": -1.831975662982821,
+   "stored": -1.831975662982821,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_120_lo",
+   "mine": -4.813021540795883,
+   "stored": -4.813021540795883,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_120_hi",
+   "mine": 0.2684812337411029,
+   "stored": 0.2684812337411029,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_120",
+   "mine": -0.006543832107741898,
+   "stored": -0.0065438321077418,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.015319274379645711,
+   "stored": -0.0153192743796457,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.0,
+   "stored": 0.0,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_250_pct",
+   "mine": 0.8434599853071307,
+   "stored": 0.8434599853071307,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_250_lo",
+   "mine": -4.396698828439376,
+   "stored": -4.396698828439376,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dbs_250_hi",
+   "mine": 8.559500367606303,
+   "stored": 8.559500367606303,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_250",
+   "mine": -0.032727272727272716,
+   "stored": -0.0327272727272727,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.127781007751938,
+   "stored": -0.127781007751938,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: hw_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.04574089690364985,
+   "stored": 0.0457408969036498,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "crps_chain",
+   "mine": 13.706290283939413,
+   "stored": 13.706290283939412,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "crps_other",
+   "mine": 13.347090675126951,
+   "stored": 13.347090675126951,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcrps_pct",
+   "mine": -2.620691677844894,
+   "stored": -2.620691677844894,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcrps_lo",
+   "mine": -4.162060574017557,
+   "stored": -4.162060574017557,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcrps_hi",
+   "mine": -0.9715441392779104,
+   "stored": -0.9715441392779104,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "mde_crps_pct",
+   "mine": 2.264977751123495,
+   "stored": 2.264977751123495,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dm_p",
+   "mine": 0.005354178679411913,
+   "stored": 0.0053541786794119,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_120_pct",
+   "mine": -6.727912617901621,
+   "stored": -6.727912617901621,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_120_lo",
+   "mine": -12.04191950628753,
+   "stored": -12.04191950628753,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_120_hi",
+   "mine": -2.3749226324284183,
+   "stored": -2.3749226324284183,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_120",
+   "mine": 0.006651549508692289,
+   "stored": 0.0066515495086922,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_120_lo",
+   "mine": -0.010958374596418166,
+   "stored": -0.0109583745964181,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_120_hi",
+   "mine": 0.02746695055242523,
+   "stored": 0.0274669505524252,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_250_pct",
+   "mine": 0.8213108719805308,
+   "stored": 0.8213108719805308,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_250_lo",
+   "mine": -2.732675548376131,
+   "stored": -2.732675548376131,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dbs_250_hi",
+   "mine": 6.592769491141714,
+   "stored": 6.592769491141714,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_250",
+   "mine": -0.007421150278293098,
+   "stored": -0.007421150278293,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_250_lo",
+   "mine": -0.10743321810182277,
+   "stored": -0.1074332181018227,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 setting: la_era5d",
+   "check": "dcsi_250_hi",
+   "mine": 0.05555555555555555,
+   "stored": 0.0555555555555555,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "crps_chain",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "crps_other",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcrps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcrps_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcrps_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "mde_crps_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dm_p",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_120_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_120_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_120_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_120",
+   "mine": -0.026650660264105674,
+   "stored": -0.0266506602641056,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_120_lo",
+   "mine": -0.07075953854027338,
+   "stored": -0.0707595385402733,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_120_hi",
+   "mine": 0.017113537556699514,
+   "stored": 0.0171135375566995,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_250_pct",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_250_lo",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dbs_250_hi",
+   "mine": NaN,
+   "stored": NaN,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_250",
+   "mine": -0.1751662971175166,
+   "stored": -0.1751662971175166,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_250_lo",
+   "mine": -0.2630934065934066,
+   "stored": -0.2630934065934066,
+   "ok": true
+  },
+  {
+   "group": "H2 S4(a) h3 level: P >= 0.5",
+   "check": "dcsi_250_hi",
+   "mine": -0.05714285714285714,
+   "stored": -0.0571428571428571,
+   "ok": true
+  },
+  {
+   "group": "H2 printed",
+   "check": "h1 ERA5 dCRPS interval [-8.6, -1.2]",
+   "mine": [
+    -8.6,
+    -1.2
+   ],
+   "stored": [
+    -8.6,
+    -1.2
+   ],
+   "ok": true
+  },
+  {
+   "group": "H2 printed",
+   "check": "h2 VentBox-CQR dCSI250 interval [0.02, 0.25]",
+   "mine": [
+    0.02,
+    0.25
+   ],
+   "stored": [
+    0.02,
+    0.25
+   ],
+   "ok": true
+  },
+  {
+   "group": "H2 printed",
+   "check": "h3 ERA5 dCRPS interval [-16.8, -6.5]",
+   "mine": [
+    -16.8,
+    -6.5
+   ],
+   "stored": [
+    -16.8,
+    -6.5
+   ],
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "n",
+   "mine": 912,
+   "stored": 912,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "events",
+   "mine": 14,
+   "stored": 14,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "episodes",
+   "mine": 6,
+   "stored": 6,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_ind",
+   "mine": 0.2136428571428572,
+   "stored": 0.2136428571428572,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_ind lo",
+   "mine": 0.10169285714285715,
+   "stored": 0.10169285714285715,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_ind hi",
+   "mine": 0.3803095833333333,
+   "stored": 0.3803095833333333,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_gauss",
+   "mine": 0.4637142857142858,
+   "stored": 0.4637142857142858,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_gauss lo",
+   "mine": 0.3364596875000001,
+   "stored": 0.3364596875000001,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "ratio_gauss hi",
+   "mine": 0.7139209956709957,
+   "stored": 0.7139209956709957,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "brier_change",
+   "mine": -0.08061077196227817,
+   "stored": -0.08061077196227817,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "brier_change lo",
+   "mine": -0.15768005470165755,
+   "stored": -0.15768005470165755,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "brier_change hi",
+   "mine": -0.010925485241767167,
+   "stored": -0.010925485241767167,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "vs_change",
+   "mine": -0.12114027212643708,
+   "stored": -0.12114027212643708,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "vs_change lo",
+   "mine": -0.15979437693914736,
+   "stored": -0.15979437693914736,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_all",
+   "check": "vs_change hi",
+   "mine": -0.08771209737196185,
+   "stored": -0.08771209737196185,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "n",
+   "mine": 302,
+   "stored": 302,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "events",
+   "mine": 14,
+   "stored": 14,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "episodes",
+   "mine": 6,
+   "stored": 6,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_ind",
+   "mine": 0.21364285714285716,
+   "stored": 0.21364285714285716,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_ind lo",
+   "mine": 0.10447500000000003,
+   "stored": 0.10447500000000003,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_ind hi",
+   "mine": 0.3626150735294117,
+   "stored": 0.3626150735294117,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_gauss",
+   "mine": 0.4637142857142858,
+   "stored": 0.4637142857142858,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_gauss lo",
+   "mine": 0.3376153846153846,
+   "stored": 0.3376153846153846,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "ratio_gauss hi",
+   "mine": 0.6845983333333334,
+   "stored": 0.6845983333333334,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "brier_change",
+   "mine": -0.08061077196227817,
+   "stored": -0.08061077196227817,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "brier_change lo",
+   "mine": -0.1344608449804032,
+   "stored": -0.1344608449804032,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "brier_change hi",
+   "mine": -0.022268443468928333,
+   "stored": -0.022268443468928333,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "vs_change",
+   "mine": -0.11466137638000728,
+   "stored": -0.11466137638000728,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "vs_change lo",
+   "mine": -0.165095543118641,
+   "stored": -0.165095543118641,
+   "ok": true
+  },
+  {
+   "group": "H3 run event nwp_winter",
+   "check": "vs_change hi",
+   "mine": -0.07641575784999755,
+   "stored": -0.07641575784999755,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h1",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h1",
+   "check": "dcrps_pct (2 dp)",
+   "mine": -0.6,
+   "stored": -0.6,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h1",
+   "check": "interval (2 dp)",
+   "mine": [
+    -2.44,
+    1.23
+   ],
+   "stored": [
+    -2.44,
+    1.23
+   ],
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h1",
+   "check": "mde (2 dp)",
+   "mine": 2.68,
+   "stored": 2.68,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h1",
+   "check": "dm p (3 dp)",
+   "mine": 0.614,
+   "stored": 0.614,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h2",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h2",
+   "check": "dcrps_pct (2 dp)",
+   "mine": -1.26,
+   "stored": -1.26,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h2",
+   "check": "interval (2 dp)",
+   "mine": [
+    -3.89,
+    0.86
+   ],
+   "stored": [
+    -3.89,
+    0.86
+   ],
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h2",
+   "check": "mde (2 dp)",
+   "mine": 3.56,
+   "stored": 3.56,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h2",
+   "check": "dm p (3 dp)",
+   "mine": 0.382,
+   "stored": 0.382,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h3",
+   "check": "n",
+   "mine": 919,
+   "stored": 919,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h3",
+   "check": "dcrps_pct (2 dp)",
+   "mine": -1.2,
+   "stored": -1.2,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h3",
+   "check": "interval (2 dp)",
+   "mine": [
+    -4.43,
+    1.74
+   ],
+   "stored": [
+    -4.43,
+    1.74
+   ],
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h3",
+   "check": "mde (2 dp)",
+   "mine": 4.47,
+   "stored": 4.47,
+   "ok": true
+  },
+  {
+   "group": "H4 online combination h3",
+   "check": "dm p (3 dp)",
+   "mine": 0.435,
+   "stored": 0.435,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h1 c120",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h1 c250",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h2 c120",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h2 c250",
+   "mine": 0.3,
+   "stored": 0.3,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h3 c120",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "log h3 c250",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h1 c120",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h1 c250",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h2 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h2 c250",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h3 c120",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "qrf h3 c250",
+   "mine": 0.2,
+   "stored": 0.2,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h1 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h1 c250",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h2 c120",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h2 c250",
+   "mine": 0.35,
+   "stored": 0.35,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h3 c120",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "vbox h3 c250",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h1 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h1 c250",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h2 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h2 c250",
+   "mine": 0.4,
+   "stored": 0.4,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h3 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "cnnbilstm h3 c250",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h1 c120",
+   "mine": 0.5,
+   "stored": 0.5,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h1 c250",
+   "mine": 0.45,
+   "stored": 0.45,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h2 c120",
+   "mine": 0.55,
+   "stored": 0.55,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h2 c250",
+   "mine": 0.25,
+   "stored": 0.25,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h3 c120",
+   "mine": 0.6,
+   "stored": 0.6,
+   "ok": true
+  },
+  {
+   "group": "H5 p*",
+   "check": "tide h3 c250",
+   "mine": 0.2,
+   "stored": 0.2,
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.05 H/M/F",
+   "mine": [
+    206,
+    2,
+    100
+   ],
+   "stored": [
+    206,
+    2,
+    100
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.10 H/M/F",
+   "mine": [
+    206,
+    2,
+    66
+   ],
+   "stored": [
+    206,
+    2,
+    66
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.15 H/M/F",
+   "mine": [
+    206,
+    2,
+    54
+   ],
+   "stored": [
+    206,
+    2,
+    54
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.20 H/M/F",
+   "mine": [
+    205,
+    3,
+    41
+   ],
+   "stored": [
+    205,
+    3,
+    41
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.25 H/M/F",
+   "mine": [
+    203,
+    5,
+    35
+   ],
+   "stored": [
+    203,
+    5,
+    35
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.30 H/M/F",
+   "mine": [
+    202,
+    6,
+    31
+   ],
+   "stored": [
+    202,
+    6,
+    31
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.35 H/M/F",
+   "mine": [
+    198,
+    10,
+    26
+   ],
+   "stored": [
+    198,
+    10,
+    26
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.40 H/M/F",
+   "mine": [
+    197,
+    11,
+    22
+   ],
+   "stored": [
+    197,
+    11,
+    22
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.45 H/M/F",
+   "mine": [
+    194,
+    14,
+    20
+   ],
+   "stored": [
+    194,
+    14,
+    20
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.50 H/M/F",
+   "mine": [
+    191,
+    17,
+    17
+   ],
+   "stored": [
+    191,
+    17,
+    17
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.55 H/M/F",
+   "mine": [
+    188,
+    20,
+    13
+   ],
+   "stored": [
+    188,
+    20,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.60 H/M/F",
+   "mine": [
+    184,
+    24,
+    11
+   ],
+   "stored": [
+    184,
+    24,
+    11
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.65 H/M/F",
+   "mine": [
+    178,
+    30,
+    9
+   ],
+   "stored": [
+    178,
+    30,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.70 H/M/F",
+   "mine": [
+    177,
+    31,
+    7
+   ],
+   "stored": [
+    177,
+    31,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.75 H/M/F",
+   "mine": [
+    174,
+    34,
+    7
+   ],
+   "stored": [
+    174,
+    34,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.80 H/M/F",
+   "mine": [
+    168,
+    40,
+    6
+   ],
+   "stored": [
+    168,
+    40,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c120 level 0.85 H/M/F",
+   "mine": [
+    158,
+    50,
+    6
+   ],
+   "stored": [
+    158,
+    50,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.05 H/M/F",
+   "mine": [
+    37,
+    3,
+    58
+   ],
+   "stored": [
+    37,
+    3,
+    58
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.10 H/M/F",
+   "mine": [
+    36,
+    4,
+    28
+   ],
+   "stored": [
+    36,
+    4,
+    28
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.15 H/M/F",
+   "mine": [
+    31,
+    9,
+    21
+   ],
+   "stored": [
+    31,
+    9,
+    21
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.20 H/M/F",
+   "mine": [
+    28,
+    12,
+    19
+   ],
+   "stored": [
+    28,
+    12,
+    19
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.25 H/M/F",
+   "mine": [
+    28,
+    12,
+    16
+   ],
+   "stored": [
+    28,
+    12,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.30 H/M/F",
+   "mine": [
+    27,
+    13,
+    13
+   ],
+   "stored": [
+    27,
+    13,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.35 H/M/F",
+   "mine": [
+    26,
+    14,
+    12
+   ],
+   "stored": [
+    26,
+    14,
+    12
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.40 H/M/F",
+   "mine": [
+    23,
+    17,
+    9
+   ],
+   "stored": [
+    23,
+    17,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.45 H/M/F",
+   "mine": [
+    21,
+    19,
+    7
+   ],
+   "stored": [
+    21,
+    19,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.50 H/M/F",
+   "mine": [
+    20,
+    20,
+    4
+   ],
+   "stored": [
+    20,
+    20,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.55 H/M/F",
+   "mine": [
+    19,
+    21,
+    4
+   ],
+   "stored": [
+    19,
+    21,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.60 H/M/F",
+   "mine": [
+    16,
+    24,
+    3
+   ],
+   "stored": [
+    16,
+    24,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.65 H/M/F",
+   "mine": [
+    13,
+    27,
+    3
+   ],
+   "stored": [
+    13,
+    27,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.70 H/M/F",
+   "mine": [
+    11,
+    29,
+    3
+   ],
+   "stored": [
+    11,
+    29,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.75 H/M/F",
+   "mine": [
+    6,
+    34,
+    1
+   ],
+   "stored": [
+    6,
+    34,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.80 H/M/F",
+   "mine": [
+    5,
+    35,
+    1
+   ],
+   "stored": [
+    5,
+    35,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h1 c250 level 0.85 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.05 H/M/F",
+   "mine": [
+    206,
+    2,
+    178
+   ],
+   "stored": [
+    206,
+    2,
+    178
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.10 H/M/F",
+   "mine": [
+    206,
+    2,
+    98
+   ],
+   "stored": [
+    206,
+    2,
+    98
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.15 H/M/F",
+   "mine": [
+    203,
+    5,
+    82
+   ],
+   "stored": [
+    203,
+    5,
+    82
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.20 H/M/F",
+   "mine": [
+    202,
+    6,
+    63
+   ],
+   "stored": [
+    202,
+    6,
+    63
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.25 H/M/F",
+   "mine": [
+    202,
+    6,
+    50
+   ],
+   "stored": [
+    202,
+    6,
+    50
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.30 H/M/F",
+   "mine": [
+    200,
+    8,
+    39
+   ],
+   "stored": [
+    200,
+    8,
+    39
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.35 H/M/F",
+   "mine": [
+    198,
+    10,
+    35
+   ],
+   "stored": [
+    198,
+    10,
+    35
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.40 H/M/F",
+   "mine": [
+    195,
+    13,
+    29
+   ],
+   "stored": [
+    195,
+    13,
+    29
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.45 H/M/F",
+   "mine": [
+    192,
+    16,
+    23
+   ],
+   "stored": [
+    192,
+    16,
+    23
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.50 H/M/F",
+   "mine": [
+    190,
+    18,
+    20
+   ],
+   "stored": [
+    190,
+    18,
+    20
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.55 H/M/F",
+   "mine": [
+    186,
+    22,
+    16
+   ],
+   "stored": [
+    186,
+    22,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.60 H/M/F",
+   "mine": [
+    183,
+    25,
+    16
+   ],
+   "stored": [
+    183,
+    25,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.65 H/M/F",
+   "mine": [
+    179,
+    29,
+    15
+   ],
+   "stored": [
+    179,
+    29,
+    15
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.70 H/M/F",
+   "mine": [
+    169,
+    39,
+    11
+   ],
+   "stored": [
+    169,
+    39,
+    11
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.75 H/M/F",
+   "mine": [
+    164,
+    44,
+    10
+   ],
+   "stored": [
+    164,
+    44,
+    10
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.80 H/M/F",
+   "mine": [
+    148,
+    60,
+    4
+   ],
+   "stored": [
+    148,
+    60,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c120 level 0.85 H/M/F",
+   "mine": [
+    137,
+    71,
+    1
+   ],
+   "stored": [
+    137,
+    71,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.05 H/M/F",
+   "mine": [
+    38,
+    2,
+    89
+   ],
+   "stored": [
+    38,
+    2,
+    89
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.10 H/M/F",
+   "mine": [
+    33,
+    7,
+    51
+   ],
+   "stored": [
+    33,
+    7,
+    51
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.15 H/M/F",
+   "mine": [
+    32,
+    8,
+    40
+   ],
+   "stored": [
+    32,
+    8,
+    40
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.20 H/M/F",
+   "mine": [
+    27,
+    13,
+    28
+   ],
+   "stored": [
+    27,
+    13,
+    28
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.25 H/M/F",
+   "mine": [
+    24,
+    16,
+    25
+   ],
+   "stored": [
+    24,
+    16,
+    25
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.30 H/M/F",
+   "mine": [
+    20,
+    20,
+    16
+   ],
+   "stored": [
+    20,
+    20,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.35 H/M/F",
+   "mine": [
+    19,
+    21,
+    13
+   ],
+   "stored": [
+    19,
+    21,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.40 H/M/F",
+   "mine": [
+    17,
+    23,
+    7
+   ],
+   "stored": [
+    17,
+    23,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.45 H/M/F",
+   "mine": [
+    13,
+    27,
+    5
+   ],
+   "stored": [
+    13,
+    27,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.50 H/M/F",
+   "mine": [
+    10,
+    30,
+    5
+   ],
+   "stored": [
+    10,
+    30,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.55 H/M/F",
+   "mine": [
+    3,
+    37,
+    3
+   ],
+   "stored": [
+    3,
+    37,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.60 H/M/F",
+   "mine": [
+    1,
+    39,
+    1
+   ],
+   "stored": [
+    1,
+    39,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.65 H/M/F",
+   "mine": [
+    0,
+    40,
+    1
+   ],
+   "stored": [
+    0,
+    40,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.70 H/M/F",
+   "mine": [
+    0,
+    40,
+    1
+   ],
+   "stored": [
+    0,
+    40,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.75 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.80 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h2 c250 level 0.85 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.05 H/M/F",
+   "mine": [
+    206,
+    2,
+    198
+   ],
+   "stored": [
+    206,
+    2,
+    198
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.10 H/M/F",
+   "mine": [
+    206,
+    2,
+    124
+   ],
+   "stored": [
+    206,
+    2,
+    124
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.15 H/M/F",
+   "mine": [
+    203,
+    5,
+    93
+   ],
+   "stored": [
+    203,
+    5,
+    93
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.20 H/M/F",
+   "mine": [
+    200,
+    8,
+    66
+   ],
+   "stored": [
+    200,
+    8,
+    66
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.25 H/M/F",
+   "mine": [
+    200,
+    8,
+    54
+   ],
+   "stored": [
+    200,
+    8,
+    54
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.30 H/M/F",
+   "mine": [
+    200,
+    8,
+    43
+   ],
+   "stored": [
+    200,
+    8,
+    43
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.35 H/M/F",
+   "mine": [
+    198,
+    10,
+    37
+   ],
+   "stored": [
+    198,
+    10,
+    37
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.40 H/M/F",
+   "mine": [
+    194,
+    14,
+    34
+   ],
+   "stored": [
+    194,
+    14,
+    34
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.45 H/M/F",
+   "mine": [
+    192,
+    16,
+    32
+   ],
+   "stored": [
+    192,
+    16,
+    32
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.50 H/M/F",
+   "mine": [
+    186,
+    22,
+    30
+   ],
+   "stored": [
+    186,
+    22,
+    30
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.55 H/M/F",
+   "mine": [
+    185,
+    23,
+    25
+   ],
+   "stored": [
+    185,
+    23,
+    25
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.60 H/M/F",
+   "mine": [
+    181,
+    27,
+    20
+   ],
+   "stored": [
+    181,
+    27,
+    20
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.65 H/M/F",
+   "mine": [
+    177,
+    31,
+    17
+   ],
+   "stored": [
+    177,
+    31,
+    17
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.70 H/M/F",
+   "mine": [
+    170,
+    38,
+    11
+   ],
+   "stored": [
+    170,
+    38,
+    11
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.75 H/M/F",
+   "mine": [
+    158,
+    50,
+    9
+   ],
+   "stored": [
+    158,
+    50,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.80 H/M/F",
+   "mine": [
+    149,
+    59,
+    7
+   ],
+   "stored": [
+    149,
+    59,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c120 level 0.85 H/M/F",
+   "mine": [
+    132,
+    76,
+    4
+   ],
+   "stored": [
+    132,
+    76,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.05 H/M/F",
+   "mine": [
+    37,
+    3,
+    93
+   ],
+   "stored": [
+    37,
+    3,
+    93
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.10 H/M/F",
+   "mine": [
+    34,
+    6,
+    50
+   ],
+   "stored": [
+    34,
+    6,
+    50
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.15 H/M/F",
+   "mine": [
+    32,
+    8,
+    38
+   ],
+   "stored": [
+    32,
+    8,
+    38
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.20 H/M/F",
+   "mine": [
+    29,
+    11,
+    30
+   ],
+   "stored": [
+    29,
+    11,
+    30
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.25 H/M/F",
+   "mine": [
+    26,
+    14,
+    27
+   ],
+   "stored": [
+    26,
+    14,
+    27
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.30 H/M/F",
+   "mine": [
+    18,
+    22,
+    13
+   ],
+   "stored": [
+    18,
+    22,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.35 H/M/F",
+   "mine": [
+    12,
+    28,
+    6
+   ],
+   "stored": [
+    12,
+    28,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.40 H/M/F",
+   "mine": [
+    12,
+    28,
+    4
+   ],
+   "stored": [
+    12,
+    28,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.45 H/M/F",
+   "mine": [
+    6,
+    34,
+    3
+   ],
+   "stored": [
+    6,
+    34,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.50 H/M/F",
+   "mine": [
+    4,
+    36,
+    1
+   ],
+   "stored": [
+    4,
+    36,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.55 H/M/F",
+   "mine": [
+    3,
+    37,
+    1
+   ],
+   "stored": [
+    3,
+    37,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.60 H/M/F",
+   "mine": [
+    2,
+    38,
+    0
+   ],
+   "stored": [
+    2,
+    38,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.65 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.70 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.75 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.80 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "group": "H5 trade-off",
+   "check": "h3 c250 level 0.85 H/M/F",
+   "mine": [
+    0,
+    40,
+    0
+   ],
+   "stored": [
+    0,
+    40,
+    0
+   ],
+   "ok": true
+  }
+ ]
+}

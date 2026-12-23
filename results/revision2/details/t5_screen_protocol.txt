@@ -1,0 +1,27 @@
+REV-26 station screen, written down before it is run
+Written: 2026-12-19 10:40:41 +0300 (local time of this machine), before any screened value was computed.
+Script that will apply it: src/revision2/sf_t5_screen.py. Output: parts/t5_screen.json.
+
+Input: data/interim/delhi_hourly_long.parquet (build_panel.py; one row per station and hour, IST hours, CPCB
+values as published, no cleaning), rows from 2017-01-01 as in build_daily.py. Only the PM2.5 column is screened.
+
+Steps, applied in this order to the hourly PM2.5 values, each step to the values left by the previous one:
+ S1  range: a value <= 0 or > 1500 ug m-3 is removed.
+ S2  stuck sensor: at one station, a run of 6 or more consecutive hourly values that are exactly equal is removed
+     entirely; consecutive means time stamps exactly one hour apart with a value at every hour of the run (a
+     missing or removed hour ends the run).
+ S3  network consistency: for each hour, the median of the values of all stations reporting at that hour after
+     S1 and S2 (the station itself included); when at least 10 stations report, a value whose ratio to that
+     median is above 5 or below 0.2 is removed; hours with fewer than 10 reporting stations are left as they are.
+Rebuild: station-day mean of the remaining hours, kept when at least 18 hours remain; city mean of the valid
+station-day means, kept when at least 10 stations remain (build_daily.py, MIN_HOURS = 18, MIN_STATIONS = 10).
+Check before use: the same code without S1-S3 must reproduce daily_city.parquet (pm25) exactly.
+
+Reported: share of the valid PM2.5 hours removed by each step and in total (all hours from 2017 and those of the
+test period 2024-01-01 to 2026-09-30); city-mean days lost; the days above 120 and above 250 ug m-3 of the IFS test
+period (targets 15 March 2024 to 30 September 2026) before and after, with the days that enter or leave each set;
+the daily values of 13-19 November 2024 before and after; the stored chain forecasts (LightGBM-log CQR+ACI, IFS)
+rescored against the screened city mean without refitting or recalibrating: CRPS at h = 1, 2, 3 on the days with an
+observation in both versions, and hits, misses, false alarms and CSI above 120 and 250 at the warning levels of the
+letter on the IFS test days with an issue-day observation (warn_scores.py sample). The forecasts' own inputs
+(lagged PM2.5) are left unscreened. The screen is not tuned: its constants are those given above, used once.

@@ -1,0 +1,367 @@
+{
+ "script": "src/revision2/sf_harness.py",
+ "written": "2026-12-19 10:23:44",
+ "A_warnings": {
+  "rows": [
+   {
+    "h": 1,
+    "c": 120,
+    "warning": "chain",
+    "n": 917,
+    "hits": 198,
+    "misses": 10,
+    "false_alarms": 26,
+    "stored": [
+     198,
+     10,
+     26,
+     917
+    ],
+    "csi_ci": [
+     0.734694,
+     0.90763
+    ],
+    "stored_csi_ci": [
+     0.734694,
+     0.90763
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 1,
+    "c": 120,
+    "warning": "persistence",
+    "n": 917,
+    "hits": 181,
+    "misses": 27,
+    "false_alarms": 27,
+    "stored": [
+     181,
+     27,
+     27,
+     917
+    ],
+    "csi_ci": [
+     0.611447,
+     0.860003
+    ],
+    "stored_csi_ci": [
+     0.611447,
+     0.860003
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 1,
+    "c": 250,
+    "warning": "chain",
+    "n": 917,
+    "hits": 23,
+    "misses": 17,
+    "false_alarms": 9,
+    "stored": [
+     23,
+     17,
+     9,
+     917
+    ],
+    "csi_ci": [
+     0.195639,
+     0.714286
+    ],
+    "stored_csi_ci": [
+     0.195639,
+     0.714286
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 1,
+    "c": 250,
+    "warning": "persistence",
+    "n": 917,
+    "hits": 22,
+    "misses": 18,
+    "false_alarms": 18,
+    "stored": [
+     22,
+     18,
+     18,
+     917
+    ],
+    "csi_ci": [
+     0.2,
+     0.517273
+    ],
+    "stored_csi_ci": [
+     0.2,
+     0.517273
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 2,
+    "c": 120,
+    "warning": "chain",
+    "n": 916,
+    "hits": 200,
+    "misses": 8,
+    "false_alarms": 39,
+    "stored": [
+     200,
+     8,
+     39,
+     916
+    ],
+    "csi_ci": [
+     0.656701,
+     0.902463
+    ],
+    "stored_csi_ci": [
+     0.656701,
+     0.902463
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 2,
+    "c": 120,
+    "warning": "persistence",
+    "n": 916,
+    "hits": 173,
+    "misses": 35,
+    "false_alarms": 35,
+    "stored": [
+     173,
+     35,
+     35,
+     916
+    ],
+    "csi_ci": [
+     0.532465,
+     0.825587
+    ],
+    "stored_csi_ci": [
+     0.532465,
+     0.825587
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 2,
+    "c": 250,
+    "warning": "chain",
+    "n": 916,
+    "hits": 20,
+    "misses": 20,
+    "false_alarms": 16,
+    "stored": [
+     20,
+     20,
+     16,
+     916
+    ],
+    "csi_ci": [
+     0.099951,
+     0.608204
+    ],
+    "stored_csi_ci": [
+     0.099951,
+     0.608204
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 2,
+    "c": 250,
+    "warning": "persistence",
+    "n": 916,
+    "hits": 20,
+    "misses": 20,
+    "false_alarms": 20,
+    "stored": [
+     20,
+     20,
+     20,
+     916
+    ],
+    "csi_ci": [
+     0.166667,
+     0.461538
+    ],
+    "stored_csi_ci": [
+     0.166667,
+     0.461538
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 3,
+    "c": 120,
+    "warning": "chain",
+    "n": 916,
+    "hits": 198,
+    "misses": 10,
+    "false_alarms": 37,
+    "stored": [
+     198,
+     10,
+     37,
+     916
+    ],
+    "csi_ci": [
+     0.652174,
+     0.905755
+    ],
+    "stored_csi_ci": [
+     0.652174,
+     0.905755
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 3,
+    "c": 120,
+    "warning": "persistence",
+    "n": 916,
+    "hits": 168,
+    "misses": 40,
+    "false_alarms": 40,
+    "stored": [
+     168,
+     40,
+     40,
+     916
+    ],
+    "csi_ci": [
+     0.480736,
+     0.805974
+    ],
+    "stored_csi_ci": [
+     0.480736,
+     0.805974
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 3,
+    "c": 250,
+    "warning": "chain",
+    "n": 916,
+    "hits": 12,
+    "misses": 28,
+    "false_alarms": 4,
+    "stored": [
+     12,
+     28,
+     4,
+     916
+    ],
+    "csi_ci": [
+     0.057143,
+     0.576937
+    ],
+    "stored_csi_ci": [
+     0.057143,
+     0.576937
+    ],
+    "counts_match": true,
+    "ci_match": true
+   },
+   {
+    "h": 3,
+    "c": 250,
+    "warning": "persistence",
+    "n": 916,
+    "hits": 15,
+    "misses": 25,
+    "false_alarms": 25,
+    "stored": [
+     15,
+     25,
+     25,
+     916
+    ],
+    "csi_ci": [
+     0.037004,
+     0.436364
+    ],
+    "stored_csi_ci": [
+     0.037004,
+     0.436364
+    ],
+    "counts_match": true,
+    "ci_match": true
+   }
+  ],
+  "lead3_severe": {
+   "chain": {
+    "hits": 12,
+    "false_alarms": 4,
+    "required": [
+     12,
+     4
+    ]
+   },
+   "persistence": {
+    "hits": 15,
+    "false_alarms": 25,
+    "required": [
+     15,
+     25
+    ]
+   }
+  }
+ },
+ "B_run_event": {
+  "stored_daily": {
+   "n": 912,
+   "events": 14,
+   "obs_pct": 1.535088,
+   "ratio": {
+    "ind": {
+     "ratio": 0.213643,
+     "ci": [
+      0.101693,
+      0.38031
+     ],
+     "p3_pct": 0.327961
+    },
+    "gauss": {
+     "ratio": 0.463714,
+     "ci": [
+      0.33646,
+      0.713921
+     ],
+     "p3_pct": 0.711842
+    }
+   }
+  },
+  "rerun": {
+   "max_abs_diff_daily_prob": {
+    "ind_120": 0.0,
+    "ind_250": 0.0,
+    "gauss_120": 0.0,
+    "gauss_250": 0.0,
+    "gauss_s_120": 0.0,
+    "gauss_s_250": 0.0,
+    "emp_120": 0.0,
+    "emp_250": 0.0
+   },
+   "events_from_cal": 14,
+   "obs_matches_stored": true
+  }
+ },
+ "failures": [],
+ "passed": true
+}

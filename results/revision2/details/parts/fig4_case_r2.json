@@ -1,0 +1,29 @@
+{
+ "script": "src/revision2/sf_fig4_case_r2.py",
+ "written": "2026-12-19 10:43:53",
+ "case": {
+  "vbox_h2": {
+   "crps": 24.515,
+   "mae": 32.841,
+   "n": 151
+  },
+  "log_h2": {
+   "crps": 23.833,
+   "mae": 31.827,
+   "n": 151
+  },
+  "vbox_h3": {
+   "crps": 27.766,
+   "mae": 37.189,
+   "n": 151
+  },
+  "log_h3": {
+   "crps": 26.528,
+   "mae": 36.23,
+   "n": 151
+  }
+ },
+ "pstar_line": 0.4,
+ "case_equals_stored_figure_stats": true,
+ "png": "manuscript\\figures\\fig4_case_r2.png"
+}

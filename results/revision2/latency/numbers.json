@@ -1,0 +1,1443 @@
+{
+ "item": "delayed station feed",
+ "what": "scores of the chain (LightGBM-log, CQR + ACI eta 0.01, IFS at issue, setting hw) when the station feed of the issue day stops L hours before the issue",
+ "days": "919 IFS test days per lead, targets 2024-03-15 to 2026-09-30",
+ "stamp_convention": {
+  "sr_centroid_stamp": 11.815448227965188,
+  "sr_centroid_station_median": 11.823655049701731,
+  "sr_centroid_station_iqr": [
+   11.693692266491126,
+   11.925070205957649
+  ],
+  "stamps_per_day": 24,
+  "minutes_nonzero": 0,
+  "panel_columns": [
+   "time",
+   "pm25",
+   "pm10",
+   "no",
+   "no2",
+   "nox",
+   "nh3",
+   "so2",
+   "co",
+   "o3",
+   "benzene",
+   "toluene",
+   "at",
+   "rh",
+   "ws",
+   "wd",
+   "rf",
+   "sr",
+   "bp",
+   "station_id"
+  ]
+ },
+ "checks": {
+  "n": 112,
+  "failed": 0,
+  "items": [
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station rows and keys",
+    "value": 128433.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station pm25 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station pm10 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station no2 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station co bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station o3 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station so2 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station nh3 bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station no bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station at bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station rh bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station ws bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station sr bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station bp bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station pm25_hours bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_station pm25_last6h bitwise",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city pm25 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city pm25_std bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city pm25_max bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city n_stations bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city pm25_last6h bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city pm10 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city no2 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city co bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city o3 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city so2 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city nh3 bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city no bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city at bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city rh bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city ws bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city sr bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city bp bitwise on 3560 days",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "daily_city days with PM2.5 not rebuilt",
+    "value": 0.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_last6h_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_std_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_max_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm10_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features no2_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features co_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features o3_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features so2_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features nh3_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features no_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features at_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features rh_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features ws_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features sr_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features bp_l0 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_ma3 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "inputs",
+    "group": "inputs",
+    "check": "base_features pm25_ma7 bitwise (L0)",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "L0 override leaves the pp features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "L0 override leaves the hw features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "raw z of pp 2023 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "days of pp 2023 as stored (n = 362)",
+    "value": 362.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "raw z of nwp 2024 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "days of nwp 2024 as stored (n = 292)",
+    "value": 292.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "raw z of nwp 2025 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "days of nwp 2025 as stored (n = 365)",
+    "value": 365.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "raw z of nwp 2026 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h1",
+    "check": "days of nwp 2026 as stored (n = 262)",
+    "value": 262.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "L0 override leaves the pp features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "L0 override leaves the hw features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "raw z of pp 2023 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "days of pp 2023 as stored (n = 362)",
+    "value": 362.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "raw z of nwp 2024 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "days of nwp 2024 as stored (n = 292)",
+    "value": 292.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "raw z of nwp 2025 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "days of nwp 2025 as stored (n = 365)",
+    "value": 365.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "raw z of nwp 2026 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h2",
+    "check": "days of nwp 2026 as stored (n = 262)",
+    "value": 262.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "L0 override leaves the pp features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "L0 override leaves the hw features unchanged",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "raw z of pp 2023 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "days of pp 2023 as stored (n = 362)",
+    "value": 362.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "raw z of nwp 2024 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "days of nwp 2024 as stored (n = 292)",
+    "value": 292.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "raw z of nwp 2025 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "days of nwp 2025 as stored (n = 365)",
+    "value": 365.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "raw z of nwp 2026 against the stored run, max abs dev",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "refit_L0",
+    "group": "h3",
+    "check": "days of nwp 2026 as stored (n = 262)",
+    "value": 262.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "same issue days as the stored table (n = 919)",
+    "value": 919.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "target equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "y equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "q0..q18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "r0..r18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h1",
+    "check": "mean CRPS 9.396130 against stored 9.396130 (n = 919)",
+    "value": 1.7763568394002505e-15,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "same issue days as the stored table (n = 919)",
+    "value": 919.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "target equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "y equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "q0..q18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "r0..r18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h2",
+    "check": "mean CRPS 12.672108 against stored 12.672108 (n = 919)",
+    "value": 1.7763568394002505e-15,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "same issue days as the stored table (n = 919)",
+    "value": 919.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "target equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "y equal",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "q0..q18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "r0..r18 max abs dev (ug m-3)",
+    "value": 0.0,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "harness",
+    "group": "h3",
+    "check": "mean CRPS 13.706290 against stored 13.706290 (n = 919)",
+    "value": 1.7763568394002505e-15,
+    "tol": 1e-06,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h1",
+    "check": "reloaded boosters reproduce L0 pp 2023",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h1",
+    "check": "reloaded boosters reproduce L0 nwp 2024",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h1",
+    "check": "reloaded boosters reproduce L0 nwp 2025",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h1",
+    "check": "reloaded boosters reproduce L0 nwp 2026",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h2",
+    "check": "reloaded boosters reproduce L0 pp 2023",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h2",
+    "check": "reloaded boosters reproduce L0 nwp 2024",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h2",
+    "check": "reloaded boosters reproduce L0 nwp 2025",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h2",
+    "check": "reloaded boosters reproduce L0 nwp 2026",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h3",
+    "check": "reloaded boosters reproduce L0 pp 2023",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h3",
+    "check": "reloaded boosters reproduce L0 nwp 2024",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h3",
+    "check": "reloaded boosters reproduce L0 nwp 2025",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   },
+   {
+    "stage": "variants",
+    "group": "h3",
+    "check": "reloaded boosters reproduce L0 nwp 2026",
+    "value": 1.0,
+    "tol": 0.0,
+    "ok": true
+   }
+  ]
+ },
+ "by_lead": {
+  "1": {
+   "n": 919,
+   "first_target": "2024-03-15",
+   "last_target": "2026-09-30",
+   "crps_chain": 9.396129551864133,
+   "max_abs_dev_chain_vs_stored_q": 0.0,
+   "eta": 0.01,
+   "pstar": {
+    "120": 0.35,
+    "250": 0.4
+   },
+   "inputs_L0": {
+    "days_city_mean": 917,
+    "median_stations": 34.0
+   },
+   "chain_warnings": {
+    "120": {
+     "events": 208,
+     "hits": 198,
+     "misses": 10,
+     "false_alarms": 26,
+     "pod": 0.9519230769230769,
+     "far": 0.11607142857142858,
+     "csi": 0.8461538461538461
+    },
+    "250": {
+     "events": 40,
+     "hits": 23,
+     "misses": 17,
+     "false_alarms": 9,
+     "pod": 0.575,
+     "far": 0.28125,
+     "csi": 0.46938775510204084
+    }
+   },
+   "variants": {
+    "L3": {
+     "label": "feed stops 3 h before issue (stamps 21-23 missing)",
+     "crps": 12.1732828505891,
+     "dcrps_pct": 29.55635385182611,
+     "dcrps_lo": 23.23674390227701,
+     "dcrps_hi": 36.9539247949211,
+     "largest_compatible_loss_pct": 36.9539247949211,
+     "mde_pct": 9.902373608894898,
+     "dm_p": 1.1138340256556076e-15,
+     "share_days_crps_worse": 0.7083786724700761,
+     "warnings": {
+      "120": {
+       "hits": 189,
+       "misses": 19,
+       "false_alarms": 28,
+       "pod": 0.9086538461538461,
+       "far": 0.12903225806451613,
+       "csi": 0.8008474576271186,
+       "d_csi": -0.045306388526727526,
+       "d_csi_lo": -0.10440722162918295,
+       "d_csi_hi": -0.0061888608746607544,
+       "days_decision_changed": 25
+      },
+      "250": {
+       "hits": 18,
+       "misses": 22,
+       "false_alarms": 12,
+       "pod": 0.45,
+       "far": 0.4,
+       "csi": 0.34615384615384615,
+       "d_csi": -0.12323390894819469,
+       "d_csi_lo": -0.27865712074303406,
+       "d_csi_hi": -0.03598077780063076,
+       "days_decision_changed": 16
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 3.058505058288574
+     }
+    },
+    "L6": {
+     "label": "feed stops 6 h before issue (stamps 18-23 missing)",
+     "crps": 13.306533792165798,
+     "dcrps_pct": 41.61718097560569,
+     "dcrps_lo": 32.458603277056525,
+     "dcrps_hi": 52.81655679751554,
+     "largest_compatible_loss_pct": 52.81655679751554,
+     "mde_pct": 14.598056612631318,
+     "dm_p": 1.4493899683000924e-16,
+     "share_days_crps_worse": 0.7323177366702938,
+     "warnings": {
+      "120": {
+       "hits": 184,
+       "misses": 24,
+       "false_alarms": 30,
+       "pod": 0.8846153846153846,
+       "far": 0.14018691588785046,
+       "csi": 0.773109243697479,
+       "d_csi": -0.07304460245636712,
+       "d_csi_lo": -0.12714465338833894,
+       "d_csi_hi": -0.0251212442106272,
+       "days_decision_changed": 38
+      },
+      "250": {
+       "hits": 18,
+       "misses": 22,
+       "false_alarms": 13,
+       "pod": 0.45,
+       "far": 0.41935483870967744,
+       "csi": 0.33962264150943394,
+       "d_csi": -0.1297651135926069,
+       "d_csi_lo": -0.27865712074303406,
+       "d_csi_hi": -0.035023299977775715,
+       "days_decision_changed": 19
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 4.773837089538574
+     }
+    },
+    "MISS": {
+     "label": "no record of the issue day (all day-D station inputs missing)",
+     "crps": 27.00480125413315,
+     "dcrps_pct": 187.40345804167382,
+     "dcrps_lo": 140.93093585053919,
+     "dcrps_hi": 223.74607142662776,
+     "largest_compatible_loss_pct": 223.74607142662776,
+     "mde_pct": 58.91918307967977,
+     "dm_p": 2.6590416034331986e-13,
+     "share_days_crps_worse": 0.9075081610446137,
+     "warnings": {
+      "120": {
+       "hits": 33,
+       "misses": 175,
+       "false_alarms": 17,
+       "pod": 0.15865384615384615,
+       "far": 0.34,
+       "csi": 0.14666666666666667,
+       "d_csi": -0.6994871794871795,
+       "d_csi_lo": -0.8366955340628228,
+       "d_csi_hi": -0.5238075609674989,
+       "days_decision_changed": 200
+      },
+      "250": {
+       "hits": 0,
+       "misses": 40,
+       "false_alarms": 0,
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "d_csi": -0.46938775510204084,
+       "d_csi_lo": -0.7142857142857143,
+       "d_csi_hi": -0.19563891834570526,
+       "days_decision_changed": 32
+      }
+     },
+     "inputs": {
+      "days_city_mean": 0,
+      "median_stations": 0.0,
+      "median_stations_when_city_mean": null,
+      "median_abs_rel_change_city_mean_pct": null
+     }
+    }
+   }
+  },
+  "2": {
+   "n": 919,
+   "first_target": "2024-03-15",
+   "last_target": "2026-09-30",
+   "crps_chain": 12.672108256696239,
+   "max_abs_dev_chain_vs_stored_q": 0.0,
+   "eta": 0.01,
+   "pstar": {
+    "120": 0.3,
+    "250": 0.3
+   },
+   "inputs_L0": {
+    "days_city_mean": 916,
+    "median_stations": 34.0
+   },
+   "chain_warnings": {
+    "120": {
+     "events": 208,
+     "hits": 200,
+     "misses": 8,
+     "false_alarms": 39,
+     "pod": 0.9615384615384616,
+     "far": 0.16317991631799164,
+     "csi": 0.8097165991902834
+    },
+    "250": {
+     "events": 40,
+     "hits": 20,
+     "misses": 20,
+     "false_alarms": 16,
+     "pod": 0.5,
+     "far": 0.4444444444444444,
+     "csi": 0.35714285714285715
+    }
+   },
+   "variants": {
+    "L3": {
+     "label": "feed stops 3 h before issue (stamps 21-23 missing)",
+     "crps": 13.342645357565758,
+     "dcrps_pct": 5.291440755449595,
+     "dcrps_lo": 1.7968697354130405,
+     "dcrps_hi": 8.168150696774688,
+     "largest_compatible_loss_pct": 8.168150696774688,
+     "mde_pct": 4.621412661976336,
+     "dm_p": 0.0005645009446737976,
+     "share_days_crps_worse": 0.5571273122959739,
+     "warnings": {
+      "120": {
+       "hits": 194,
+       "misses": 14,
+       "false_alarms": 40,
+       "pod": 0.9326923076923077,
+       "far": 0.17094017094017094,
+       "csi": 0.782258064516129,
+       "d_csi": -0.027458534674154378,
+       "d_csi_lo": -0.05771514031678953,
+       "d_csi_hi": 0.0025669906934866586,
+       "days_decision_changed": 13
+      },
+      "250": {
+       "hits": 19,
+       "misses": 21,
+       "false_alarms": 14,
+       "pod": 0.475,
+       "far": 0.42424242424242425,
+       "csi": 0.35185185185185186,
+       "d_csi": -0.005291005291005291,
+       "d_csi_lo": -0.06666666666666665,
+       "d_csi_hi": 0.08654891304347823,
+       "days_decision_changed": 17
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 3.0410587787628174
+     }
+    },
+    "L6": {
+     "label": "feed stops 6 h before issue (stamps 18-23 missing)",
+     "crps": 13.640154947104387,
+     "dcrps_pct": 7.6391920807385025,
+     "dcrps_lo": 4.4589892987688975,
+     "dcrps_hi": 10.435385442781604,
+     "largest_compatible_loss_pct": 10.435385442781604,
+     "mde_pct": 4.345348538718162,
+     "dm_p": 2.5037515437503163e-05,
+     "share_days_crps_worse": 0.5995647442872688,
+     "warnings": {
+      "120": {
+       "hits": 193,
+       "misses": 15,
+       "false_alarms": 43,
+       "pod": 0.9278846153846154,
+       "far": 0.18220338983050846,
+       "csi": 0.7689243027888446,
+       "d_csi": -0.04079229640143878,
+       "d_csi_lo": -0.08306750929693373,
+       "d_csi_hi": -0.010148846706510492,
+       "days_decision_changed": 23
+      },
+      "250": {
+       "hits": 19,
+       "misses": 21,
+       "false_alarms": 14,
+       "pod": 0.475,
+       "far": 0.42424242424242425,
+       "csi": 0.35185185185185186,
+       "d_csi": -0.005291005291005291,
+       "d_csi_lo": -0.12308755760368663,
+       "d_csi_hi": 0.0869884910485932,
+       "days_decision_changed": 17
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 4.757997512817383
+     }
+    },
+    "MISS": {
+     "label": "no record of the issue day (all day-D station inputs missing)",
+     "crps": 17.86982524844002,
+     "dcrps_pct": 41.01698696424239,
+     "dcrps_lo": 23.739005383700437,
+     "dcrps_hi": 54.0626829283058,
+     "largest_compatible_loss_pct": 54.0626829283058,
+     "mde_pct": 21.52697834083433,
+     "dm_p": 1.752521105525153e-06,
+     "share_days_crps_worse": 0.6844396082698585,
+     "warnings": {
+      "120": {
+       "hits": 177,
+       "misses": 31,
+       "false_alarms": 51,
+       "pod": 0.8509615384615384,
+       "far": 0.2236842105263158,
+       "csi": 0.6833976833976834,
+       "d_csi": -0.12631891579260002,
+       "d_csi_lo": -0.19510137212579287,
+       "d_csi_hi": -0.06683803113434449,
+       "days_decision_changed": 47
+      },
+      "250": {
+       "hits": 0,
+       "misses": 40,
+       "false_alarms": 0,
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "d_csi": -0.35714285714285715,
+       "d_csi_lo": -0.6082039128680918,
+       "d_csi_hi": -0.09995098039215713,
+       "days_decision_changed": 36
+      }
+     },
+     "inputs": {
+      "days_city_mean": 0,
+      "median_stations": 0.0,
+      "median_stations_when_city_mean": null,
+      "median_abs_rel_change_city_mean_pct": null
+     }
+    }
+   }
+  },
+  "3": {
+   "n": 919,
+   "first_target": "2024-03-15",
+   "last_target": "2026-09-30",
+   "crps_chain": 13.706290283939413,
+   "max_abs_dev_chain_vs_stored_q": 0.0,
+   "eta": 0.01,
+   "pstar": {
+    "120": 0.35,
+    "250": 0.4
+   },
+   "inputs_L0": {
+    "days_city_mean": 916,
+    "median_stations": 34.0
+   },
+   "chain_warnings": {
+    "120": {
+     "events": 208,
+     "hits": 198,
+     "misses": 10,
+     "false_alarms": 37,
+     "pod": 0.9519230769230769,
+     "far": 0.1574468085106383,
+     "csi": 0.8081632653061225
+    },
+    "250": {
+     "events": 40,
+     "hits": 12,
+     "misses": 28,
+     "false_alarms": 4,
+     "pod": 0.3,
+     "far": 0.25,
+     "csi": 0.2727272727272727
+    }
+   },
+   "variants": {
+    "L3": {
+     "label": "feed stops 3 h before issue (stamps 21-23 missing)",
+     "crps": 13.943378410338045,
+     "dcrps_pct": 1.7297760479831819,
+     "dcrps_lo": -0.19801658194523564,
+     "dcrps_hi": 3.5465920055527755,
+     "largest_compatible_loss_pct": 3.5465920055527755,
+     "mde_pct": 2.62248658661282,
+     "dm_p": 0.07647065734080988,
+     "share_days_crps_worse": 0.5266594124047879,
+     "warnings": {
+      "120": {
+       "hits": 195,
+       "misses": 13,
+       "false_alarms": 34,
+       "pod": 0.9375,
+       "far": 0.14847161572052403,
+       "csi": 0.8057851239669421,
+       "d_csi": -0.0023781413391803508,
+       "d_csi_lo": -0.02857142857142858,
+       "d_csi_hi": 0.020417311887900125,
+       "days_decision_changed": 6
+      },
+      "250": {
+       "hits": 11,
+       "misses": 29,
+       "false_alarms": 5,
+       "pod": 0.275,
+       "far": 0.3125,
+       "csi": 0.24444444444444444,
+       "d_csi": -0.02828282828282827,
+       "d_csi_lo": -0.06218907563025211,
+       "d_csi_hi": 0.0,
+       "days_decision_changed": 2
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 3.052288293838501
+     }
+    },
+    "L6": {
+     "label": "feed stops 6 h before issue (stamps 18-23 missing)",
+     "crps": 14.095221221449389,
+     "dcrps_pct": 2.837609079137272,
+     "dcrps_lo": 0.8823766577681158,
+     "dcrps_hi": 5.1084884657937994,
+     "largest_compatible_loss_pct": 5.1084884657937994,
+     "mde_pct": 3.0433257846560786,
+     "dm_p": 0.015352791362301412,
+     "share_days_crps_worse": 0.5495103373231773,
+     "warnings": {
+      "120": {
+       "hits": 193,
+       "misses": 15,
+       "false_alarms": 34,
+       "pod": 0.9278846153846154,
+       "far": 0.14977973568281938,
+       "csi": 0.7975206611570248,
+       "d_csi": -0.010642604149097679,
+       "d_csi_lo": -0.049200914668229796,
+       "d_csi_hi": 0.01672120756524336,
+       "days_decision_changed": 10
+      },
+      "250": {
+       "hits": 12,
+       "misses": 28,
+       "false_alarms": 5,
+       "pod": 0.3,
+       "far": 0.29411764705882354,
+       "csi": 0.26666666666666666,
+       "d_csi": -0.006060606060606044,
+       "d_csi_lo": -0.058868092691622034,
+       "d_csi_hi": 0.04595588235294118,
+       "days_decision_changed": 3
+      }
+     },
+     "inputs": {
+      "days_city_mean": 917,
+      "median_stations": 34.0,
+      "median_stations_when_city_mean": 34.0,
+      "median_abs_rel_change_city_mean_pct": 4.737356185913086
+     }
+    },
+    "MISS": {
+     "label": "no record of the issue day (all day-D station inputs missing)",
+     "crps": 16.473103275810317,
+     "dcrps_pct": 20.18644676680289,
+     "dcrps_lo": 9.85929210322853,
+     "dcrps_hi": 28.823515513069722,
+     "largest_compatible_loss_pct": 28.823515513069722,
+     "mde_pct": 13.582660127918407,
+     "dm_p": 0.00010253826452775365,
+     "share_days_crps_worse": 0.6147986942328618,
+     "warnings": {
+      "120": {
+       "hits": 183,
+       "misses": 25,
+       "false_alarms": 43,
+       "pod": 0.8798076923076923,
+       "far": 0.1902654867256637,
+       "csi": 0.7290836653386454,
+       "d_csi": -0.07907959996747704,
+       "d_csi_lo": -0.15146252338059032,
+       "d_csi_hi": -0.03353184621579094,
+       "days_decision_changed": 27
+      },
+      "250": {
+       "hits": 1,
+       "misses": 39,
+       "false_alarms": 0,
+       "pod": 0.025,
+       "far": 0.0,
+       "csi": 0.025,
+       "d_csi": -0.2477272727272727,
+       "d_csi_lo": -0.49450549450549447,
+       "d_csi_hi": -0.05714285714285714,
+       "days_decision_changed": 15
+      }
+     },
+     "inputs": {
+      "days_city_mean": 0,
+      "median_stations": 0.0,
+      "median_stations_when_city_mean": null,
+      "median_abs_rel_change_city_mean_pct": null
+     }
+    }
+   }
+  }
+ },
+ "seconds_scoring": 7
+}

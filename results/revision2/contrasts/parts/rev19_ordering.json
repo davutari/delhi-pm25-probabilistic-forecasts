@@ -1,0 +1,1083 @@
+{
+ "script": "src/revision2/mf_ordering.py",
+ "priority": "below normal (psutil)",
+ "inputs": [
+  "results/revision/hw/cal_<learner>_h<h>_<nwp|pp>_cqr_aci.parquet",
+  "results/revision/{cons,hw_era5d,la_era5d}/cal_log_h<h>_nwp_cqr_aci.parquet",
+  "results/main/cal_log_h<h>_nwp_cqr_aci.parquet (common days only)",
+  "results/revision/hw/smoke/test_cal_c1_h<h>_nwp.parquet"
+ ],
+ "a_compatible_gains": {
+  "1": {
+   "n": 919,
+   "rows": [
+    {
+     "key": "meteorology: ERA5 of the target day",
+     "label": "ERA5 of the target day",
+     "family": "meteorology",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 8.947140668398603,
+     "dcrps_pct": -4.7784450074600455,
+     "ci": [
+      -8.621797872198607,
+      -1.1799980703164845
+     ],
+     "largest_compatible_gain_pct": 8.621797872198607,
+     "mde_pct": 5.502295383413288,
+     "dm_p": 0.003809211449201581
+    },
+    {
+     "key": "setting: hw_era5d",
+     "label": "ERA5 of the issue day, IFS later",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.42332988727133,
+     "dcrps_pct": 0.2894844654605789,
+     "ci": [
+      -1.0736021206736233,
+      1.5124640823869484
+     ],
+     "largest_compatible_gain_pct": 1.0736021206736233,
+     "mde_pct": 1.9053631973985476,
+     "dm_p": 0.5951232122621768
+    },
+    {
+     "key": "setting: la_era5d",
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.419650726238627,
+     "dcrps_pct": 0.25032833194416626,
+     "ci": [
+      -1.3331323814191018,
+      1.848982164631168
+     ],
+     "largest_compatible_gain_pct": 1.3331323814191018,
+     "mde_pct": 2.304705753555109,
+     "dm_p": 0.7184412655567138
+    },
+    {
+     "key": "setting: cons",
+     "label": "runs up to 18 UTC of the day before",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.531140695499936,
+     "dcrps_pct": 1.4368803973016326,
+     "ci": [
+      0.3822411763623616,
+      2.6962464863635978
+     ],
+     "largest_compatible_gain_pct": -0.3822411763623616,
+     "mde_pct": 1.6412006705820559,
+     "dm_p": 0.004204459033561265
+    },
+    {
+     "key": "learner: vbox",
+     "label": "VentBox-CQR",
+     "family": "transform",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.388182249261513,
+     "dcrps_pct": -0.0845805984129121,
+     "ci": [
+      -1.0668677378372593,
+      1.057993365470737
+     ],
+     "largest_compatible_gain_pct": 1.0668677378372593,
+     "mde_pct": 1.5023048300916801,
+     "dm_p": 0.8662291138178921
+    },
+    {
+     "key": "learner: qrf",
+     "label": "QRF",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.618735353144352,
+     "dcrps_pct": 2.3691223077703825,
+     "ci": [
+      -0.38074755213075895,
+      5.7110558776095575
+     ],
+     "largest_compatible_gain_pct": 0.38074755213075895,
+     "mde_pct": 4.416222236857162,
+     "dm_p": 0.08612394326864786
+    },
+    {
+     "key": "learner: cnnbilstm",
+     "label": "CNN-BiLSTM-Att",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.916530154821162,
+     "dcrps_pct": 5.538457085809174,
+     "ci": [
+      1.6185806779866743,
+      9.735276136338618
+     ],
+     "largest_compatible_gain_pct": -1.6185806779866743,
+     "mde_pct": 5.822352200399176,
+     "dm_p": 0.03411802335897635
+    },
+    {
+     "key": "learner: tide",
+     "label": "TiDE",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 11.387091953985749,
+     "dcrps_pct": 21.189175725302974,
+     "ci": [
+      13.708361349003239,
+      27.630739192560267
+     ],
+     "largest_compatible_gain_pct": -13.708361349003239,
+     "mde_pct": 9.845141806970993,
+     "dm_p": 1.8786494763594646e-08
+    },
+    {
+     "key": "hybrid: online combination",
+     "label": "online combination of the five learners (supplementary section S2)",
+     "family": "hybrid",
+     "n": 919,
+     "crps_chain": 9.396129551864133,
+     "crps_alt": 9.339457660248843,
+     "dcrps_pct": -0.6031408071001655,
+     "ci": [
+      -2.440126153425011,
+      1.232325527509349
+     ],
+     "largest_compatible_gain_pct": 2.440126153425011,
+     "mde_pct": 2.679568109438694,
+     "dm_p": 0.6141368511158631
+    }
+   ],
+   "family_max": {
+    "meteorology setting": {
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "largest_compatible_gain_pct": 1.3331323814191018
+    },
+    "transform": {
+     "label": "VentBox-CQR",
+     "largest_compatible_gain_pct": 1.0668677378372593
+    },
+    "learner": {
+     "label": "QRF",
+     "largest_compatible_gain_pct": 0.38074755213075895
+    },
+    "hybrid": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 2.440126153425011
+    },
+    "all learner-side alternatives": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 2.440126153425011
+    }
+   }
+  },
+  "2": {
+   "n": 919,
+   "rows": [
+    {
+     "key": "meteorology: ERA5 of the target day",
+     "label": "ERA5 of the target day",
+     "family": "meteorology",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 11.520832714086675,
+     "dcrps_pct": -9.085114483623554,
+     "ci": [
+      -14.706273079693537,
+      -3.342720190076259
+     ],
+     "largest_compatible_gain_pct": 14.706273079693537,
+     "mde_pct": 8.26811215515091,
+     "dm_p": 0.000254041170499312
+    },
+    {
+     "key": "setting: hw_era5d",
+     "label": "ERA5 of the issue day, IFS later",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 12.684381753896773,
+     "dcrps_pct": 0.09685442194709101,
+     "ci": [
+      -1.4353123407265547,
+      1.8601386508210067
+     ],
+     "largest_compatible_gain_pct": 1.4353123407265547,
+     "mde_pct": 2.2860099396699445,
+     "dm_p": 0.8952125540928395
+    },
+    {
+     "key": "setting: la_era5d",
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 12.59693109840227,
+     "dcrps_pct": -0.5932490219553205,
+     "ci": [
+      -2.6079730976378315,
+      1.2882405158623473
+     ],
+     "largest_compatible_gain_pct": 2.6079730976378315,
+     "mde_pct": 2.750195385684601,
+     "dm_p": 0.536050409036678
+    },
+    {
+     "key": "setting: cons",
+     "label": "runs up to 18 UTC of the day before",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 12.73465074844413,
+     "dcrps_pct": 0.49354448747579827,
+     "ci": [
+      -0.8265387588907228,
+      2.0401232820566957
+     ],
+     "largest_compatible_gain_pct": 0.8265387588907228,
+     "mde_pct": 2.0818431771834023,
+     "dm_p": 0.4430051898229779
+    },
+    {
+     "key": "learner: vbox",
+     "label": "VentBox-CQR",
+     "family": "transform",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 12.671684259488181,
+     "dcrps_pct": -0.0033459089795480437,
+     "ci": [
+      -2.424074696263721,
+      2.214454881064407
+     ],
+     "largest_compatible_gain_pct": 2.424074696263721,
+     "mde_pct": 3.4457182634365067,
+     "dm_p": 0.9979214862172489
+    },
+    {
+     "key": "learner: qrf",
+     "label": "QRF",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 13.091327218350374,
+     "dcrps_pct": 3.3082021804273234,
+     "ci": [
+      -0.04947506346967686,
+      6.990242416604305
+     ],
+     "largest_compatible_gain_pct": 0.04947506346967686,
+     "mde_pct": 5.081580695869923,
+     "dm_p": 0.026055173410048066
+    },
+    {
+     "key": "learner: cnnbilstm",
+     "label": "CNN-BiLSTM-Att",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 13.07181129091325,
+     "dcrps_pct": 3.154195230346124,
+     "ci": [
+      -2.290379079333539,
+      8.390986248913615
+     ],
+     "largest_compatible_gain_pct": 2.290379079333539,
+     "mde_pct": 7.783604108686138,
+     "dm_p": 0.293002384755919
+    },
+    {
+     "key": "learner: tide",
+     "label": "TiDE",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 14.487008104731755,
+     "dcrps_pct": 14.32200397338368,
+     "ci": [
+      7.199031933638875,
+      20.920655198483598
+     ],
+     "largest_compatible_gain_pct": -7.199031933638875,
+     "mde_pct": 9.771538134794413,
+     "dm_p": 3.324040592525253e-05
+    },
+    {
+     "key": "hybrid: online combination",
+     "label": "online combination of the five learners (supplementary section S2)",
+     "family": "hybrid",
+     "n": 919,
+     "crps_chain": 12.672108256696239,
+     "crps_alt": 12.512627316774045,
+     "dcrps_pct": -1.2585193930766774,
+     "ci": [
+      -3.889491560024409,
+      0.8550173523017124
+     ],
+     "largest_compatible_gain_pct": 3.889491560024409,
+     "mde_pct": 3.562072182896229,
+     "dm_p": 0.3822227991927879
+    }
+   ],
+   "family_max": {
+    "meteorology setting": {
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "largest_compatible_gain_pct": 2.6079730976378315
+    },
+    "transform": {
+     "label": "VentBox-CQR",
+     "largest_compatible_gain_pct": 2.424074696263721
+    },
+    "learner": {
+     "label": "CNN-BiLSTM-Att",
+     "largest_compatible_gain_pct": 2.290379079333539
+    },
+    "hybrid": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 3.889491560024409
+    },
+    "all learner-side alternatives": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 3.889491560024409
+    }
+   }
+  },
+  "3": {
+   "n": 919,
+   "rows": [
+    {
+     "key": "meteorology: ERA5 of the target day",
+     "label": "ERA5 of the target day",
+     "family": "meteorology",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 12.114602119906996,
+     "dcrps_pct": -11.612829810685586,
+     "ci": [
+      -16.773812486674224,
+      -6.451844178986211
+     ],
+     "largest_compatible_gain_pct": 16.773812486674224,
+     "mde_pct": 7.571140055317495,
+     "dm_p": 3.4900901123352463e-06
+    },
+    {
+     "key": "setting: hw_era5d",
+     "label": "ERA5 of the issue day, IFS later",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 13.636241168312063,
+     "dcrps_pct": -0.5110727569328675,
+     "ci": [
+      -1.834854478563834,
+      0.9453491880196373
+     ],
+     "largest_compatible_gain_pct": 1.834854478563834,
+     "mde_pct": 1.9923096560892362,
+     "dm_p": 0.47903391647273863
+    },
+    {
+     "key": "setting: la_era5d",
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 13.347090675126951,
+     "dcrps_pct": -2.620691677844894,
+     "ci": [
+      -4.162060574017557,
+      -0.9715441392779104
+     ],
+     "largest_compatible_gain_pct": 4.162060574017557,
+     "mde_pct": 2.264977751123495,
+     "dm_p": 0.005354178679411913
+    },
+    {
+     "key": "setting: cons",
+     "label": "runs up to 18 UTC of the day before",
+     "family": "meteorology setting",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 13.830257384955003,
+     "dcrps_pct": 0.9044540750814892,
+     "ci": [
+      -0.415193700884163,
+      2.2333031664554497
+     ],
+     "largest_compatible_gain_pct": 0.415193700884163,
+     "mde_pct": 1.9090753503342812,
+     "dm_p": 0.14213350636686167
+    },
+    {
+     "key": "learner: vbox",
+     "label": "VentBox-CQR",
+     "family": "transform",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 14.085056265490765,
+     "dcrps_pct": 2.7634463717376136,
+     "ci": [
+      -0.8597375441227344,
+      6.281598242263201
+     ],
+     "largest_compatible_gain_pct": 0.8597375441227344,
+     "mde_pct": 5.205285727294571,
+     "dm_p": 0.09809740667259614
+    },
+    {
+     "key": "learner: qrf",
+     "label": "QRF",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 13.90940193365305,
+     "dcrps_pct": 1.481886385783294,
+     "ci": [
+      -2.148846886328165,
+      5.352541506110932
+     ],
+     "largest_compatible_gain_pct": 2.148846886328165,
+     "mde_pct": 5.434554450577791,
+     "dm_p": 0.32973668019158275
+    },
+    {
+     "key": "learner: cnnbilstm",
+     "label": "CNN-BiLSTM-Att",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 14.516393411189307,
+     "dcrps_pct": 5.9104477613402455,
+     "ci": [
+      0.4439568482636484,
+      10.98466430112777
+     ],
+     "largest_compatible_gain_pct": -0.4439568482636484,
+     "mde_pct": 7.627514661403217,
+     "dm_p": 0.051785053878255445
+    },
+    {
+     "key": "learner: tide",
+     "label": "TiDE",
+     "family": "learner",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 15.908288770936185,
+     "dcrps_pct": 16.065605217605825,
+     "ci": [
+      8.114070742588495,
+      23.710825900667206
+     ],
+     "largest_compatible_gain_pct": -8.114070742588495,
+     "mde_pct": 11.241243884024366,
+     "dm_p": 0.00026472738715591125
+    },
+    {
+     "key": "hybrid: online combination",
+     "label": "online combination of the five learners (supplementary section S2)",
+     "family": "hybrid",
+     "n": 919,
+     "crps_chain": 13.706290283939413,
+     "crps_alt": 13.542482564960144,
+     "dcrps_pct": -1.1951280440281877,
+     "ci": [
+      -4.429736937918087,
+      1.7418134879710139
+     ],
+     "largest_compatible_gain_pct": 4.429736937918087,
+     "mde_pct": 4.4714660325805085,
+     "dm_p": 0.435102014112303
+    }
+   ],
+   "family_max": {
+    "meteorology setting": {
+     "label": "ERA5 of the issue day, runs disseminated after issue",
+     "largest_compatible_gain_pct": 4.162060574017557
+    },
+    "transform": {
+     "label": "VentBox-CQR",
+     "largest_compatible_gain_pct": 0.8597375441227344
+    },
+    "learner": {
+     "label": "QRF",
+     "largest_compatible_gain_pct": 2.148846886328165
+    },
+    "hybrid": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 4.429736937918087
+    },
+    "all learner-side alternatives": {
+     "label": "online combination of the five learners (supplementary section S2)",
+     "largest_compatible_gain_pct": 4.429736937918087
+    }
+   }
+  }
+ },
+ "b_direct": {
+  "1": {
+   "n": 919,
+   "crps_means": {
+    "chain": 9.396129551864133,
+    "meteorology: ERA5 of the target day": 8.947140668398603,
+    "learner: qrf": 9.618735353144352,
+    "learner: vbox": 9.388182249261513,
+    "learner: cnnbilstm": 9.916530154821162,
+    "learner: tide": 11.387091953985749,
+    "setting: first": 9.416602218975534,
+    "setting: cons": 9.531140695499936,
+    "setting: hw_era5d": 9.42332988727133,
+    "setting: la_era5d": 9.419650726238627,
+    "hybrid: online combination": 9.339457660248843
+   },
+   "best_alternative": "hybrid: online combination",
+   "best_alternative_label": "online combination of the five learners (supplementary section S2)",
+   "best_alternative_beats_chain": true,
+   "vs_best": {
+    "mean_d": -0.392316991850239,
+    "mean_d_ci": [
+     -0.704855772603003,
+     -0.057301211339749476
+    ],
+    "rel_pct": -4.200639974203662,
+    "rel_pct_ci": [
+     -8.24963585234765,
+     -0.5623515958040908
+    ],
+    "mde_rel_pct": 5.653307690948624,
+    "dm_p_lag_h6": 0.03063241583033063,
+    "dm_stat_lag_h6": -2.1651604257876693,
+    "lag_auto": 4,
+    "lag1_autocorr": 0.12214141974971135,
+    "dm_p_lag_auto": 0.026733156810570695,
+    "dm_p_lag30": 0.031057718787293142,
+    "p_month_bootstrap": 0.027
+   },
+   "vs_chain_reference": {
+    "mean_d": -0.44898888346552956,
+    "mean_d_ci": [
+     -0.798274493950373,
+     -0.12200903937379169
+    ],
+    "rel_pct": -4.7784450074600455,
+    "rel_pct_ci": [
+     -8.621797872198607,
+     -1.1799980703164845
+    ],
+    "mde_rel_pct": 5.502295383413288,
+    "dm_p_lag_h6": 0.003809211449201581,
+    "dm_stat_lag_h6": -2.9009469030529678,
+    "lag_auto": 3,
+    "lag1_autocorr": 0.09942583954398816,
+    "dm_p_lag_auto": 0.001530794609978905,
+    "dm_p_lag30": 0.011194906135665907,
+    "p_month_bootstrap": 0.01
+   },
+   "vs_each_alternative": {
+    "learner: vbox": {
+     "mean_d": -0.4410415808629104,
+     "mean_d_ci": [
+      -0.7788920332787698,
+      -0.11926179222869973
+     ],
+     "rel_pct": -4.697837868428718,
+     "rel_pct_ci": [
+      -8.71540162511923,
+      -1.1226043927026597
+     ],
+     "mde_rel_pct": 5.615597302932788,
+     "dm_p_lag_h6": 0.005648803966960121,
+     "dm_stat_lag_h6": -2.77404051276135,
+     "lag_auto": 3,
+     "lag1_autocorr": 0.09562314979709292,
+     "dm_p_lag_auto": 0.002718124323185685,
+     "dm_p_lag30": 0.010904682994442038,
+     "p_month_bootstrap": 0.016
+    },
+    "learner: qrf": {
+     "mean_d": -0.6715946847457481,
+     "mean_d_ci": [
+      -1.0202094324294662,
+      -0.24229186221521679
+     ],
+     "rel_pct": -6.982151604017306,
+     "rel_pct_ci": [
+      -11.940314839844532,
+      -2.1783049830206287
+     ],
+     "mde_rel_pct": 7.149418122218109,
+     "dm_p_lag_h6": 0.001384861546505687,
+     "dm_stat_lag_h6": -3.207591199579291,
+     "lag_auto": 5,
+     "lag1_autocorr": 0.15534521466099863,
+     "dm_p_lag_auto": 0.0009951966932567474,
+     "dm_p_lag30": 0.002588072235872589,
+     "p_month_bootstrap": 0.007
+    },
+    "learner: cnnbilstm": {
+     "mean_d": -0.9693894864225584,
+     "mean_d_ci": [
+      -1.4381643669364585,
+      -0.5662976720764257
+     ],
+     "rel_pct": -9.77549073403731,
+     "rel_pct_ci": [
+      -14.802201800764765,
+      -5.37062915965146
+     ],
+     "mde_rel_pct": 6.706869384463154,
+     "dm_p_lag_h6": 0.0004533222648289262,
+     "dm_stat_lag_h6": -3.5196640480000156,
+     "lag_auto": 3,
+     "lag1_autocorr": 0.09574139913806495,
+     "dm_p_lag_auto": 0.0005852218735818623,
+     "dm_p_lag30": 0.00028640481366064556,
+     "p_month_bootstrap": 0.0
+    },
+    "learner: tide": {
+     "mean_d": -2.4399512855871435,
+     "mean_d_ci": [
+      -3.0428553557295017,
+      -1.8377277362632565
+     ],
+     "rel_pct": -21.427343306322413,
+     "rel_pct_ci": [
+      -25.475491764508508,
+      -17.817599075357766
+     ],
+     "mde_rel_pct": 5.536333674569396,
+     "dm_p_lag_h6": 1.0765176984190551e-12,
+     "dm_stat_lag_h6": -7.221815450445326,
+     "lag_auto": 3,
+     "lag1_autocorr": 0.07245756723890005,
+     "dm_p_lag_auto": 1.265772999469519e-12,
+     "dm_p_lag30": 2.493337604079914e-12,
+     "p_month_bootstrap": 0.0
+    },
+    "hybrid: online combination": {
+     "mean_d": -0.392316991850239,
+     "mean_d_ci": [
+      -0.704855772603003,
+      -0.057301211339749476
+     ],
+     "rel_pct": -4.200639974203662,
+     "rel_pct_ci": [
+      -8.24963585234765,
+      -0.5623515958040908
+     ],
+     "mde_rel_pct": 5.653307690948624,
+     "dm_p_lag_h6": 0.03063241583033063,
+     "dm_stat_lag_h6": -2.1651604257876693,
+     "lag_auto": 4,
+     "lag1_autocorr": 0.12214141974971135,
+     "dm_p_lag_auto": 0.026733156810570695,
+     "dm_p_lag30": 0.031057718787293142,
+     "p_month_bootstrap": 0.027
+    }
+   },
+   "max_p_over_alternatives_lag_h6": 0.03063241583033063,
+   "best_any_ifs_row": "hybrid: online combination",
+   "best_any_ifs_row_label": "online combination of the five learners (supplementary section S2)",
+   "best_any_ifs_row_available_at_issue": true,
+   "vs_best_any_ifs_row": {
+    "mean_d": -0.392316991850239,
+    "mean_d_ci": [
+     -0.704855772603003,
+     -0.057301211339749476
+    ],
+    "rel_pct": -4.200639974203662,
+    "rel_pct_ci": [
+     -8.24963585234765,
+     -0.5623515958040908
+    ],
+    "mde_rel_pct": 5.653307690948624,
+    "dm_p_lag_h6": 0.03063241583033063,
+    "dm_stat_lag_h6": -2.1651604257876693,
+    "lag_auto": 4,
+    "lag1_autocorr": 0.12214141974971135,
+    "dm_p_lag_auto": 0.026733156810570695,
+    "dm_p_lag30": 0.031057718787293142,
+    "p_month_bootstrap": 0.027
+   }
+  },
+  "2": {
+   "n": 919,
+   "crps_means": {
+    "chain": 12.672108256696239,
+    "meteorology: ERA5 of the target day": 11.520832714086675,
+    "learner: qrf": 13.091327218350374,
+    "learner: vbox": 12.671684259488181,
+    "learner: cnnbilstm": 13.07181129091325,
+    "learner: tide": 14.487008104731755,
+    "setting: first": 12.602513756140418,
+    "setting: cons": 12.73465074844413,
+    "setting: hw_era5d": 12.684381753896773,
+    "setting: la_era5d": 12.59693109840227,
+    "hybrid: online combination": 12.512627316774045
+   },
+   "best_alternative": "hybrid: online combination",
+   "best_alternative_label": "online combination of the five learners (supplementary section S2)",
+   "best_alternative_beats_chain": true,
+   "vs_best": {
+    "mean_d": -0.9917946026873734,
+    "mean_d_ci": [
+     -1.5844652197989526,
+     -0.4004828689671515
+    ],
+    "rel_pct": -7.92634973917751,
+    "rel_pct_ci": [
+     -12.982450908191304,
+     -2.961155109180444
+    ],
+    "mde_rel_pct": 7.325735808695863,
+    "dm_p_lag_h6": 0.00212333599070473,
+    "dm_stat_lag_h6": -3.081173878421505,
+    "lag_auto": 8,
+    "lag1_autocorr": 0.3212109395663125,
+    "dm_p_lag_auto": 0.00212333599070473,
+    "dm_p_lag30": 0.003616731982188515,
+    "p_month_bootstrap": 0.003
+   },
+   "vs_chain_reference": {
+    "mean_d": -1.1512755426095662,
+    "mean_d_ci": [
+     -1.9437089849133713,
+     -0.43247676868083446
+    ],
+    "rel_pct": -9.085114483623554,
+    "rel_pct_ci": [
+     -14.706273079693537,
+     -3.342720190076259
+    ],
+    "mde_rel_pct": 8.26811215515091,
+    "dm_p_lag_h6": 0.000254041170499312,
+    "dm_stat_lag_h6": -3.6725294672538826,
+    "lag_auto": 8,
+    "lag1_autocorr": 0.3213443113191739,
+    "dm_p_lag_auto": 0.000254041170499312,
+    "dm_p_lag30": 0.002829403935805886,
+    "p_month_bootstrap": 0.003
+   },
+   "vs_each_alternative": {
+    "learner: vbox": {
+     "mean_d": -1.1508515454015074,
+     "mean_d_ci": [
+      -1.871427463721553,
+      -0.5058221451736414
+     ],
+     "rel_pct": -9.082072452521723,
+     "rel_pct_ci": [
+      -14.156630180916162,
+      -4.034452032424645
+     ],
+     "mde_rel_pct": 7.403301920596115,
+     "dm_p_lag_h6": 6.651532134201365e-05,
+     "dm_stat_lag_h6": -4.006857941517312,
+     "lag_auto": 6,
+     "lag1_autocorr": 0.2150182801154575,
+     "dm_p_lag_auto": 3.756987808332315e-05,
+     "dm_p_lag30": 0.0012642523146650976,
+     "p_month_bootstrap": 0.001
+    },
+    "learner: qrf": {
+     "mean_d": -1.5704945042637022,
+     "mean_d_ci": [
+      -2.4477230426540872,
+      -0.7701596546571414
+     ],
+     "rel_pct": -11.996449848586083,
+     "rel_pct_ci": [
+      -18.398027413888446,
+      -5.735677470211761
+     ],
+     "mde_rel_pct": 9.272810157992593,
+     "dm_p_lag_h6": 3.499078827248566e-05,
+     "dm_stat_lag_h6": -4.158803950761662,
+     "lag_auto": 9,
+     "lag1_autocorr": 0.34510312834932216,
+     "dm_p_lag_auto": 4.032956324429378e-05,
+     "dm_p_lag30": 0.00034024334483992864,
+     "p_month_bootstrap": 0.001
+    },
+    "learner: cnnbilstm": {
+     "mean_d": -1.5509785768265765,
+     "mean_d_ci": [
+      -2.0194213726237455,
+      -1.0870723917294949
+     ],
+     "rel_pct": -11.865062479173986,
+     "rel_pct_ci": [
+      -16.24718687206948,
+      -8.156910788426579
+     ],
+     "mde_rel_pct": 5.698872513624655,
+     "dm_p_lag_h6": 0.00013443385346278587,
+     "dm_stat_lag_h6": -3.834451237596234,
+     "lag_auto": 7,
+     "lag1_autocorr": 0.2756475115301755,
+     "dm_p_lag_auto": 0.00014107194254098237,
+     "dm_p_lag30": 9.550290339612762e-07,
+     "p_month_bootstrap": 0.0
+    },
+    "learner: tide": {
+     "mean_d": -2.9661753906450836,
+     "mean_d_ci": [
+      -3.7426893877798384,
+      -2.223356109065036
+     ],
+     "rel_pct": -20.474727212144444,
+     "rel_pct_ci": [
+      -25.743238128891885,
+      -15.304725136882482
+     ],
+     "mde_rel_pct": 7.537483387335691,
+     "dm_p_lag_h6": 1.4070306657111826e-09,
+     "dm_stat_lag_h6": -6.117318842874695,
+     "lag_auto": 8,
+     "lag1_autocorr": 0.283920380233883,
+     "dm_p_lag_auto": 1.4070306657111826e-09,
+     "dm_p_lag30": 5.972757477971695e-09,
+     "p_month_bootstrap": 0.0
+    },
+    "hybrid: online combination": {
+     "mean_d": -0.9917946026873734,
+     "mean_d_ci": [
+      -1.5844652197989526,
+      -0.4004828689671515
+     ],
+     "rel_pct": -7.92634973917751,
+     "rel_pct_ci": [
+      -12.982450908191304,
+      -2.961155109180444
+     ],
+     "mde_rel_pct": 7.325735808695863,
+     "dm_p_lag_h6": 0.00212333599070473,
+     "dm_stat_lag_h6": -3.081173878421505,
+     "lag_auto": 8,
+     "lag1_autocorr": 0.3212109395663125,
+     "dm_p_lag_auto": 0.00212333599070473,
+     "dm_p_lag30": 0.003616731982188515,
+     "p_month_bootstrap": 0.003
+    }
+   },
+   "max_p_over_alternatives_lag_h6": 0.00212333599070473,
+   "best_any_ifs_row": "hybrid: online combination",
+   "best_any_ifs_row_label": "online combination of the five learners (supplementary section S2)",
+   "best_any_ifs_row_available_at_issue": true,
+   "vs_best_any_ifs_row": {
+    "mean_d": -0.9917946026873734,
+    "mean_d_ci": [
+     -1.5844652197989526,
+     -0.4004828689671515
+    ],
+    "rel_pct": -7.92634973917751,
+    "rel_pct_ci": [
+     -12.982450908191304,
+     -2.961155109180444
+    ],
+    "mde_rel_pct": 7.325735808695863,
+    "dm_p_lag_h6": 0.00212333599070473,
+    "dm_stat_lag_h6": -3.081173878421505,
+    "lag_auto": 8,
+    "lag1_autocorr": 0.3212109395663125,
+    "dm_p_lag_auto": 0.00212333599070473,
+    "dm_p_lag30": 0.003616731982188515,
+    "p_month_bootstrap": 0.003
+   }
+  },
+  "3": {
+   "n": 919,
+   "crps_means": {
+    "chain": 13.706290283939413,
+    "meteorology: ERA5 of the target day": 12.114602119906996,
+    "learner: qrf": 13.90940193365305,
+    "learner: vbox": 14.085056265490765,
+    "learner: cnnbilstm": 14.516393411189307,
+    "learner: tide": 15.908288770936185,
+    "setting: first": 13.341862172631135,
+    "setting: cons": 13.830257384955003,
+    "setting: hw_era5d": 13.636241168312063,
+    "setting: la_era5d": 13.347090675126951,
+    "hybrid: online combination": 13.542482564960144
+   },
+   "best_alternative": "hybrid: online combination",
+   "best_alternative_label": "online combination of the five learners (supplementary section S2)",
+   "best_alternative_beats_chain": true,
+   "vs_best": {
+    "mean_d": -1.4278804450531477,
+    "mean_d_ci": [
+     -2.2511972801703255,
+     -0.6304002740723089
+    ],
+    "rel_pct": -10.543712633218737,
+    "rel_pct_ci": [
+     -16.563786028758802,
+     -4.4101041592018015
+    ],
+    "mde_rel_pct": 8.889850748718782,
+    "dm_p_lag_h6": 0.0003028122857871238,
+    "dm_stat_lag_h6": -3.626756505796037,
+    "lag_auto": 10,
+    "lag1_autocorr": 0.37928510663832776,
+    "dm_p_lag_auto": 0.0003236187324400542,
+    "dm_p_lag30": 0.0010055196543947939,
+    "p_month_bootstrap": 0.001
+   },
+   "vs_chain_reference": {
+    "mean_d": -1.5916881640324183,
+    "mean_d_ci": [
+     -2.385676779379886,
+     -0.8706667971693648
+    ],
+    "rel_pct": -11.612829810685586,
+    "rel_pct_ci": [
+     -16.773812486674224,
+     -6.451844178986211
+    ],
+    "mde_rel_pct": 7.571140055317495,
+    "dm_p_lag_h6": 3.4900901123352463e-06,
+    "dm_stat_lag_h6": -4.668260347540672,
+    "lag_auto": 9,
+    "lag1_autocorr": 0.33224248357418035,
+    "dm_p_lag_auto": 3.4900901123352463e-06,
+    "dm_p_lag30": 7.73561216146199e-05,
+    "p_month_bootstrap": 0.0
+   },
+   "vs_each_alternative": {
+    "learner: vbox": {
+     "mean_d": -1.9704541455837672,
+     "mean_d_ci": [
+      -2.8509522035960635,
+      -1.126448873155133
+     ],
+     "rel_pct": -13.98967890821635,
+     "rel_pct_ci": [
+      -19.10992525211976,
+      -8.866429506428378
+     ],
+     "mde_rel_pct": 7.559167088572884,
+     "dm_p_lag_h6": 4.3635792722747686e-07,
+     "dm_stat_lag_h6": -5.089099961015649,
+     "lag_auto": 8,
+     "lag1_autocorr": 0.3196952279728471,
+     "dm_p_lag_auto": 3.2251933208640595e-07,
+     "dm_p_lag30": 1.395110562764473e-05,
+     "p_month_bootstrap": 0.0
+    },
+    "learner: qrf": {
+     "mean_d": -1.7947998137460548,
+     "mean_d_ci": [
+      -2.7214432726373174,
+      -0.9653070541712346
+     ],
+     "rel_pct": -12.903500972271374,
+     "rel_pct_ci": [
+      -19.38089674726103,
+      -6.609231602948541
+     ],
+     "mde_rel_pct": 9.143256863673978,
+     "dm_p_lag_h6": 5.1903361156152686e-06,
+     "dm_stat_lag_h6": -4.584095670870305,
+     "lag_auto": 10,
+     "lag1_autocorr": 0.3687667880013463,
+     "dm_p_lag_auto": 6.3033395562025995e-06,
+     "dm_p_lag30": 6.921713869986153e-05,
+     "p_month_bootstrap": 0.001
+    },
+    "learner: cnnbilstm": {
+     "mean_d": -2.401791291282311,
+     "mean_d_ci": [
+      -3.2420256158514897,
+      -1.584454408595443
+     ],
+     "rel_pct": -16.545372002876405,
+     "rel_pct_ci": [
+      -22.236154310831985,
+      -10.973812939604876
+     ],
+     "mde_rel_pct": 8.007366365980365,
+     "dm_p_lag_h6": 2.191802709492013e-06,
+     "dm_stat_lag_h6": -4.76525103524468,
+     "lag_auto": 10,
+     "lag1_autocorr": 0.3755546944679328,
+     "dm_p_lag_auto": 1.7876970294655075e-06,
+     "dm_p_lag30": 1.08906195610671e-06,
+     "p_month_bootstrap": 0.0
+    },
+    "learner: tide": {
+     "mean_d": -3.7936866510291893,
+     "mean_d_ci": [
+      -5.029700981285167,
+      -2.6456686320753833
+     ],
+     "rel_pct": -23.847232758058208,
+     "rel_pct_ci": [
+      -29.599773774992677,
+      -18.279329002579114
+     ],
+     "mde_rel_pct": 8.024738160592431,
+     "dm_p_lag_h6": 1.7280831359262106e-08,
+     "dm_stat_lag_h6": -5.6879397146563235,
+     "lag_auto": 10,
+     "lag1_autocorr": 0.401110200465034,
+     "dm_p_lag_auto": 1.354025223403655e-08,
+     "dm_p_lag30": 6.548960028071004e-08,
+     "p_month_bootstrap": 0.0
+    },
+    "hybrid: online combination": {
+     "mean_d": -1.4278804450531477,
+     "mean_d_ci": [
+      -2.2511972801703255,
+      -0.6304002740723089
+     ],
+     "rel_pct": -10.543712633218737,
+     "rel_pct_ci": [
+      -16.563786028758802,
+      -4.4101041592018015
+     ],
+     "mde_rel_pct": 8.889850748718782,
+     "dm_p_lag_h6": 0.0003028122857871238,
+     "dm_stat_lag_h6": -3.626756505796037,
+     "lag_auto": 10,
+     "lag1_autocorr": 0.37928510663832776,
+     "dm_p_lag_auto": 0.0003236187324400542,
+     "dm_p_lag30": 0.0010055196543947939,
+     "p_month_bootstrap": 0.001
+    }
+   },
+   "max_p_over_alternatives_lag_h6": 0.0003028122857871238,
+   "best_any_ifs_row": "setting: la_era5d",
+   "best_any_ifs_row_label": "ERA5 of the issue day, runs disseminated after issue",
+   "best_any_ifs_row_available_at_issue": false,
+   "vs_best_any_ifs_row": {
+    "mean_d": -1.2324885552199552,
+    "mean_d_ci": [
+     -1.9737544786798962,
+     -0.5497313953223087
+    ],
+    "rel_pct": -9.234136376377261,
+    "rel_pct_ci": [
+     -14.331160916127217,
+     -3.971447153096014
+    ],
+    "mde_rel_pct": 7.55174259480987,
+    "dm_p_lag_h6": 0.000151832198063956,
+    "dm_stat_lag_h6": -3.803947163299368,
+    "lag_auto": 8,
+    "lag1_autocorr": 0.3009976846934994,
+    "dm_p_lag_auto": 0.00012722379982221197,
+    "dm_p_lag30": 0.0009078702754451493,
+    "p_month_bootstrap": 0.003
+   }
+  }
+ },
+ "seconds": 10.0
+}

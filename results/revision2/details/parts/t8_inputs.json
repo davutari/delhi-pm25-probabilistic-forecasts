@@ -1,0 +1,2206 @@
+{
+ "script": "src/revision2/sf_t8_inputs.py",
+ "written": "2026-12-19 11:25:03",
+ "A_runs": {
+  "hourly": [
+   {
+    "lead": 0,
+    "ist_hour": 0,
+    "series": 0,
+    "utc_value_time_h_after_D00": -5.0,
+    "nodes_utc_h_after_D00": [
+     -9.0,
+     -6.0,
+     -3.0,
+     0.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 1,
+    "series": 0,
+    "utc_value_time_h_after_D00": -4.0,
+    "nodes_utc_h_after_D00": [
+     -9.0,
+     -6.0,
+     -3.0,
+     0.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 2,
+    "series": 0,
+    "utc_value_time_h_after_D00": -3.0,
+    "nodes_utc_h_after_D00": [
+     -3.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 3,
+    "series": 0,
+    "utc_value_time_h_after_D00": -2.0,
+    "nodes_utc_h_after_D00": [
+     -6.0,
+     -3.0,
+     0.0,
+     3.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 4,
+    "series": 0,
+    "utc_value_time_h_after_D00": -1.0,
+    "nodes_utc_h_after_D00": [
+     -6.0,
+     -3.0,
+     0.0,
+     3.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 5,
+    "series": 0,
+    "utc_value_time_h_after_D00": 0.0,
+    "nodes_utc_h_after_D00": [
+     0.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 6,
+    "series": 0,
+    "utc_value_time_h_after_D00": 1.0,
+    "nodes_utc_h_after_D00": [
+     -3.0,
+     0.0,
+     3.0,
+     6.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 7,
+    "series": 0,
+    "utc_value_time_h_after_D00": 2.0,
+    "nodes_utc_h_after_D00": [
+     -3.0,
+     0.0,
+     3.0,
+     6.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 8,
+    "series": 0,
+    "utc_value_time_h_after_D00": 3.0,
+    "nodes_utc_h_after_D00": [
+     3.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 9,
+    "series": 0,
+    "utc_value_time_h_after_D00": 4.0,
+    "nodes_utc_h_after_D00": [
+     0.0,
+     3.0,
+     6.0,
+     9.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 10,
+    "series": 0,
+    "utc_value_time_h_after_D00": 5.0,
+    "nodes_utc_h_after_D00": [
+     0.0,
+     3.0,
+     6.0,
+     9.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 11,
+    "series": 0,
+    "utc_value_time_h_after_D00": 6.0,
+    "nodes_utc_h_after_D00": [
+     6.0
+    ],
+    "runs_h_after_D00": [
+     6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 12,
+    "series": 1,
+    "utc_value_time_h_after_D00": 7.0,
+    "nodes_utc_h_after_D00": [
+     3.0,
+     6.0,
+     9.0,
+     12.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 13,
+    "series": 1,
+    "utc_value_time_h_after_D00": 8.0,
+    "nodes_utc_h_after_D00": [
+     3.0,
+     6.0,
+     9.0,
+     12.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 14,
+    "series": 1,
+    "utc_value_time_h_after_D00": 9.0,
+    "nodes_utc_h_after_D00": [
+     9.0
+    ],
+    "runs_h_after_D00": [
+     -18.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 15,
+    "series": 1,
+    "utc_value_time_h_after_D00": 10.0,
+    "nodes_utc_h_after_D00": [
+     6.0,
+     9.0,
+     12.0,
+     15.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 16,
+    "series": 1,
+    "utc_value_time_h_after_D00": 11.0,
+    "nodes_utc_h_after_D00": [
+     6.0,
+     9.0,
+     12.0,
+     15.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 17,
+    "series": 1,
+    "utc_value_time_h_after_D00": 12.0,
+    "nodes_utc_h_after_D00": [
+     12.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 18,
+    "series": 1,
+    "utc_value_time_h_after_D00": 13.0,
+    "nodes_utc_h_after_D00": [
+     9.0,
+     12.0,
+     15.0,
+     18.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 19,
+    "series": 1,
+    "utc_value_time_h_after_D00": 14.0,
+    "nodes_utc_h_after_D00": [
+     9.0,
+     12.0,
+     15.0,
+     18.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 20,
+    "series": 1,
+    "utc_value_time_h_after_D00": 15.0,
+    "nodes_utc_h_after_D00": [
+     15.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 21,
+    "series": 1,
+    "utc_value_time_h_after_D00": 16.0,
+    "nodes_utc_h_after_D00": [
+     12.0,
+     15.0,
+     18.0,
+     21.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 22,
+    "series": 1,
+    "utc_value_time_h_after_D00": 17.0,
+    "nodes_utc_h_after_D00": [
+     12.0,
+     15.0,
+     18.0,
+     21.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 0,
+    "ist_hour": 23,
+    "series": 1,
+    "utc_value_time_h_after_D00": 18.0,
+    "nodes_utc_h_after_D00": [
+     18.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 0,
+    "series": 1,
+    "utc_value_time_h_after_D00": 19.0,
+    "nodes_utc_h_after_D00": [
+     15.0,
+     18.0,
+     21.0,
+     24.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 1,
+    "series": 1,
+    "utc_value_time_h_after_D00": 20.0,
+    "nodes_utc_h_after_D00": [
+     15.0,
+     18.0,
+     21.0,
+     24.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 2,
+    "series": 1,
+    "utc_value_time_h_after_D00": 21.0,
+    "nodes_utc_h_after_D00": [
+     21.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 3,
+    "series": 1,
+    "utc_value_time_h_after_D00": 22.0,
+    "nodes_utc_h_after_D00": [
+     18.0,
+     21.0,
+     24.0,
+     27.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 4,
+    "series": 1,
+    "utc_value_time_h_after_D00": 23.0,
+    "nodes_utc_h_after_D00": [
+     18.0,
+     21.0,
+     24.0,
+     27.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 5,
+    "series": 1,
+    "utc_value_time_h_after_D00": 24.0,
+    "nodes_utc_h_after_D00": [
+     24.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 6,
+    "series": 1,
+    "utc_value_time_h_after_D00": 25.0,
+    "nodes_utc_h_after_D00": [
+     21.0,
+     24.0,
+     27.0,
+     30.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 7,
+    "series": 1,
+    "utc_value_time_h_after_D00": 26.0,
+    "nodes_utc_h_after_D00": [
+     21.0,
+     24.0,
+     27.0,
+     30.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 8,
+    "series": 1,
+    "utc_value_time_h_after_D00": 27.0,
+    "nodes_utc_h_after_D00": [
+     27.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 9,
+    "series": 1,
+    "utc_value_time_h_after_D00": 28.0,
+    "nodes_utc_h_after_D00": [
+     24.0,
+     27.0,
+     30.0,
+     33.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 10,
+    "series": 1,
+    "utc_value_time_h_after_D00": 29.0,
+    "nodes_utc_h_after_D00": [
+     24.0,
+     27.0,
+     30.0,
+     33.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 11,
+    "series": 1,
+    "utc_value_time_h_after_D00": 30.0,
+    "nodes_utc_h_after_D00": [
+     30.0
+    ],
+    "runs_h_after_D00": [
+     6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 12,
+    "series": 2,
+    "utc_value_time_h_after_D00": 31.0,
+    "nodes_utc_h_after_D00": [
+     27.0,
+     30.0,
+     33.0,
+     36.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 13,
+    "series": 2,
+    "utc_value_time_h_after_D00": 32.0,
+    "nodes_utc_h_after_D00": [
+     27.0,
+     30.0,
+     33.0,
+     36.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 14,
+    "series": 2,
+    "utc_value_time_h_after_D00": 33.0,
+    "nodes_utc_h_after_D00": [
+     33.0
+    ],
+    "runs_h_after_D00": [
+     -18.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 15,
+    "series": 2,
+    "utc_value_time_h_after_D00": 34.0,
+    "nodes_utc_h_after_D00": [
+     30.0,
+     33.0,
+     36.0,
+     39.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 16,
+    "series": 2,
+    "utc_value_time_h_after_D00": 35.0,
+    "nodes_utc_h_after_D00": [
+     30.0,
+     33.0,
+     36.0,
+     39.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 17,
+    "series": 2,
+    "utc_value_time_h_after_D00": 36.0,
+    "nodes_utc_h_after_D00": [
+     36.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 18,
+    "series": 2,
+    "utc_value_time_h_after_D00": 37.0,
+    "nodes_utc_h_after_D00": [
+     33.0,
+     36.0,
+     39.0,
+     42.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 19,
+    "series": 2,
+    "utc_value_time_h_after_D00": 38.0,
+    "nodes_utc_h_after_D00": [
+     33.0,
+     36.0,
+     39.0,
+     42.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 20,
+    "series": 2,
+    "utc_value_time_h_after_D00": 39.0,
+    "nodes_utc_h_after_D00": [
+     39.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 21,
+    "series": 2,
+    "utc_value_time_h_after_D00": 40.0,
+    "nodes_utc_h_after_D00": [
+     36.0,
+     39.0,
+     42.0,
+     45.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 22,
+    "series": 2,
+    "utc_value_time_h_after_D00": 41.0,
+    "nodes_utc_h_after_D00": [
+     36.0,
+     39.0,
+     42.0,
+     45.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 1,
+    "ist_hour": 23,
+    "series": 2,
+    "utc_value_time_h_after_D00": 42.0,
+    "nodes_utc_h_after_D00": [
+     42.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 0,
+    "series": 2,
+    "utc_value_time_h_after_D00": 43.0,
+    "nodes_utc_h_after_D00": [
+     39.0,
+     42.0,
+     45.0,
+     48.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 1,
+    "series": 2,
+    "utc_value_time_h_after_D00": 44.0,
+    "nodes_utc_h_after_D00": [
+     39.0,
+     42.0,
+     45.0,
+     48.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 2,
+    "series": 2,
+    "utc_value_time_h_after_D00": 45.0,
+    "nodes_utc_h_after_D00": [
+     45.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 3,
+    "series": 2,
+    "utc_value_time_h_after_D00": 46.0,
+    "nodes_utc_h_after_D00": [
+     42.0,
+     45.0,
+     48.0,
+     51.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 4,
+    "series": 2,
+    "utc_value_time_h_after_D00": 47.0,
+    "nodes_utc_h_after_D00": [
+     42.0,
+     45.0,
+     48.0,
+     51.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 5,
+    "series": 2,
+    "utc_value_time_h_after_D00": 48.0,
+    "nodes_utc_h_after_D00": [
+     48.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 6,
+    "series": 2,
+    "utc_value_time_h_after_D00": 49.0,
+    "nodes_utc_h_after_D00": [
+     45.0,
+     48.0,
+     51.0,
+     54.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 7,
+    "series": 2,
+    "utc_value_time_h_after_D00": 50.0,
+    "nodes_utc_h_after_D00": [
+     45.0,
+     48.0,
+     51.0,
+     54.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 8,
+    "series": 2,
+    "utc_value_time_h_after_D00": 51.0,
+    "nodes_utc_h_after_D00": [
+     51.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 9,
+    "series": 2,
+    "utc_value_time_h_after_D00": 52.0,
+    "nodes_utc_h_after_D00": [
+     48.0,
+     51.0,
+     54.0,
+     57.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 10,
+    "series": 2,
+    "utc_value_time_h_after_D00": 53.0,
+    "nodes_utc_h_after_D00": [
+     48.0,
+     51.0,
+     54.0,
+     57.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 11,
+    "series": 2,
+    "utc_value_time_h_after_D00": 54.0,
+    "nodes_utc_h_after_D00": [
+     54.0
+    ],
+    "runs_h_after_D00": [
+     6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 12,
+    "series": 3,
+    "utc_value_time_h_after_D00": 55.0,
+    "nodes_utc_h_after_D00": [
+     51.0,
+     54.0,
+     57.0,
+     60.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 13,
+    "series": 3,
+    "utc_value_time_h_after_D00": 56.0,
+    "nodes_utc_h_after_D00": [
+     51.0,
+     54.0,
+     57.0,
+     60.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 14,
+    "series": 3,
+    "utc_value_time_h_after_D00": 57.0,
+    "nodes_utc_h_after_D00": [
+     57.0
+    ],
+    "runs_h_after_D00": [
+     -18.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 15,
+    "series": 3,
+    "utc_value_time_h_after_D00": 58.0,
+    "nodes_utc_h_after_D00": [
+     54.0,
+     57.0,
+     60.0,
+     63.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 16,
+    "series": 3,
+    "utc_value_time_h_after_D00": 59.0,
+    "nodes_utc_h_after_D00": [
+     54.0,
+     57.0,
+     60.0,
+     63.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 17,
+    "series": 3,
+    "utc_value_time_h_after_D00": 60.0,
+    "nodes_utc_h_after_D00": [
+     60.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 18,
+    "series": 3,
+    "utc_value_time_h_after_D00": 61.0,
+    "nodes_utc_h_after_D00": [
+     57.0,
+     60.0,
+     63.0,
+     66.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 19,
+    "series": 3,
+    "utc_value_time_h_after_D00": 62.0,
+    "nodes_utc_h_after_D00": [
+     57.0,
+     60.0,
+     63.0,
+     66.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 20,
+    "series": 3,
+    "utc_value_time_h_after_D00": 63.0,
+    "nodes_utc_h_after_D00": [
+     63.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 21,
+    "series": 3,
+    "utc_value_time_h_after_D00": 64.0,
+    "nodes_utc_h_after_D00": [
+     60.0,
+     63.0,
+     66.0,
+     69.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 22,
+    "series": 3,
+    "utc_value_time_h_after_D00": 65.0,
+    "nodes_utc_h_after_D00": [
+     60.0,
+     63.0,
+     66.0,
+     69.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 2,
+    "ist_hour": 23,
+    "series": 3,
+    "utc_value_time_h_after_D00": 66.0,
+    "nodes_utc_h_after_D00": [
+     66.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 0,
+    "series": 3,
+    "utc_value_time_h_after_D00": 67.0,
+    "nodes_utc_h_after_D00": [
+     63.0,
+     66.0,
+     69.0,
+     72.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 1,
+    "series": 3,
+    "utc_value_time_h_after_D00": 68.0,
+    "nodes_utc_h_after_D00": [
+     63.0,
+     66.0,
+     69.0,
+     72.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 2,
+    "series": 3,
+    "utc_value_time_h_after_D00": 69.0,
+    "nodes_utc_h_after_D00": [
+     69.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 3,
+    "series": 3,
+    "utc_value_time_h_after_D00": 70.0,
+    "nodes_utc_h_after_D00": [
+     66.0,
+     69.0,
+     72.0,
+     75.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 4,
+    "series": 3,
+    "utc_value_time_h_after_D00": 71.0,
+    "nodes_utc_h_after_D00": [
+     66.0,
+     69.0,
+     72.0,
+     75.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 5,
+    "series": 3,
+    "utc_value_time_h_after_D00": 72.0,
+    "nodes_utc_h_after_D00": [
+     72.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 6,
+    "series": 3,
+    "utc_value_time_h_after_D00": 73.0,
+    "nodes_utc_h_after_D00": [
+     69.0,
+     72.0,
+     75.0,
+     78.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 7,
+    "series": 3,
+    "utc_value_time_h_after_D00": 74.0,
+    "nodes_utc_h_after_D00": [
+     69.0,
+     72.0,
+     75.0,
+     78.0
+    ],
+    "runs_h_after_D00": [
+     -6.0,
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 8,
+    "series": 3,
+    "utc_value_time_h_after_D00": 75.0,
+    "nodes_utc_h_after_D00": [
+     75.0
+    ],
+    "runs_h_after_D00": [
+     0.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 9,
+    "series": 3,
+    "utc_value_time_h_after_D00": 76.0,
+    "nodes_utc_h_after_D00": [
+     72.0,
+     75.0,
+     78.0,
+     81.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 10,
+    "series": 3,
+    "utc_value_time_h_after_D00": 77.0,
+    "nodes_utc_h_after_D00": [
+     72.0,
+     75.0,
+     78.0,
+     81.0
+    ],
+    "runs_h_after_D00": [
+     0.0,
+     6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 11,
+    "series": 3,
+    "utc_value_time_h_after_D00": 78.0,
+    "nodes_utc_h_after_D00": [
+     78.0
+    ],
+    "runs_h_after_D00": [
+     6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 12,
+    "series": 4,
+    "utc_value_time_h_after_D00": 79.0,
+    "nodes_utc_h_after_D00": [
+     75.0,
+     78.0,
+     81.0,
+     84.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 13,
+    "series": 4,
+    "utc_value_time_h_after_D00": 80.0,
+    "nodes_utc_h_after_D00": [
+     75.0,
+     78.0,
+     81.0,
+     84.0
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 14,
+    "series": 4,
+    "utc_value_time_h_after_D00": 81.0,
+    "nodes_utc_h_after_D00": [
+     81.0
+    ],
+    "runs_h_after_D00": [
+     -18.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 15,
+    "series": 4,
+    "utc_value_time_h_after_D00": 82.0,
+    "nodes_utc_h_after_D00": [
+     78.0,
+     81.0,
+     84.0,
+     87.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 16,
+    "series": 4,
+    "utc_value_time_h_after_D00": 83.0,
+    "nodes_utc_h_after_D00": [
+     78.0,
+     81.0,
+     84.0,
+     87.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 17,
+    "series": 4,
+    "utc_value_time_h_after_D00": 84.0,
+    "nodes_utc_h_after_D00": [
+     84.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 18,
+    "series": 4,
+    "utc_value_time_h_after_D00": 85.0,
+    "nodes_utc_h_after_D00": [
+     81.0,
+     84.0,
+     87.0,
+     90.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 19,
+    "series": 4,
+    "utc_value_time_h_after_D00": 86.0,
+    "nodes_utc_h_after_D00": [
+     81.0,
+     84.0,
+     87.0,
+     90.0
+    ],
+    "runs_h_after_D00": [
+     -18.0,
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 20,
+    "series": 4,
+    "utc_value_time_h_after_D00": 87.0,
+    "nodes_utc_h_after_D00": [
+     87.0
+    ],
+    "runs_h_after_D00": [
+     -12.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 21,
+    "series": 4,
+    "utc_value_time_h_after_D00": 88.0,
+    "nodes_utc_h_after_D00": [
+     84.0,
+     87.0,
+     90.0,
+     93.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 22,
+    "series": 4,
+    "utc_value_time_h_after_D00": 89.0,
+    "nodes_utc_h_after_D00": [
+     84.0,
+     87.0,
+     90.0,
+     93.0
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0
+    ]
+   },
+   {
+    "lead": 3,
+    "ist_hour": 23,
+    "series": 4,
+    "utc_value_time_h_after_D00": 90.0,
+    "nodes_utc_h_after_D00": [
+     90.0
+    ],
+    "runs_h_after_D00": [
+     -6.0
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "lead": 0,
+    "series": 0,
+    "ist_hours": [
+     0,
+     11
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0,
+     6.0
+    ],
+    "earliest_run": -12.0,
+    "latest_run": 6.0
+   },
+   {
+    "lead": 0,
+    "series": 1,
+    "ist_hours": [
+     12,
+     23
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0,
+     -6.0
+    ],
+    "earliest_run": -24.0,
+    "latest_run": -6.0
+   },
+   {
+    "lead": 1,
+    "series": 1,
+    "ist_hours": [
+     0,
+     11
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0,
+     6.0
+    ],
+    "earliest_run": -12.0,
+    "latest_run": 6.0
+   },
+   {
+    "lead": 1,
+    "series": 2,
+    "ist_hours": [
+     12,
+     23
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0,
+     -6.0
+    ],
+    "earliest_run": -24.0,
+    "latest_run": -6.0
+   },
+   {
+    "lead": 2,
+    "series": 2,
+    "ist_hours": [
+     0,
+     11
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0,
+     6.0
+    ],
+    "earliest_run": -12.0,
+    "latest_run": 6.0
+   },
+   {
+    "lead": 2,
+    "series": 3,
+    "ist_hours": [
+     12,
+     23
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0,
+     -6.0
+    ],
+    "earliest_run": -24.0,
+    "latest_run": -6.0
+   },
+   {
+    "lead": 3,
+    "series": 3,
+    "ist_hours": [
+     0,
+     11
+    ],
+    "runs_h_after_D00": [
+     -12.0,
+     -6.0,
+     0.0,
+     6.0
+    ],
+    "earliest_run": -12.0,
+    "latest_run": 6.0
+   },
+   {
+    "lead": 3,
+    "series": 4,
+    "ist_hours": [
+     12,
+     23
+    ],
+    "runs_h_after_D00": [
+     -24.0,
+     -18.0,
+     -12.0,
+     -6.0
+    ],
+    "earliest_run": -24.0,
+    "latest_run": -6.0
+   }
+  ],
+  "latest_run_per_lead_stored": {
+   "hw": {
+    "0": 6.0,
+    "1": 6.0,
+    "2": 6.0,
+    "3": 6.0
+   },
+   "cons": {
+    "0": -6.0,
+    "1": -6.0,
+    "2": -6.0,
+    "3": -6.0
+   },
+   "la": {
+    "0": 18.0,
+    "1": 18.0,
+    "2": 18.0,
+    "3": 18.0
+   }
+  },
+  "issue_time": "18:30 UTC of D (end of IST day D)"
+ },
+ "B_missing": {
+  "h1": {
+   "forecasts": 919,
+   "issue_day_city_mean_missing": 2,
+   "issue_days_city_mean_missing": [
+    "2026-08-16",
+    "2026-08-19"
+   ],
+   "pm25_last6h_missing": 2,
+   "any_station_input_missing": 0,
+   "forecasts_with_any_missing_feature": 9,
+   "missing_by_group": {
+    "PM2.5 city mean, issue day and lags": 8,
+    "other pollutants and station weather, issue day": 0,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 0,
+    "meteorology of the target day, daily (IFS lead h)": 1,
+    "ventilation indices (issue day, target day, path)": 0,
+    "hygroscopic growth factor (issue and target day)": 0,
+    "calendar of the target day": 0,
+    "fires (FIRMS), issue day and lags": 0
+   },
+   "fires_imputed_climatology": 261,
+   "first_fire_imputed_issue_day": "2026-01-01",
+   "scored_in_warn_scores_and_table1": 917
+  },
+  "h2": {
+   "forecasts": 919,
+   "issue_day_city_mean_missing": 3,
+   "issue_days_city_mean_missing": [
+    "2026-08-15",
+    "2026-08-18",
+    "2026-08-19"
+   ],
+   "pm25_last6h_missing": 3,
+   "any_station_input_missing": 1,
+   "forecasts_with_any_missing_feature": 11,
+   "missing_by_group": {
+    "PM2.5 city mean, issue day and lags": 9,
+    "other pollutants and station weather, issue day": 1,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 1,
+    "meteorology of the target day, daily (IFS lead h)": 1,
+    "ventilation indices (issue day, target day, path)": 1,
+    "hygroscopic growth factor (issue and target day)": 1,
+    "precipitation over the lead (h > 1)": 0,
+    "calendar of the target day": 0,
+    "fires (FIRMS), issue day and lags": 0
+   },
+   "fires_imputed_climatology": 260,
+   "first_fire_imputed_issue_day": "2026-01-01",
+   "scored_in_warn_scores_and_table1": 916
+  },
+  "h3": {
+   "forecasts": 919,
+   "issue_day_city_mean_missing": 3,
+   "issue_days_city_mean_missing": [
+    "2026-08-14",
+    "2026-08-18",
+    "2026-08-19"
+   ],
+   "pm25_last6h_missing": 3,
+   "any_station_input_missing": 0,
+   "forecasts_with_any_missing_feature": 12,
+   "missing_by_group": {
+    "PM2.5 city mean, issue day and lags": 10,
+    "other pollutants and station weather, issue day": 0,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 2,
+    "meteorology of the target day, daily (IFS lead h)": 0,
+    "ventilation indices (issue day, target day, path)": 2,
+    "hygroscopic growth factor (issue and target day)": 2,
+    "precipitation over the lead (h > 1)": 0,
+    "calendar of the target day": 0,
+    "fires (FIRMS), issue day and lags": 0
+   },
+   "fires_imputed_climatology": 259,
+   "first_fire_imputed_issue_day": "2026-01-01",
+   "scored_in_warn_scores_and_table1": 916
+  }
+ },
+ "B_targets_without_forecast": {
+  "h1": {
+   "observed_targets": 925,
+   "forecasts": 919,
+   "without_forecast": {
+    "2026-04-18": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-19": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-20": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-21": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-22": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-23": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ]
+   }
+  },
+  "h2": {
+   "observed_targets": 925,
+   "forecasts": 919,
+   "without_forecast": {
+    "2026-04-18": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-19": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-20": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-21": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-22": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-23": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ]
+   }
+  },
+  "h3": {
+   "observed_targets": 925,
+   "forecasts": 919,
+   "without_forecast": {
+    "2026-04-18": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-19": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-20": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-21": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-22": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ],
+    "2026-04-23": [
+     "first-sample target ventilation f_logVha",
+     "first-sample V",
+     "hw target ventilation f_logVha",
+     "hw V"
+    ]
+   }
+  }
+ },
+ "B_handling": {
+  "LightGBM": "lgb.LGBMRegressor with default missing-value handling (exp_main.lgb_quantiles): a NaN feature follows the default branch learned at each split; no imputation, the forecast is still issued",
+  "QRF": "NaN features filled with the training medians (exp_main.qrf_quantiles)",
+  "training": "rows with a missing target are dropped (exp_clean.run_horizon: y.notna()); rows with missing features are kept",
+  "forecast_sample": "exp_clean.run_horizon issues a forecast when the target-day ventilation (f_logVha, V) exists; the issue-day city mean is not required",
+  "scoring": "table 1, figure 2 and the warnings (warn_scores.py, references.py) use the days with an issue-day city mean; table S1(a) and metrics.csv use all forecast days",
+  "fires": "FIRMS days after 2025-12-31 get the day-of-year median of 2017-2023 (experiment.load_fires)"
+ },
+ "C_wind": {
+  "names": {
+   "h1": [
+    "era_u_l0",
+    "f_era_u",
+    "era_v_l0",
+    "f_era_v"
+   ],
+   "h2": [
+    "era_u_l0",
+    "f_era_u",
+    "era_v_l0",
+    "f_era_v"
+   ],
+   "h3": [
+    "era_u_l0",
+    "f_era_u",
+    "era_v_l0",
+    "f_era_v"
+   ]
+  },
+  "formed": "build_daily.era5_daily: hourly u = -ws10 sin(wd10), v = -ws10 cos(wd10) from the 10 m wind, averaged over the four cells and the IST day; common.base_features adds era_u_l0, era_v_l0 (issue day) and f_era_u, f_era_v (target day, from IFS lead h in hw, ERA5 in pp); no wind-direction angle is a predictor"
+ },
+ "D_groups": {
+  "h1": {
+   "log_total": 83,
+   "vbox_total": 92,
+   "log_groups": {
+    "PM2.5 city mean, issue day and lags": 12,
+    "other pollutants and station weather, issue day": 12,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 20,
+    "meteorology of the target day, daily (IFS lead h)": 20,
+    "ventilation indices (issue day, target day, path)": 6,
+    "hygroscopic growth factor (issue and target day)": 2,
+    "calendar of the target day": 4,
+    "fires (FIRMS), issue day and lags": 7
+   },
+   "vbox_extra": {
+    "box-model emission series (VentBox-CQR only)": 9
+   },
+   "names": {
+    "PM2.5 city mean, issue day and lags": [
+     "pm25_l0",
+     "pm25_l1",
+     "pm25_l2",
+     "pm25_l3",
+     "pm25_l4",
+     "pm25_l5",
+     "pm25_l6",
+     "pm25_last6h_l0",
+     "pm25_ma3",
+     "pm25_ma7",
+     "pm25_std_l0",
+     "pm25_max_l0"
+    ],
+    "other pollutants and station weather, issue day": [
+     "pm10_l0",
+     "no2_l0",
+     "co_l0",
+     "o3_l0",
+     "so2_l0",
+     "nh3_l0",
+     "no_l0",
+     "at_l0",
+     "rh_l0",
+     "ws_l0",
+     "sr_l0",
+     "bp_l0"
+    ],
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": [
+     "era_blh_mean_l0",
+     "era_blh_min_l0",
+     "era_blh_max_l0",
+     "era_u10_l0",
+     "era_u100_l0",
+     "era_vc_l0",
+     "era_t2m_l0",
+     "era_t2m_max_l0",
+     "era_t2m_min_l0",
+     "era_rh_l0",
+     "era_td_l0",
+     "era_precip_l0",
+     "era_sp_l0",
+     "era_sw_l0",
+     "era_cloud_l0",
+     "era_u_l0",
+     "era_v_l0",
+     "era_blh_night_l0",
+     "era_vc_night_l0",
+     "era_dtr_l0"
+    ],
+    "meteorology of the target day, daily (IFS lead h)": [
+     "f_era_blh_mean",
+     "f_era_blh_min",
+     "f_era_blh_max",
+     "f_era_u10",
+     "f_era_u100",
+     "f_era_vc",
+     "f_era_t2m",
+     "f_era_t2m_max",
+     "f_era_t2m_min",
+     "f_era_rh",
+     "f_era_td",
+     "f_era_precip",
+     "f_era_sp",
+     "f_era_sw",
+     "f_era_cloud",
+     "f_era_u",
+     "f_era_v",
+     "f_era_blh_night",
+     "f_era_vc_night",
+     "f_era_dtr"
+    ],
+    "ventilation indices (issue day, target day, path)": [
+     "logVar_l0",
+     "f_logVar",
+     "logVge_l0",
+     "f_logVge",
+     "logVha_l0",
+     "f_logVha"
+    ],
+    "hygroscopic growth factor (issue and target day)": [
+     "rhg_l0",
+     "f_rhg"
+    ],
+    "calendar of the target day": [
+     "f_doy_sin",
+     "f_doy_cos",
+     "f_dow",
+     "f_diwali"
+    ],
+    "fires (FIRMS), issue day and lags": [
+     "logfires_l0",
+     "logfires_l1",
+     "logfires_l2",
+     "logfires_sum3",
+     "logfires_sum7",
+     "logfrp_l0",
+     "logfires_near_l0"
+    ]
+   }
+  },
+  "h2": {
+   "log_total": 87,
+   "vbox_total": 96,
+   "log_groups": {
+    "PM2.5 city mean, issue day and lags": 12,
+    "other pollutants and station weather, issue day": 12,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 20,
+    "meteorology of the target day, daily (IFS lead h)": 20,
+    "ventilation indices (issue day, target day, path)": 9,
+    "hygroscopic growth factor (issue and target day)": 2,
+    "precipitation over the lead (h > 1)": 1,
+    "calendar of the target day": 4,
+    "fires (FIRMS), issue day and lags": 7
+   },
+   "vbox_extra": {
+    "box-model emission series (VentBox-CQR only)": 9
+   },
+   "names": {
+    "PM2.5 city mean, issue day and lags": [
+     "pm25_l0",
+     "pm25_l1",
+     "pm25_l2",
+     "pm25_l3",
+     "pm25_l4",
+     "pm25_l5",
+     "pm25_l6",
+     "pm25_last6h_l0",
+     "pm25_ma3",
+     "pm25_ma7",
+     "pm25_std_l0",
+     "pm25_max_l0"
+    ],
+    "other pollutants and station weather, issue day": [
+     "pm10_l0",
+     "no2_l0",
+     "co_l0",
+     "o3_l0",
+     "so2_l0",
+     "nh3_l0",
+     "no_l0",
+     "at_l0",
+     "rh_l0",
+     "ws_l0",
+     "sr_l0",
+     "bp_l0"
+    ],
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": [
+     "era_blh_mean_l0",
+     "era_blh_min_l0",
+     "era_blh_max_l0",
+     "era_u10_l0",
+     "era_u100_l0",
+     "era_vc_l0",
+     "era_t2m_l0",
+     "era_t2m_max_l0",
+     "era_t2m_min_l0",
+     "era_rh_l0",
+     "era_td_l0",
+     "era_precip_l0",
+     "era_sp_l0",
+     "era_sw_l0",
+     "era_cloud_l0",
+     "era_u_l0",
+     "era_v_l0",
+     "era_blh_night_l0",
+     "era_vc_night_l0",
+     "era_dtr_l0"
+    ],
+    "meteorology of the target day, daily (IFS lead h)": [
+     "f_era_blh_mean",
+     "f_era_blh_min",
+     "f_era_blh_max",
+     "f_era_u10",
+     "f_era_u100",
+     "f_era_vc",
+     "f_era_t2m",
+     "f_era_t2m_max",
+     "f_era_t2m_min",
+     "f_era_rh",
+     "f_era_td",
+     "f_era_precip",
+     "f_era_sp",
+     "f_era_sw",
+     "f_era_cloud",
+     "f_era_u",
+     "f_era_v",
+     "f_era_blh_night",
+     "f_era_vc_night",
+     "f_era_dtr"
+    ],
+    "ventilation indices (issue day, target day, path)": [
+     "logVar_l0",
+     "f_logVar",
+     "f_logVar_path",
+     "logVge_l0",
+     "f_logVge",
+     "f_logVge_path",
+     "logVha_l0",
+     "f_logVha",
+     "f_logVha_path"
+    ],
+    "hygroscopic growth factor (issue and target day)": [
+     "rhg_l0",
+     "f_rhg"
+    ],
+    "precipitation over the lead (h > 1)": [
+     "f_precip_path"
+    ],
+    "calendar of the target day": [
+     "f_doy_sin",
+     "f_doy_cos",
+     "f_dow",
+     "f_diwali"
+    ],
+    "fires (FIRMS), issue day and lags": [
+     "logfires_l0",
+     "logfires_l1",
+     "logfires_l2",
+     "logfires_sum3",
+     "logfires_sum7",
+     "logfrp_l0",
+     "logfires_near_l0"
+    ]
+   }
+  },
+  "h3": {
+   "log_total": 87,
+   "vbox_total": 96,
+   "log_groups": {
+    "PM2.5 city mean, issue day and lags": 12,
+    "other pollutants and station weather, issue day": 12,
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": 20,
+    "meteorology of the target day, daily (IFS lead h)": 20,
+    "ventilation indices (issue day, target day, path)": 9,
+    "hygroscopic growth factor (issue and target day)": 2,
+    "precipitation over the lead (h > 1)": 1,
+    "calendar of the target day": 4,
+    "fires (FIRMS), issue day and lags": 7
+   },
+   "vbox_extra": {
+    "box-model emission series (VentBox-CQR only)": 9
+   },
+   "names": {
+    "PM2.5 city mean, issue day and lags": [
+     "pm25_l0",
+     "pm25_l1",
+     "pm25_l2",
+     "pm25_l3",
+     "pm25_l4",
+     "pm25_l5",
+     "pm25_l6",
+     "pm25_last6h_l0",
+     "pm25_ma3",
+     "pm25_ma7",
+     "pm25_std_l0",
+     "pm25_max_l0"
+    ],
+    "other pollutants and station weather, issue day": [
+     "pm10_l0",
+     "no2_l0",
+     "co_l0",
+     "o3_l0",
+     "so2_l0",
+     "nh3_l0",
+     "no_l0",
+     "at_l0",
+     "rh_l0",
+     "ws_l0",
+     "sr_l0",
+     "bp_l0"
+    ],
+    "meteorology of the issue day, daily (IFS lead 0 in hw)": [
+     "era_blh_mean_l0",
+     "era_blh_min_l0",
+     "era_blh_max_l0",
+     "era_u10_l0",
+     "era_u100_l0",
+     "era_vc_l0",
+     "era_t2m_l0",
+     "era_t2m_max_l0",
+     "era_t2m_min_l0",
+     "era_rh_l0",
+     "era_td_l0",
+     "era_precip_l0",
+     "era_sp_l0",
+     "era_sw_l0",
+     "era_cloud_l0",
+     "era_u_l0",
+     "era_v_l0",
+     "era_blh_night_l0",
+     "era_vc_night_l0",
+     "era_dtr_l0"
+    ],
+    "meteorology of the target day, daily (IFS lead h)": [
+     "f_era_blh_mean",
+     "f_era_blh_min",
+     "f_era_blh_max",
+     "f_era_u10",
+     "f_era_u100",
+     "f_era_vc",
+     "f_era_t2m",
+     "f_era_t2m_max",
+     "f_era_t2m_min",
+     "f_era_rh",
+     "f_era_td",
+     "f_era_precip",
+     "f_era_sp",
+     "f_era_sw",
+     "f_era_cloud",
+     "f_era_u",
+     "f_era_v",
+     "f_era_blh_night",
+     "f_era_vc_night",
+     "f_era_dtr"
+    ],
+    "ventilation indices (issue day, target day, path)": [
+     "logVar_l0",
+     "f_logVar",
+     "f_logVar_path",
+     "logVge_l0",
+     "f_logVge",
+     "f_logVge_path",
+     "logVha_l0",
+     "f_logVha",
+     "f_logVha_path"
+    ],
+    "hygroscopic growth factor (issue and target day)": [
+     "rhg_l0",
+     "f_rhg"
+    ],
+    "precipitation over the lead (h > 1)": [
+     "f_precip_path"
+    ],
+    "calendar of the target day": [
+     "f_doy_sin",
+     "f_doy_cos",
+     "f_dow",
+     "f_diwali"
+    ],
+    "fires (FIRMS), issue day and lags": [
+     "logfires_l0",
+     "logfires_l1",
+     "logfires_l2",
+     "logfires_sum3",
+     "logfires_sum7",
+     "logfrp_l0",
+     "logfires_near_l0"
+    ]
+   }
+  }
+ }
+}
