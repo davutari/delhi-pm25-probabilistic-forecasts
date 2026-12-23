@@ -18,7 +18,9 @@ the text come from the same files.
 ## Layout
 
 - `src`: the inputs, the learners, their calibration and the main run, with ERA5 and with IFS forecasts that include
-  runs disseminated up to 6 h after the issue; the footprints and the screen of hybrid candidates.
+  runs disseminated up to 6 h after the issue; the footprints and the screen of hybrid candidates. `common.py`,
+  `experiment.py` and `figstyle.py` hold shared code. `exp_day1.py`, `exp_day2.py`, `quick_daily_summary.py` and
+  `quicklook_h.py` are early looks at the data and the first variants; no table or figure uses their output.
 - `src/revision`: the scores of the letter, with the IFS runs available at the issue time, 18:30 UTC, in
   `results/revision/hw`, and the other choices of runs beside it.
 - `src/revision2`: the further analyses of the letter and the supplement, and the final tables and figures.
